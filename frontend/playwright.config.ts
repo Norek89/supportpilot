@@ -22,4 +22,11 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  // A fake customer website on another origin that embeds the chat widget.
+  webServer: {
+    command: "node e2e/customer-site.mjs",
+    url: "http://127.0.0.1:4173/?key=wk_healthcheck&app=http://localhost",
+    reuseExistingServer: !process.env.CI,
+    timeout: 20_000,
+  },
 });
