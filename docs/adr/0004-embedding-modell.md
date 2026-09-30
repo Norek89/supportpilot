@@ -1,6 +1,8 @@
 # ADR 0004: Selbst gehostetes Embedding-Modell bge-m3
 
-- **Status:** Angenommen (2026-09-30); Umsetzung in Phase 3
+- **Status:** Umgesetzt in v0.3.0 – Bereitstellung über Hugging Face *text-embeddings-inference*
+  (`ghcr.io/huggingface/text-embeddings-inference:cpu-1.9`), Vektoren normalisiert, HNSW-Index
+  (Kosinus) in pgvector
 
 ## Kontext
 

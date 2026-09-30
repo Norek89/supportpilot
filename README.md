@@ -8,7 +8,7 @@ Unternehmenswebsite beantwortet Kundenfragen **ausschließlich** auf Basis diese
 Findet das System keine ausreichend sichere Antwort, übergibt es das Gespräch an einen Menschen
 und legt ein Ticket an – es wird nicht geraten.
 
-> **Status:** in Entwicklung (Phase 2 von 7 abgeschlossen – Mandantentrennung).
+> **Status:** in Entwicklung (Phase 3 von 7 abgeschlossen – Wissensdatenbank und KI-Antworten).
 > Siehe [CHANGELOG.md](CHANGELOG.md).
 
 ## Funktionen
@@ -17,7 +17,7 @@ und legt ein Ticket an – es wird nicht geraten.
 |---|---|---|
 | Konten | Firmenregistrierung, Anmeldung, E-Mail-Bestätigung, Passwort zurücksetzen, Rollen, Team-Einladungen | ✅ Phase 1 |
 | Mandantentrennung | PostgreSQL Row-Level Security + Tests zur Datenisolation | ✅ Phase 2 |
-| Wissensdatenbank | Upload, Textextraktion, Chunking, Embeddings, FAQ, Re-Indexierung | ⏳ Phase 3 |
+| Wissensdatenbank | Upload, Virenscan, Verschlüsselung, Textextraktion, Embeddings, FAQ, Antworttest | ✅ Phase 3 |
 | Chat-Widget | Einbettbares Skript, quellenbasierte Antworten (RAG) | ⏳ Phase 4 |
 | Übergabe an Menschen | Operator-Posteingang, Live-Übernahme, Tickets | ⏳ Phase 5 |
 | Dashboards | Gespräche, Lösungsquote, Wissenslücken; Superadmin-Bereich | ⏳ Phase 6 |
@@ -28,7 +28,7 @@ und legt ein Ticket an – es wird nicht geraten.
 Voraussetzungen: Docker Desktop (bzw. Docker Engine mit Compose v2), Git.
 
 ```bash
-cp .env.example .env            # Platzhalter "change-me…" ersetzen!
+cp .env.example .env            # Platzhalter "change-me…" ersetzen, STORAGE_MASTER_KEY erzeugen!
 docker compose -f infra/docker-compose.yml --env-file .env up --build
 ```
 
@@ -47,6 +47,10 @@ docker compose -f infra/docker-compose.yml --env-file .env exec backend \
 
 Die Plattform-Administration ist unter http://localhost:8080/platform/login erreichbar.
 
+> Der erste Start lädt das Embedding-Modell (~2 GB) und die Virensignaturen. Für einen schnellen
+> Start ohne diese Dienste (nur Entwicklung): `COMPOSE_PROFILES=` sowie
+> `EMBEDDING_PROVIDER=fake`, `LLM_PROVIDER=fake`, `CLAMAV_ENABLED=false` setzen.
+
 Entwicklung ohne Docker, Tests und Code-Stil: siehe [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Architekturüberblick
@@ -60,7 +64,11 @@ Browser / Kundenwebsite
         └─/api─► Backend (FastAPI) ──► PostgreSQL 16 + pgvector (Row-Level Security)
                     │                   Redis (Warteschlange, Rate-Limits)
                     ▼
-               Celery-Worker (E-Mails, später Dokumentverarbeitung)
+               Celery-Worker (E-Mails, Dokumentverarbeitung)
+                    │
+                    ├─► Embedding-Dienst (bge-m3, eigener Server)
+                    ├─► ClamAV (Virenscan)
+                    └─► Claude (Antworten nur aus gefundenen Abschnitten)
 ```
 
 - **Backend:** Python 3.12, FastAPI, SQLAlchemy 2 (async), Alembic, Pydantic v2

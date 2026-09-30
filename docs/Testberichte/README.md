@@ -8,6 +8,7 @@ bestandene wie fehlgeschlagene. Die Berichte werden aus den JUnit-Ausgaben mit
 |---|---|---|---|---|
 | v0.1.0 | 1 – Grundgerüst und Authentifizierung | 49/49 ✅ | 3/3 ✅ | [v0.1.0.md](v0.1.0.md) |
 | v0.2.0 | 2 – Mandantentrennung (RLS) | 77/77 ✅ (davon 28 Isolation) | 3/3 ✅ | [v0.2.0.md](v0.2.0.md) |
+| v0.3.0 | 3 – Wissensdatenbank und KI-Antworten | 144/144 ✅ (davon 39 Isolation) | 4/4 ✅ | [v0.3.0.md](v0.3.0.md) |
 
 ## Ergebnisse jedes CI-Laufs
 

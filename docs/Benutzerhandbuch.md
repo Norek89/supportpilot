@@ -3,8 +3,8 @@
 Dieses Handbuch erklärt die tägliche Arbeit mit SupportPilot für Mitarbeitende im
 Kundensupport. Es wird mit jeder Ausbaustufe erweitert.
 
-> Stand: Version 0.1.0 – Anmeldung und Konto. Posteingang, Live-Übernahme und Tickets folgen
-> in Phase 5.
+> Stand: Version 0.3.0 – Anmeldung, Konto und Wissensdatenbank (lesen und testen).
+> Posteingang, Live-Übernahme und Tickets folgen in Phase 5.
 
 ## 1. Einladung annehmen
 
@@ -28,7 +28,14 @@ Ihre Administratorin bzw. Ihr Administrator lädt Sie per E-Mail ein.
 - **Vergessen:** Auf der Anmeldeseite **Passwort vergessen?** wählen und dem Link in der E-Mail
   folgen (60 Minuten gültig).
 
-## 4. Hilfe
+## 4. Wissensdatenbank
+
+Als Operator sehen Sie unter **Wissensdatenbank** alle Dokumente und häufigen Fragen Ihres
+Unternehmens. Im Reiter **Antwort testen** können Sie prüfen, wie der Assistent auf eine
+Kundenfrage antworten würde – inklusive der verwendeten Quellen. Änderungen an Dokumenten und
+Einstellungen nehmen Administratoren vor.
+
+## 5. Hilfe
 
 Wenden Sie sich bei Problemen mit Ihrem Zugang an die Administratorin bzw. den Administrator
 Ihres Unternehmens.

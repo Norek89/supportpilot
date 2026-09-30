@@ -1,6 +1,6 @@
 # ADR 0003: Claude als KI-Anbieter hinter `LLMProvider`
 
-- **Status:** Angenommen (2026-09-30); Umsetzung in Phase 3
+- **Status:** Umgesetzt in v0.3.0 (Details zur Antwortentscheidung: ADR 0010)
 
 ## Kontext
 
