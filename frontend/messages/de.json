@@ -33,7 +33,13 @@
     "forbidden": "Dafür fehlt Ihnen die Berechtigung.",
     "not_found": "Nicht gefunden.",
     "network": "Keine Verbindung zum Server. Bitte prüfen Sie Ihre Internetverbindung.",
-    "unknown": "Es ist ein unerwarteter Fehler aufgetreten. Bitte versuchen Sie es erneut."
+    "unknown": "Es ist ein unerwarteter Fehler aufgetreten. Bitte versuchen Sie es erneut.",
+    "file_empty": "Die Datei ist leer.",
+    "file_too_large": "Die Datei ist zu groß (maximal 20 MB).",
+    "unsupported_file_type": "Dieser Dateityp wird nicht unterstützt. Erlaubt sind PDF- und Textdateien (UTF-8).",
+    "malware_detected": "Die Datei wurde vom Virenscanner abgelehnt und nicht gespeichert.",
+    "scanner_unavailable": "Der Virenscanner ist gerade nicht erreichbar. Bitte versuchen Sie es in einigen Minuten erneut.",
+    "document_duplicate": "Diese Datei wurde bereits hochgeladen."
   },
   "validation": {
     "required": "Dieses Feld ist erforderlich.",
@@ -169,6 +175,100 @@
       "confirmPassword": "Neues Passwort wiederholen",
       "submit": "Passwort ändern",
       "success": "Ihr Passwort wurde geändert. Andere Geräte wurden abgemeldet."
+    },
+    "knowledge": {
+      "title": "Wissensdatenbank",
+      "subtitle": "Aus diesen Inhalten beantwortet der Assistent die Fragen Ihrer Kunden – und nur aus diesen.",
+      "tabs": {
+        "documents": "Dokumente",
+        "faq": "Häufige Fragen",
+        "test": "Antwort testen"
+      },
+      "documents": {
+        "upload": "Datei hochladen",
+        "uploadHint": "PDF oder Textdatei (UTF-8), maximal 20 MB. Dateien werden auf Viren geprüft und verschlüsselt gespeichert.",
+        "chooseFile": "Datei auswählen",
+        "titleLabel": "Titel",
+        "uploading": "Wird hochgeladen …",
+        "uploaded": "„{title}“ wurde hochgeladen und wird verarbeitet.",
+        "empty": "Noch keine Dokumente. Laden Sie z. B. Ihre Versandbedingungen, Preislisten oder Produktbeschreibungen hoch.",
+        "columns": {
+          "title": "Dokument",
+          "status": "Status",
+          "size": "Größe",
+          "chunks": "Abschnitte",
+          "actions": "Aktionen"
+        },
+        "status": {
+          "pending": "Wartet",
+          "processing": "Wird verarbeitet",
+          "ready": "Bereit",
+          "failed": "Fehler"
+        },
+        "errors": {
+          "pdf_encrypted": "Das PDF ist passwortgeschützt.",
+          "pdf_too_many_pages": "Das PDF hat zu viele Seiten.",
+          "pdf_unreadable": "Das PDF konnte nicht gelesen werden.",
+          "pdf_no_text": "Das PDF enthält keinen Text (eingescannt?).",
+          "embedding_unavailable": "Die Verarbeitung ist fehlgeschlagen. Bitte erneut versuchen.",
+          "storage_error": "Die Datei konnte nicht gelesen werden.",
+          "unknown": "Die Verarbeitung ist fehlgeschlagen."
+        },
+        "reindex": "Neu verarbeiten",
+        "delete": "Löschen",
+        "confirmDelete": "„{title}“ wirklich löschen? Der Assistent kann die Inhalte danach nicht mehr verwenden.",
+        "deleted": "Das Dokument wurde gelöscht.",
+        "pages": "{count, plural, one {# Seite} other {# Seiten}}"
+      },
+      "faq": {
+        "add": "Frage hinzufügen",
+        "question": "Frage",
+        "answer": "Antwort",
+        "active": "Aktiv",
+        "inactive": "Inaktiv",
+        "save": "Speichern",
+        "edit": "Bearbeiten",
+        "delete": "Löschen",
+        "confirmDelete": "Diese Frage wirklich löschen?",
+        "empty": "Noch keine Fragen. Häufige Fragen mit klaren Antworten sind die schnellste Art, den Assistenten zu verbessern.",
+        "saved": "Gespeichert.",
+        "activate": "Aktivieren",
+        "deactivate": "Deaktivieren"
+      },
+      "test": {
+        "intro": "Stellen Sie eine Frage so, wie Ihre Kunden sie stellen würden. Sie sehen die Antwort und die verwendeten Quellen.",
+        "question": "Kundenfrage",
+        "placeholder": "z. B. Wie lange dauert der Versand?",
+        "ask": "Antwort testen",
+        "asking": "Antwort wird erstellt …",
+        "answered": "Antwort des Assistenten",
+        "handover": "Übergabe an einen Menschen",
+        "sources": "Verwendete Quellen",
+        "score": "Übereinstimmung",
+        "page": "Seite {page}",
+        "threshold": "Schwellenwert: {value}",
+        "model": "Modell: {model}",
+        "reasons": {
+          "no_knowledge": "Es gibt noch kein passendes Wissen. Der Kunde würde an Ihr Team übergeben.",
+          "low_score": "Keine ausreichend passende Stelle gefunden (beste Übereinstimmung unter dem Schwellenwert). Der Assistent rät nicht, sondern übergibt an Ihr Team.",
+          "model_declined": "Die gefundenen Inhalte reichen für eine Antwort nicht aus. Übergabe an Ihr Team.",
+          "model_refused": "Der Assistent beantwortet diese Anfrage nicht. Übergabe an Ihr Team.",
+          "service_unavailable": "Der KI-Dienst ist gerade nicht erreichbar. Übergabe an Ihr Team."
+        }
+      },
+      "settings": {
+        "title": "KI-Einstellungen",
+        "threshold": "Schwellenwert für Antworten",
+        "thresholdHint": "Höher = der Assistent antwortet seltener, aber sicherer. Standard: {value}.",
+        "model": "KI-Modell",
+        "models": {
+          "claude-haiku-4-5": "Claude Haiku 4.5 (schnell, günstig – empfohlen)",
+          "claude-sonnet-5-5": "Claude Sonnet 5.5 (ausführlicher, teurer)"
+        },
+        "reset": "Standard verwenden",
+        "save": "Einstellungen speichern",
+        "saved": "Einstellungen gespeichert."
+      }
     }
   },
   "platform": {

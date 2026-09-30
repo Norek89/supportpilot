@@ -64,13 +64,15 @@ function refreshSession(scope: Scope): Promise<boolean> {
 
 async function rawRequest(method: string, path: string, body?: unknown): Promise<Response> {
   const headers: Record<string, string> = { Accept: "application/json" };
-  if (body !== undefined) headers["Content-Type"] = "application/json";
+  const isForm = body instanceof FormData;
+  // For FormData the browser sets the multipart boundary itself.
+  if (body !== undefined && !isForm) headers["Content-Type"] = "application/json";
   if (UNSAFE_METHODS.has(method)) headers["X-CSRF-Token"] = await csrfToken();
   return fetch(path, {
     method,
     headers,
     credentials: "same-origin",
-    body: body === undefined ? undefined : JSON.stringify(body),
+    body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
   });
 }
 
@@ -112,4 +114,6 @@ export const api = {
     apiRequest<T>("POST", path, body, { scope }),
   patch: <T>(path: string, body?: unknown, scope?: Scope) =>
     apiRequest<T>("PATCH", path, body, { scope }),
+  delete: <T>(path: string, scope?: Scope) => apiRequest<T>("DELETE", path, undefined, { scope }),
+  upload: <T>(path: string, form: FormData) => apiRequest<T>("POST", path, form),
 };
