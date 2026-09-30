@@ -7,7 +7,7 @@ sondern als „Ersetzt durch ADR-xxxx“ markiert.
 | Nr. | Titel | Status |
 |---|---|---|
 | [0001](0001-modularer-monolith.md) | Modularer Monolith | Angenommen |
-| [0002](0002-mandantentrennung.md) | Mandantentrennung mit Row-Level Security und getrennten DB-Rollen | Angenommen |
+| [0002](0002-mandantentrennung.md) | Mandantentrennung mit Row-Level Security und getrennten DB-Rollen | Umgesetzt (v0.2.0) |
 | [0003](0003-llm-anbieter.md) | Claude als KI-Anbieter hinter `LLMProvider` | Angenommen |
 | [0004](0004-embedding-modell.md) | Selbst gehostetes Embedding-Modell bge-m3 | Angenommen |
 | [0005](0005-authentifizierung.md) | Kurzlebige JWT und rotierende Refresh-Token in httpOnly-Cookies | Angenommen |

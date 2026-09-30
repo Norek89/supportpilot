@@ -112,7 +112,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print(f"Hinweis: {file} nicht gefunden", file=sys.stderr)
     # Emojis and umlauts must survive on Windows consoles as well.
-    sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
+    sys.stdout.reconfigure(encoding="utf-8", newline="\n")  # type: ignore[union-attr]
     sys.stdout.write(render(args.title, cases))
     return 0
 

@@ -7,6 +7,28 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unveröffentlicht]
 
+## [0.2.0] – 2026-09-30
+
+Phase 2: Mandantentrennung auf Datenbankebene.
+
+### Hinzugefügt
+
+- PostgreSQL Row-Level Security (aktiviert und erzwungen) auf allen Mandantentabellen und auf
+  `companies`, jeweils für Lesen und Schreiben; ohne Mandantenkontext ist nichts sichtbar.
+- Eng begrenzte `SECURITY DEFINER`-Funktionen für das Nachschlagen vor dem Login (E-Mail,
+  Einmal-Token, Refresh-Token, Kurzname); Eigentümerrolle `app_auth_lookup` ohne Login und nur
+  mit spaltenweisen Leserechten.
+- 28 Isolationstests: Lesen, Einfügen, Ändern, Löschen und Verschieben fremder Daten, Ende des
+  Mandantenkontexts mit der Transaktion, vergessene Filter im Anwendungscode sowie
+  Katalogprüfungen, die künftige Tabellen ohne RLS verhindern.
+- Testbericht `docs/Testberichte/v0.2.0.md`.
+
+### Geändert
+
+- Anmeldung, Token-Verarbeitung und Registrierung ermitteln den Mandanten über die neuen
+  Nachschlagefunktionen und lesen anschließend nur unter RLS.
+- Pull Requests werden per Merge-Commit zusammengeführt.
+
 ## [0.1.0] – 2026-09-30
 
 Phase 1: Grundgerüst und Authentifizierung.
@@ -48,5 +70,6 @@ Phase 1: Grundgerüst und Authentifizierung.
 - 49 automatisierte Backend-Tests und 3 End-to-End-Tests, u. a. zu Token-Diebstahl, CSRF, Rate-Limits,
   Rollenrechten, Datenbankrechten und Zugriff auf fremde Unternehmen.
 
-[Unveröffentlicht]: https://github.com/Norek89/supportpilot/compare/v0.1.0...HEAD
+[Unveröffentlicht]: https://github.com/Norek89/supportpilot/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Norek89/supportpilot/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Norek89/supportpilot/releases/tag/v0.1.0

@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
 from slugify import slugify
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 from sqlalchemy.exc import IntegrityError
 
 from app.config import Settings
@@ -59,8 +59,11 @@ class AuthService:
     # --- lookups -------------------------------------------------------------------------
 
     async def _find_user_by_email(self, email: str) -> User | None:
-        # NOTE: cross-tenant lookup (tenant unknown before login). Phase 2 moves this behind a
-        # narrow SECURITY DEFINER function once RLS is enabled.
+        """Resolve the tenant via the narrow lookup function, then read the user under RLS."""
+        company_id = await self.session.scalar(select(func.auth_company_for_email(email)))
+        if company_id is None:
+            return None
+        await self.session.set_tenant(company_id)
         result = await self.session.execute(select(User).where(User.email == email))
         return result.scalar_one_or_none()
 
@@ -74,8 +77,8 @@ class AuthService:
         base = slugify(name, max_length=60, word_boundary=True) or "firma"
         slug = base
         for _ in range(5):
-            exists = await self.session.scalar(select(Company.id).where(Company.slug == slug))
-            if exists is None:
+            # Slugs are global, but other tenants' rows are invisible under RLS.
+            if not await self.session.scalar(select(func.company_slug_exists(slug))):
                 return slug
             slug = f"{base}-{generate_token()[:6].lower()}"
         return f"{base}-{uuid.uuid4().hex[:12]}"
@@ -106,16 +109,20 @@ class AuthService:
         return raw
 
     async def _consume_user_token(self, raw: str, purpose: TokenPurpose) -> User:
+        token_hash = hash_token(raw)
+        company_id = await self.session.scalar(select(func.auth_company_for_user_token(token_hash)))
+        if company_id is None:
+            raise InvalidToken()
+        await self.session.set_tenant(company_id)
         token = (
             await self.session.execute(
                 select(UserToken)
-                .where(UserToken.token_hash == hash_token(raw), UserToken.purpose == purpose)
+                .where(UserToken.token_hash == token_hash, UserToken.purpose == purpose)
                 .with_for_update()
             )
         ).scalar_one_or_none()
         if token is None or token.used_at is not None or token.expires_at <= _now():
             raise InvalidToken()
-        await self.session.set_tenant(token.company_id)
         token.used_at = _now()
         user = await self.session.get(User, token.user_id)
         if user is None or not user.is_active:
@@ -291,7 +298,6 @@ class AuthService:
 
     async def refresh(self, raw: str | None) -> SessionTokens:
         record = await sessions.consume_user_refresh_token(self.session, raw)
-        await self.session.set_tenant(record.company_id)
         user = await self.session.get(User, record.user_id)
         company = await self.get_company(record.company_id)
         if (
@@ -308,7 +314,7 @@ class AuthService:
         return tokens
 
     async def logout(self, raw: str | None) -> None:
-        await sessions.revoke_by_raw_token(self.session, RefreshToken, raw)
+        await sessions.revoke_user_session(self.session, raw)
         await self.session.commit()
 
     async def forgot_password(self, email: str) -> None:

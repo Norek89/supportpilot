@@ -48,7 +48,7 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101", "S105", "S106"]
+"tests/**" = ["S101", "S105", "S106", "S608"]  # S608: table names are test constants
 
 [tool.mypy]
 python_version = "3.12"

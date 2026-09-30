@@ -3,7 +3,7 @@
 Überblick über die technischen und organisatorischen Maßnahmen (TOM), den Datenfluss und
 Unterauftragnehmer. *Keine Rechtsberatung.* Das Dokument wird mit jeder Phase fortgeschrieben.
 
-> Stand: Version 0.1.0
+> Stand: Version 0.2.0
 
 ## 1. Grundsätze
 
@@ -36,8 +36,14 @@ Redis. Der Reverse-Proxy schreibt kein Zugriffsprotokoll mit IP-Adressen.
 - Sofortiger Entzug des Zugangs bei Deaktivierung von Benutzer oder Unternehmen.
 
 **Trennungskontrolle**
-- Jede Mandantentabelle mit `company_id NOT NULL`; Row-Level Security (ab Phase 2).
+- Jede Mandantentabelle mit `company_id NOT NULL`.
+- PostgreSQL Row-Level Security auf allen Mandantentabellen, aktiviert und erzwungen, für Lesen
+  und Schreiben; ohne gesetzten Mandanten ist nichts sichtbar (Default Deny).
+- Zusätzliche Filterung nach Unternehmen im Anwendungscode (Defense in Depth).
 - Getrennte Datenbankrollen mit minimalen Rechten; Plattformdaten für die Anwendung unsichtbar.
+- Nachschlagen vor dem Login nur über eng begrenzte Datenbankfunktionen, die ausschließlich eine
+  Unternehmens-ID zurückgeben.
+- Automatisierte Nachweise (Isolationstests) in jedem CI-Lauf; siehe `docs/Testberichte/`.
 
 **Integrität und Nachvollziehbarkeit**
 - Audit-Log für administrative Aktionen, für die Anwendung nur anfügbar.

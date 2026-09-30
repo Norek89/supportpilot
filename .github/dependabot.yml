@@ -16,3 +16,9 @@ updates:
     directories: ["/backend", "/frontend"]
     schedule: { interval: monthly }
     commit-message: { prefix: "build" }
+    # Runtime versions are a deliberate decision (Python 3.12, Node.js 22), not an auto-update.
+    ignore:
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]

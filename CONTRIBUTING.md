@@ -94,6 +94,11 @@ uv run alembic revision --autogenerate -m "kurze beschreibung"
 ```
 
 Generierte Migrationen immer prüfen und ggf. von Hand anpassen (Berechtigungen, RLS-Richtlinien).
+
+**Neue Mandantentabelle?** Sie braucht `company_id NOT NULL` (über `TenantMixin`), in derselben
+Migration `ENABLE`/`FORCE ROW LEVEL SECURITY`, die Richtlinie `tenant_isolation` sowie die
+Rechte für `app_user`/`app_platform`. Außerdem muss sie in `TENANT_TABLES` der
+Isolationstests ergänzt werden – die Katalogtests in `tests/isolation/` schlagen sonst fehl.
 `uv run alembic check` muss nach jeder Änderung „No new upgrade operations detected“ melden.
 
 ## Pull-Request-Ablauf
@@ -102,7 +107,8 @@ Generierte Migrationen immer prüfen und ggf. von Hand anpassen (Berechtigungen,
 2. Änderungen mit Tests umsetzen; alle Prüfungen lokal ausführen.
 3. PR mit deutscher Beschreibung anhand der Vorlage eröffnen.
 4. Die CI (Lint, Typen, Tests, Build, E2E) muss grün sein.
-5. Review abwarten, dann per „Squash and merge“ zusammenführen.
+5. Review abwarten, dann per **Merge-Commit** zusammenführen (die kleinen, fachlichen Commits
+   bleiben so in der Historie erhalten).
 
 ## Geheimnisse
 

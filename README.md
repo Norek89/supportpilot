@@ -8,7 +8,7 @@ Unternehmenswebsite beantwortet Kundenfragen **ausschließlich** auf Basis diese
 Findet das System keine ausreichend sichere Antwort, übergibt es das Gespräch an einen Menschen
 und legt ein Ticket an – es wird nicht geraten.
 
-> **Status:** in Entwicklung (Phase 1 von 7 – Grundgerüst und Authentifizierung).
+> **Status:** in Entwicklung (Phase 2 von 7 abgeschlossen – Mandantentrennung).
 > Siehe [CHANGELOG.md](CHANGELOG.md).
 
 ## Funktionen
@@ -16,7 +16,7 @@ und legt ein Ticket an – es wird nicht geraten.
 | Bereich | Umfang (MVP) | Status |
 |---|---|---|
 | Konten | Firmenregistrierung, Anmeldung, E-Mail-Bestätigung, Passwort zurücksetzen, Rollen, Team-Einladungen | ✅ Phase 1 |
-| Mandantentrennung | PostgreSQL Row-Level Security + Tests zur Datenisolation | ⏳ Phase 2 |
+| Mandantentrennung | PostgreSQL Row-Level Security + Tests zur Datenisolation | ✅ Phase 2 |
 | Wissensdatenbank | Upload, Textextraktion, Chunking, Embeddings, FAQ, Re-Indexierung | ⏳ Phase 3 |
 | Chat-Widget | Einbettbares Skript, quellenbasierte Antworten (RAG) | ⏳ Phase 4 |
 | Übergabe an Menschen | Operator-Posteingang, Live-Übernahme, Tickets | ⏳ Phase 5 |
