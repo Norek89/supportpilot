@@ -31,8 +31,14 @@ Phase 3: Wissensdatenbank und KI-Antworten (RAG).
 - Docker-Dienste `embeddings` (text-embeddings-inference) und `clamav` im Profil `full`.
 - ADR 0010 (Antwortentscheidung und Prompt-Schutz); Testbericht `docs/Testberichte/v0.3.0.md`.
 
+### Behoben
+
+- Der Celery-Worker lädt alle Datenmodelle, bevor Dokumente verarbeitet werden.
+
 ### Sicherheit
 
+- Rate-Limits verwenden ein gleitendes Zeitfenster; an Fenstergrenzen ist keine doppelte Anzahl
+  von Versuchen mehr möglich.
 - Row-Level Security auch für `documents`, `faq_items` und `chunks`; Isolationstests für
   Vektorsuche, Dokumente, FAQ und verschlüsselte Dateien.
 
