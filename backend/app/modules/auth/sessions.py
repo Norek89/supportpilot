@@ -4,13 +4,14 @@ import uuid
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import Settings
 from app.core.errors import Unauthorized
 from app.core.logging import get_logger
 from app.core.security import generate_token, hash_token
+from app.db import TenantSession
 from app.modules.auth.models import PlatformRefreshToken, RefreshToken
 
 log = get_logger(__name__)
@@ -97,7 +98,17 @@ async def _consume[T: (RefreshToken, PlatformRefreshToken)](
     return record
 
 
-async def consume_user_refresh_token(session: AsyncSession, raw: str | None) -> RefreshToken:
+async def _enter_refresh_token_tenant(session: TenantSession, raw: str | None) -> None:
+    """Refresh tokens arrive before the tenant is known: resolve it via the lookup function."""
+    if not raw:
+        return
+    company_id = await session.scalar(select(func.auth_company_for_refresh_token(hash_token(raw))))
+    if company_id is not None:
+        await session.set_tenant(company_id)
+
+
+async def consume_user_refresh_token(session: TenantSession, raw: str | None) -> RefreshToken:
+    await _enter_refresh_token_tenant(session, raw)
     return await _consume(session, RefreshToken, raw)
 
 
@@ -117,6 +128,11 @@ async def revoke_family(
         .where(model.family_id == family_id, model.revoked_at.is_(None))
         .values(revoked_at=_now())
     )
+
+
+async def revoke_user_session(session: TenantSession, raw: str | None) -> None:
+    await _enter_refresh_token_tenant(session, raw)
+    await revoke_by_raw_token(session, RefreshToken, raw)
 
 
 async def revoke_by_raw_token(
