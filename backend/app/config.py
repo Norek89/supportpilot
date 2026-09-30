@@ -64,6 +64,8 @@ class Settings(BaseSettings):
 
     redis_url: RedisDsn = RedisDsn("redis://localhost:6379/0")
     rate_limit_backend: RateLimitBackend = RateLimitBackend.REDIS
+    # Company registrations per client IP and hour (raised only for automated test stacks).
+    register_rate_limit_per_hour: int = Field(default=5, ge=1)
 
     job_execution: JobExecution = JobExecution.CELERY
 
@@ -93,6 +95,10 @@ class Settings(BaseSettings):
     retrieval_threshold: float = Field(default=0.5, ge=0.0, le=1.0)
     retrieval_top_k: int = Field(default=5, ge=1, le=20)
     max_question_chars: int = 2000
+
+    # --- Live updates (SSE) ---
+    sse_max_seconds: int = Field(default=300, ge=1)
+    sse_heartbeat_seconds: float = Field(default=15.0, gt=0)
 
     email_delivery: EmailDelivery = EmailDelivery.CELERY
     mail_from: str = "SupportPilot <no-reply@example.de>"

@@ -8,7 +8,12 @@ from app.config import RateLimitBackend, Settings, get_settings
 from app.core.cookies import cookie_names
 from app.core.errors import register_error_handlers
 from app.core.logging import configure_logging
-from app.core.middleware import CSRFMiddleware, RequestIdMiddleware, SecurityHeadersMiddleware
+from app.core.middleware import (
+    CSRFMiddleware,
+    RequestIdMiddleware,
+    SecurityHeadersMiddleware,
+    WidgetCORSMiddleware,
+)
 from app.core.rate_limit import (
     MemoryRateLimitStore,
     RateLimiter,
@@ -20,11 +25,14 @@ from app.db import init_database
 from app.mail.sender import init_dispatcher
 from app.modules import health
 from app.modules.auth.router import router as auth_router
+from app.modules.chat.channels_router import router as channels_router
+from app.modules.chat.widget_router import router as widget_router
 from app.modules.knowledge.jobs import init_jobs
 from app.modules.knowledge.router import router as knowledge_router
 from app.modules.platform_admin.router import router as platform_router
 from app.modules.users.router import router as users_router
 from app.providers.registry import close_providers, init_providers
+from app.realtime.bus import MemoryEventBus, RedisEventBus, init_event_bus
 
 API_PREFIX = "/api/v1"
 # Public, cookie-less endpoints (chat widget, phase 4) are exempt from CSRF checks.
@@ -46,6 +54,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         else:
             store = MemoryRateLimitStore()
         init_rate_limiter(RateLimiter(store))
+        init_event_bus(RedisEventBus(redis) if redis is not None else MemoryEventBus())
         init_dispatcher(settings)
         init_providers(settings)
         init_jobs(settings)
@@ -76,6 +85,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allowed_origins=frozenset({settings.frontend_url.rstrip("/")}),
         exempt_prefixes=CSRF_EXEMPT_PREFIXES,
     )
+    app.add_middleware(WidgetCORSMiddleware, prefix=f"{API_PREFIX}/widget/")
     app.add_middleware(SecurityHeadersMiddleware, hsts=settings.is_production)
     app.add_middleware(RequestIdMiddleware)
 
@@ -83,5 +93,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(auth_router, prefix=API_PREFIX)
     app.include_router(users_router, prefix=API_PREFIX)
     app.include_router(knowledge_router, prefix=API_PREFIX)
+    app.include_router(channels_router, prefix=API_PREFIX)
+    app.include_router(widget_router, prefix=API_PREFIX)
     app.include_router(platform_router, prefix=API_PREFIX)
     return app
