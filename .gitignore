@@ -46,3 +46,6 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 *.swp
+
+# --- Test reports (published by CI, versioned copies live in docs/Testberichte) ---
+reports/

@@ -1,0 +1,26 @@
+# Testberichte
+
+Zu jeder Version wird ein Testbericht mit **allen** Tests und ihrem Ergebnis abgelegt –
+bestandene wie fehlgeschlagene. Die Berichte werden aus den JUnit-Ausgaben mit
+`backend/scripts/test_report.py` erzeugt.
+
+| Version | Phase | Backend | End-to-End | Bericht |
+|---|---|---|---|---|
+| v0.1.0 | 1 – Grundgerüst und Authentifizierung | 49/49 ✅ | 3/3 ✅ | [v0.1.0.md](v0.1.0.md) |
+
+## Ergebnisse jedes CI-Laufs
+
+Jeder Lauf der GitHub-Actions-Pipeline veröffentlicht seine Ergebnisse – auch wenn Tests
+fehlschlagen:
+
+- **Zusammenfassung:** *Actions* → gewünschter Lauf → *Summary* (Tabelle aller Tests).
+- **Artefakte** (90 Tage aufbewahrt): `testergebnisse-backend` (JUnit-XML) und
+  `testergebnisse-e2e` (JUnit-XML, Playwright-HTML-Bericht, Traces fehlgeschlagener Tests).
+
+## Bericht lokal erzeugen
+
+```bash
+cd backend && uv run pytest --junitxml=reports/backend-junit.xml
+cd ../frontend && npm run test:e2e        # schreibt reports/e2e-junit.xml
+cd .. && python backend/scripts/test_report.py --title "Backend" backend/reports/backend-junit.xml
+```

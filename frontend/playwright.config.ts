@@ -10,7 +10,12 @@ export default defineConfig({
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
+  // JUnit + HTML are always written so every run (passed and failed) can be published.
+  reporter: [
+    [process.env.CI ? "github" : "list"],
+    ["html", { open: "never" }],
+    ["junit", { outputFile: "reports/e2e-junit.xml" }],
+  ],
   use: {
     baseURL: process.env.E2E_BASE_URL ?? "http://localhost:8080",
     locale: "de-DE",

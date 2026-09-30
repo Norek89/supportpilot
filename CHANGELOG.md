@@ -38,12 +38,14 @@ Phase 1: Grundgerüst und Authentifizierung.
 - Docker-Compose-Umgebung mit PostgreSQL/pgvector, Redis, Mailpit, Caddy, Backend, Worker und
   Frontend.
 - GitHub-Actions-CI: Lint, Typprüfung, Tests, Build und End-to-End-Tests.
+- Veröffentlichung aller Testergebnisse (bestanden und fehlgeschlagen) in jedem CI-Lauf als
+  Zusammenfassung und Artefakt; versionierter Testbericht unter `docs/Testberichte/`.
 - Deutschsprachige Projektdokumentation, PR- und Issue-Vorlagen.
 
 ### Sicherheit
 
 - Passwort-Hashing mit Argon2id, Mindestlänge 12 Zeichen.
-- 47 automatisierte Backend-Tests, u. a. zu Token-Diebstahl, CSRF, Rate-Limits,
+- 49 automatisierte Backend-Tests und 3 End-to-End-Tests, u. a. zu Token-Diebstahl, CSRF, Rate-Limits,
   Rollenrechten, Datenbankrechten und Zugriff auf fremde Unternehmen.
 
 [Unveröffentlicht]: https://github.com/OWNER/supportpilot/compare/v0.1.0...HEAD
