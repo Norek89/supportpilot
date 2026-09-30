@@ -9,7 +9,7 @@ configure_logging(settings.log_level, json=settings.is_production)
 celery_app = Celery(
     "supportpilot",
     broker=str(settings.redis_url),
-    include=["app.worker.tasks.email"],
+    include=["app.worker.tasks.email", "app.worker.tasks.knowledge"],
 )
 celery_app.conf.update(
     task_serializer="json",
