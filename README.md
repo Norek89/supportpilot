@@ -1,0 +1,93 @@
+# SupportPilot
+
+KI-gestützter Kundensupport-Assistent als mandantenfähige B2B-SaaS für kleine und mittlere
+Unternehmen in Deutschland. *(Arbeitstitel)*
+
+Jedes Unternehmen lädt sein eigenes Wissen hoch (PDF, Texte, FAQ). Ein Chat-Widget auf der
+Unternehmenswebsite beantwortet Kundenfragen **ausschließlich** auf Basis dieses Wissens.
+Findet das System keine ausreichend sichere Antwort, übergibt es das Gespräch an einen Menschen
+und legt ein Ticket an – es wird nicht geraten.
+
+> **Status:** in Entwicklung (Phase 1 von 7 – Grundgerüst und Authentifizierung).
+> Siehe [CHANGELOG.md](CHANGELOG.md).
+
+## Funktionen
+
+| Bereich | Umfang (MVP) | Status |
+|---|---|---|
+| Konten | Firmenregistrierung, Anmeldung, E-Mail-Bestätigung, Passwort zurücksetzen, Rollen, Team-Einladungen | ✅ Phase 1 |
+| Mandantentrennung | PostgreSQL Row-Level Security + Tests zur Datenisolation | ⏳ Phase 2 |
+| Wissensdatenbank | Upload, Textextraktion, Chunking, Embeddings, FAQ, Re-Indexierung | ⏳ Phase 3 |
+| Chat-Widget | Einbettbares Skript, quellenbasierte Antworten (RAG) | ⏳ Phase 4 |
+| Übergabe an Menschen | Operator-Posteingang, Live-Übernahme, Tickets | ⏳ Phase 5 |
+| Dashboards | Gespräche, Lösungsquote, Wissenslücken; Superadmin-Bereich | ⏳ Phase 6 |
+| Härtung | Sicherheit, Betrieb, vollständige Dokumentation | ⏳ Phase 7 |
+
+## Schnellstart (Docker)
+
+Voraussetzungen: Docker Desktop (bzw. Docker Engine mit Compose v2), Git.
+
+```bash
+cp .env.example .env            # Platzhalter "change-me…" ersetzen!
+docker compose -f infra/docker-compose.yml --env-file .env up --build
+```
+
+| Dienst | Adresse |
+|---|---|
+| Web-App | http://localhost:8080 |
+| API-Dokumentation (nur Entwicklung) | http://localhost:8080/api/docs |
+| Mailpit (fängt alle E-Mails ab) | http://localhost:8025 |
+
+Superadmin (Plattformbetreiber) anlegen:
+
+```bash
+docker compose -f infra/docker-compose.yml --env-file .env exec backend \
+  python -m app.cli create-superadmin --email admin@example.de
+```
+
+Die Plattform-Administration ist unter http://localhost:8080/platform/login erreichbar.
+
+Entwicklung ohne Docker, Tests und Code-Stil: siehe [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Architekturüberblick
+
+```
+Browser / Kundenwebsite
+        │ HTTPS
+        ▼
+     Caddy ──► Frontend (Next.js, Deutsch/Englisch)
+        │
+        └─/api─► Backend (FastAPI) ──► PostgreSQL 16 + pgvector (Row-Level Security)
+                    │                   Redis (Warteschlange, Rate-Limits)
+                    ▼
+               Celery-Worker (E-Mails, später Dokumentverarbeitung)
+```
+
+- **Backend:** Python 3.12, FastAPI, SQLAlchemy 2 (async), Alembic, Pydantic v2
+- **Frontend:** Next.js 16 (App Router), TypeScript, Tailwind CSS, next-intl
+- **Widget:** eigenständiges JavaScript ohne Abhängigkeiten (ab Phase 4)
+- **KI:** austauschbar hinter einer `LLMProvider`-Schnittstelle (Claude als Standard)
+
+Architekturentscheidungen sind in [`docs/adr/`](docs/adr/) dokumentiert.
+
+## Repository-Struktur
+
+```
+backend/    FastAPI-Anwendung, Migrationen, Tests
+frontend/   Next.js-Anwendung (Admin-, Operator- und Plattformoberfläche)
+widget/     Chat-Widget (ab Phase 4)
+infra/      docker-compose, Caddy, Datenbank-Initialisierung
+docs/       Handbücher, Betrieb, Datenschutz, ADRs
+```
+
+## Dokumentation
+
+- [Admin-Anleitung](docs/Admin-Anleitung.md) – Einrichtung für Unternehmen
+- [Benutzerhandbuch](docs/Benutzerhandbuch.md) – für Operatoren
+- [Datenschutz und Sicherheit](docs/Datenschutz-und-Sicherheit.md)
+- [Betrieb](docs/Betrieb.md) – Deployment, Backups, Updates
+- [Sicherheitslücken melden](SECURITY.md)
+
+## Lizenz
+
+Proprietär – alle Rechte vorbehalten. Siehe [LICENSE](LICENSE).
