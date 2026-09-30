@@ -21,6 +21,10 @@ TENANT_TABLES = (
     "documents",
     "faq_items",
     "chunks",
+    "channels",
+    "conversations",
+    "messages",
+    "message_sources",
 )
 
 # Identical knowledge in both companies: vector search must still never cross tenants.
@@ -46,6 +50,25 @@ async def _populate(api: Api, admin: str, operator: str, company: str) -> None:
         {"question": f"Geheimfrage von {company}?", "answer": f"Geheime Antwort von {company}."},
     )
     assert faq.status_code == 201, faq.text
+    # Widget with one conversation (visitor message, bot answer with sources).
+    origin = f"https://{company.lower().replace(' ', '-')}.example"
+    widget = await api.patch(
+        "/api/v1/channels/widget", {"is_enabled": True, "allowed_origins": [origin]}
+    )
+    assert widget.status_code == 200, widget.text
+    key = widget.json()["public_key"]
+    started = await api.client.post(
+        "/api/v1/widget/conversations", json={"key": key}, headers={"Origin": origin}
+    )
+    assert started.status_code == 201, started.text
+    body = started.json()
+    reply = await api.client.post(
+        f"/api/v1/widget/conversations/{body['conversation_id']}/messages",
+        json={"content": f"Geheimfrage von {company}?"},
+        headers={"Origin": origin, "Authorization": f"Bearer {body['token']}"},
+    )
+    assert reply.status_code == 201, reply.text
+    assert reply.json()["items"][1]["sender"] == "bot", reply.text
     await api.post("/api/v1/auth/logout")
 
 

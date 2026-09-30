@@ -23,6 +23,8 @@ LOOKUP_FUNCTIONS = {
     "auth_company_for_user_token",
     "auth_company_for_refresh_token",
     "company_slug_exists",
+    "widget_company_for_key",
+    "widget_company_for_conversation",
 }
 
 
@@ -124,4 +126,9 @@ async def test_lookup_role_can_only_read_key_columns(owner_engine: AsyncEngine) 
         ("refresh_tokens", "company_id"),
         ("refresh_tokens", "token_hash"),
         ("companies", "slug"),
+        ("channels", "company_id"),
+        ("channels", "public_key"),
+        ("conversations", "id"),
+        ("conversations", "company_id"),
+        ("conversations", "visitor_token_hash"),
     }
