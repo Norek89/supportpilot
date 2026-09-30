@@ -10,6 +10,7 @@
 
 	@api path /api/*
 	handle @api {
+		# Includes the widget's live updates (SSE); Caddy flushes text/event-stream immediately.
 		reverse_proxy backend:8000
 	}
 

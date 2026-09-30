@@ -3,7 +3,7 @@
 Diese Anleitung richtet sich an Administratorinnen und Administratoren eines Unternehmens, das
 SupportPilot nutzt. Sie wird mit jeder Ausbaustufe erweitert.
 
-> Stand: Version 0.3.0 – Konto, Team und Wissensdatenbank. Das Chat-Widget folgt.
+> Stand: Version 0.4.0 – Konto, Team, Wissensdatenbank und Website-Chat.
 
 ## 1. Unternehmen registrieren
 
@@ -106,3 +106,29 @@ Der Assistent **rät nie**: Findet er keine ausreichend passende Stelle, übergi
 - **KI-Modell:** *Claude Haiku 4.5* (schnell, günstig – empfohlen) oder *Claude Sonnet 5.5*
   (ausführlichere Antworten, höhere Kosten).
 - **Standard verwenden** setzt beide Werte auf die Plattform-Vorgaben zurück.
+
+## 6. Website-Chat einbinden
+
+Unter **Website-Chat** richten Sie den Chat-Assistenten für Ihre Website ein.
+
+1. **Freigegebene Websites:** Tragen Sie die Adressen Ihrer Website ein, z. B.
+   `https://www.ihre-firma.de` – je Zeile eine. Nur dort erscheint der Chat.
+2. **Aktiv** anhaken, **Titel**, **Begrüßung**, **Farbe** und **Position** wählen.
+   Optional den Link zu Ihrer Datenschutzerklärung eintragen.
+3. **Speichern**.
+4. Den **Einbindungscode** kopieren und vor dem schließenden `</body>`-Tag Ihrer Website
+   einfügen (bei Baukastensystemen meist unter „Eigener Code“ oder „Footer-Code“).
+
+Mit **Vorschau auf dieser Seite** können Sie den Chat sofort in SupportPilot ausprobieren.
+
+**Was Besucher sehen:** einen Chat-Button unten auf der Seite. Der Assistent antwortet nur aus
+Ihrer Wissensdatenbank und nennt die Quelle. Weiß er etwas nicht sicher, sagt er das und leitet
+die Anfrage an Ihr Team weiter. Besucher können auch jederzeit „Mit einem Menschen sprechen“
+wählen. *(Der Posteingang für Ihr Team folgt in der nächsten Version.)*
+
+**Neuen Schlüssel erzeugen:** Macht den bisherigen Einbindungscode ungültig (z. B. wenn er auf
+einer fremden Website auftaucht). Danach den neuen Code auf Ihrer Website einsetzen.
+
+**Datenschutz:** Der Chat setzt keine Cookies. Hinweise zur Einbindung, zur Einwilligung und
+einen Baustein für Ihre Datenschutzerklärung finden Sie unter `docs/vorlagen/`
+(*keine Rechtsberatung*).

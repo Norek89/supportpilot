@@ -14,7 +14,7 @@ export function Overview() {
   const steps = [
     { label: t("stepTeam"), href: "/team" as const, available: me.role === "company_admin" },
     { label: t("stepKnowledge"), href: "/knowledge" as const, available: true },
-    { label: t("stepWidget"), href: null, available: false },
+    { label: t("stepWidget"), href: "/widget" as const, available: me.role === "company_admin" },
   ];
 
   return (

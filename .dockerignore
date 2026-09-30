@@ -1,0 +1,15 @@
+# Used by builds with the repository root as context (frontend + widget).
+.git
+**/node_modules
+**/.next
+**/dist
+**/.venv
+**/__pycache__
+**/playwright-report
+**/test-results
+**/reports
+frontend/public/widget
+backend
+docs
+.env
+.env.*

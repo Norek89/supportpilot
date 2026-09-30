@@ -7,6 +7,37 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unveröffentlicht]
 
+## [0.4.0] – 2026-10-01
+
+Phase 4: Chat-Widget für die Websites der Kunden.
+
+### Hinzugefügt
+
+- Einbettbares Chat-Widget (`/widget/v1.js`, ~13 KB, ohne Abhängigkeiten): Shadow DOM,
+  barrierearm (Dialog, Live-Region, Tastatur), mobil als Vollbild, Deutsch/Englisch,
+  Farbe/Titel/Begrüßung/Position einstellbar, KI-Hinweis und Link zur Datenschutzerklärung.
+- Öffentliche Widget-API: Konfiguration, Unterhaltung starten, Nachrichten, Verlauf,
+  Übergabe an einen Menschen, Live-Updates per Server-Sent Events.
+- Unterhaltungen, Nachrichten und **gespeicherte Antwort-Quellen** je KI-Antwort
+  (Nachvollziehbarkeit); Übergabe setzt die Unterhaltung auf „wartet auf Mitarbeiter“.
+- Kanal-Adapter-Schnittstelle (`ChannelAdapter`) für spätere Kanäle wie E-Mail oder WhatsApp.
+- Admin-Seite „Website-Chat“: Aktivierung, freigegebene Websites, Darstellung,
+  Einbindungscode, Vorschau, Schlüsselrotation.
+- Vorlagen (Deutsch, keine Rechtsberatung): Hinweise zur Widget-Einbindung inkl.
+  Einwilligungsfrage und Baustein für die Datenschutzerklärung.
+- ADR 0011 (Sicherheits- und Datenschutzmodell des Widgets); Testbericht
+  `docs/Testberichte/v0.4.0.md`; CI-Job für das Widget (Typen, Format, Build mit Größenlimit).
+
+### Sicherheit
+
+- Widget nur auf freigegebenen Websites (Origin-Prüfung), CORS nur für die Widget-API und ohne
+  Credentials, Besucher-Token nur als Hash gespeichert und nie in URLs, keine Cookies.
+- Darstellung ausschließlich als Text – eingeschleustes HTML wird nicht ausgeführt.
+- Row-Level Security für `channels`, `conversations`, `messages`, `message_sources`; zwei neue,
+  eng begrenzte Nachschlagefunktionen; Isolationstests erweitert.
+- Rate-Limits für Widget-Konfiguration, Unterhaltungsstart und Nachrichten.
+- Registrierungs-Limit je IP konfigurierbar (`REGISTER_RATE_LIMIT_PER_HOUR`, Standard 5).
+
 ## [0.3.0] – 2026-09-30
 
 Phase 3: Wissensdatenbank und KI-Antworten (RAG).
@@ -106,7 +137,8 @@ Phase 1: Grundgerüst und Authentifizierung.
 - 49 automatisierte Backend-Tests und 3 End-to-End-Tests, u. a. zu Token-Diebstahl, CSRF, Rate-Limits,
   Rollenrechten, Datenbankrechten und Zugriff auf fremde Unternehmen.
 
-[Unveröffentlicht]: https://github.com/Norek89/supportpilot/compare/v0.3.0...HEAD
+[Unveröffentlicht]: https://github.com/Norek89/supportpilot/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/Norek89/supportpilot/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Norek89/supportpilot/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Norek89/supportpilot/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Norek89/supportpilot/releases/tag/v0.1.0

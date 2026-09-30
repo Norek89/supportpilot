@@ -39,7 +39,9 @@
     "unsupported_file_type": "This file type is not supported. PDF and text files (UTF-8) are allowed.",
     "malware_detected": "The file was rejected by the virus scanner and was not stored.",
     "scanner_unavailable": "The virus scanner is currently unavailable. Please try again in a few minutes.",
-    "document_duplicate": "This file has already been uploaded."
+    "document_duplicate": "This file has already been uploaded.",
+    "widget_unavailable": "The chat widget is not available.",
+    "conversation_closed": "This conversation has ended."
   },
   "validation": {
     "required": "This field is required.",
@@ -114,7 +116,8 @@
       "comingSoon": "Coming soon",
       "openMenu": "Open menu",
       "closeMenu": "Close menu",
-      "mainNavigation": "Main navigation"
+      "mainNavigation": "Main navigation",
+      "widget": "Website chat"
     },
     "roles": {
       "company_admin": "Administrator",
@@ -269,6 +272,40 @@
         "save": "Save settings",
         "saved": "Settings saved."
       }
+    },
+    "widget": {
+      "title": "Website chat",
+      "subtitle": "Embed the chat assistant on your website.",
+      "status": "Status",
+      "enabled": "Active – the chat appears on the approved websites",
+      "disabled": "Disabled",
+      "domains": "Approved websites",
+      "domainsHint": "One address per line, e.g. https://www.your-company.com. The chat only works on these websites.",
+      "look": "Appearance",
+      "chatTitle": "Title",
+      "greeting": "Greeting",
+      "color": "Color",
+      "position": "Position",
+      "positions": {
+        "right": "Bottom right",
+        "left": "Bottom left"
+      },
+      "privacyUrl": "Link to your privacy policy",
+      "privacyHint": "Linked in the chat (https://…).",
+      "save": "Save",
+      "saved": "Settings saved.",
+      "embed": "Embedding",
+      "embedHint": "Insert this code before the closing </body> tag of your website.",
+      "copy": "Copy code",
+      "copied": "Copied!",
+      "preview": "Preview on this page",
+      "previewHint": "Shows the chat at the bottom of this page so you can try it.",
+      "previewActive": "Preview is active – the chat button appears at the bottom of the page.",
+      "rotate": "Generate new key",
+      "rotateConfirm": "The current embed code will stop working and must be replaced on your website. Continue?",
+      "rotated": "New key generated. Please update the code on your website.",
+      "needsDomain": "Add at least one website so the chat appears there.",
+      "legal": "Notes on privacy and consent are in the admin guide (no legal advice)."
     }
   },
   "platform": {

@@ -100,10 +100,31 @@ jobs:
       - name: Build
         run: npm run build
 
+  widget:
+    name: Chat-Widget (Typen, Format, Build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: widget
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: widget/package-lock.json
+      - run: npm ci
+      - name: TypeScript
+        run: npm run typecheck
+      - name: Prettier
+        run: npm run format:check
+      - name: Build (inkl. Größenlimit)
+        run: npm run build
+
   e2e:
     name: End-to-End (docker compose + Playwright)
     runs-on: ubuntu-latest
-    needs: [backend, frontend]
+    needs: [backend, frontend, widget]
     steps:
       - uses: actions/checkout@v7
       - name: .env für CI erzeugen
@@ -117,6 +138,8 @@ jobs:
           sed -i "s|^LLM_PROVIDER=.*|LLM_PROVIDER=fake|" .env
           sed -i "s|^CLAMAV_ENABLED=.*|CLAMAV_ENABLED=false|" .env
           sed -i "s|^RETRIEVAL_THRESHOLD=.*|RETRIEVAL_THRESHOLD=0.2|" .env
+          # All e2e registrations come from one IP (incl. retries).
+          echo "REGISTER_RATE_LIMIT_PER_HOUR=100" >> .env
       - name: Stack starten
         run: docker compose -f infra/docker-compose.yml --env-file .env up -d --build
       - name: Auf Bereitschaft warten

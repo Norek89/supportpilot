@@ -81,3 +81,16 @@ export interface AISettings {
   llm_model_override: string | null;
   allowed_llm_models: string[];
 }
+
+export interface WidgetChannel {
+  public_key: string;
+  is_enabled: boolean;
+  allowed_origins: string[];
+  settings: {
+    title: string;
+    greeting: string;
+    color: string;
+    position: "right" | "left";
+    privacy_url: string | null;
+  };
+}

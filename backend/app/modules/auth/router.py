@@ -9,7 +9,7 @@ from app.core.cookies import (
     set_session_cookies,
 )
 from app.core.errors import Unauthorized
-from app.core.rate_limit import get_rate_limiter, limit_by_ip
+from app.core.rate_limit import client_ip, get_rate_limiter, limit_by_ip
 from app.core.security import generate_token
 from app.modules.auth.deps import CurrentUser, get_auth_service, get_current_user
 from app.modules.auth.models import User
@@ -31,8 +31,17 @@ from app.modules.tenancy.models import Company
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
+
 # Limits per client IP; login is additionally limited per e-mail address.
-_register_limit = Depends(limit_by_ip("register", limit=5, window_seconds=3600))
+async def _register_limit(request: Request, settings: Settings = Depends(get_settings)) -> None:
+    await get_rate_limiter().check(
+        "register",
+        client_ip(request),
+        limit=settings.register_rate_limit_per_hour,
+        window_seconds=3600,
+    )
+
+
 _login_limit = Depends(limit_by_ip("login", limit=20, window_seconds=300))
 _email_limit = Depends(limit_by_ip("email_actions", limit=5, window_seconds=900))
 _token_limit = Depends(limit_by_ip("token_actions", limit=20, window_seconds=900))
@@ -64,7 +73,7 @@ async def csrf(
     "/register",
     status_code=status.HTTP_202_ACCEPTED,
     response_model=AcceptedResponse,
-    dependencies=[_register_limit],
+    dependencies=[Depends(_register_limit)],
 )
 async def register(
     data: RegisterRequest, service: AuthService = Depends(get_auth_service)

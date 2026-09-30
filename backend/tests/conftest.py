@@ -48,6 +48,8 @@ os.environ.update(
         "LLM_PROVIDER": "fake",
         # Calibrated for the fake hashing embedder (bge-m3 in production uses ~0.5).
         "RETRIEVAL_THRESHOLD": "0.2",
+        "SSE_MAX_SECONDS": "1",
+        "SSE_HEARTBEAT_SECONDS": "0.2",
         "DATABASE_URL": os.environ["TEST_DATABASE_URL"],
         "DATABASE_PLATFORM_URL": os.environ["TEST_DATABASE_PLATFORM_URL"],
         "DATABASE_MIGRATION_URL": os.environ["TEST_DATABASE_MIGRATION_URL"],

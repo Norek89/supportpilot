@@ -12,7 +12,8 @@ sondern als „Ersetzt durch ADR-xxxx“ markiert.
 | [0004](0004-embedding-modell.md) | Selbst gehostetes Embedding-Modell bge-m3 | Umgesetzt (v0.3.0) |
 | [0005](0005-authentifizierung.md) | Kurzlebige JWT und rotierende Refresh-Token in httpOnly-Cookies | Angenommen |
 | [0006](0006-plattform-administration.md) | Getrennte Plattform-Administration | Angenommen |
-| [0007](0007-echtzeit-sse.md) | Echtzeit per Server-Sent Events | Angenommen |
+| [0007](0007-echtzeit-sse.md) | Echtzeit per Server-Sent Events | Umgesetzt (v0.4.0) |
 | [0008](0008-dateien.md) | Verschlüsselte Dateiablage und Virenscan | Umgesetzt (v0.3.0) |
 | [0009](0009-ids-und-konten.md) | UUIDs, E-Mail-Normalisierung, ein Konto pro Adresse | Angenommen |
 | [0010](0010-antwortentscheidung-und-prompt-schutz.md) | Antwortentscheidung, Quellenbindung und Schutz vor Prompt-Injection | Umgesetzt (v0.3.0) |
+| [0011](0011-widget-sicherheitsmodell.md) | Sicherheits- und Datenschutzmodell des Chat-Widgets | Umgesetzt (v0.4.0) |

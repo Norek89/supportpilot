@@ -1,6 +1,7 @@
 # ADR 0007: Echtzeit per Server-Sent Events
 
-- **Status:** Angenommen (2026-09-30); Umsetzung in Phase 4/5
+- **Status:** Umgesetzt für das Widget in v0.4.0 (per `fetch`-Stream, damit das Besucher-Token
+  im Header statt in der URL übertragen wird); Operator-Posteingang folgt in Phase 5
 
 ## Kontext
 
