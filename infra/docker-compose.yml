@@ -2,12 +2,19 @@
 #   docker compose -f infra/docker-compose.yml --env-file .env up --build
 # App:     http://localhost:8080   (Caddy → frontend + /api → backend)
 # Mailpit: http://localhost:8025   (captures all outgoing e-mails)
+#
+# Profile "full" (COMPOSE_PROFILES=full in .env) adds the heavy services:
+#   embeddings – BAAI/bge-m3 via text-embeddings-inference (~2 GB model download on first start)
+#   clamav     – virus scanner (downloads signatures on first start, needs a few minutes)
+# Without the profile set EMBEDDING_PROVIDER=fake and CLAMAV_ENABLED=false (as CI does).
 name: supportpilot
 
 x-backend-env: &backend-env
   env_file: ../.env
   environment:
     FORWARDED_ALLOW_IPS: "*" # only reachable through Caddy on the internal network
+  volumes:
+    - uploads:/data/uploads
 
 services:
   postgres:
@@ -38,6 +45,19 @@ services:
       timeout: 3s
       retries: 20
 
+  embeddings:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.9
+    profiles: ["full"]
+    command: ["--model-id", "BAAI/bge-m3", "--max-client-batch-size", "64"]
+    volumes:
+      - embedding-models:/data
+
+  clamav:
+    image: clamav/clamav:stable
+    profiles: ["full"]
+    volumes:
+      - clamav-db:/var/lib/clamav
+
   mailpit:
     image: axllent/mailpit:latest
     ports:
@@ -45,7 +65,7 @@ services:
 
   migrate:
     build: ../backend
-    <<: *backend-env
+    env_file: ../.env
     command: ["alembic", "upgrade", "head"]
     depends_on:
       postgres:
@@ -91,3 +111,6 @@ services:
 
 volumes:
   postgres-data:
+  uploads:
+  embedding-models:
+  clamav-db:
