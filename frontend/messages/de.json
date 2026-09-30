@@ -39,7 +39,9 @@
     "unsupported_file_type": "Dieser Dateityp wird nicht unterstützt. Erlaubt sind PDF- und Textdateien (UTF-8).",
     "malware_detected": "Die Datei wurde vom Virenscanner abgelehnt und nicht gespeichert.",
     "scanner_unavailable": "Der Virenscanner ist gerade nicht erreichbar. Bitte versuchen Sie es in einigen Minuten erneut.",
-    "document_duplicate": "Diese Datei wurde bereits hochgeladen."
+    "document_duplicate": "Diese Datei wurde bereits hochgeladen.",
+    "widget_unavailable": "Das Chat-Widget ist nicht verfügbar.",
+    "conversation_closed": "Diese Unterhaltung ist beendet."
   },
   "validation": {
     "required": "Dieses Feld ist erforderlich.",
@@ -114,7 +116,8 @@
       "comingSoon": "Demnächst",
       "openMenu": "Menü öffnen",
       "closeMenu": "Menü schließen",
-      "mainNavigation": "Hauptnavigation"
+      "mainNavigation": "Hauptnavigation",
+      "widget": "Website-Chat"
     },
     "roles": {
       "company_admin": "Administrator",
@@ -269,6 +272,40 @@
         "save": "Einstellungen speichern",
         "saved": "Einstellungen gespeichert."
       }
+    },
+    "widget": {
+      "title": "Website-Chat",
+      "subtitle": "Binden Sie den Chat-Assistenten auf Ihrer Website ein.",
+      "status": "Status",
+      "enabled": "Aktiv – der Chat erscheint auf den freigegebenen Websites",
+      "disabled": "Deaktiviert",
+      "domains": "Freigegebene Websites",
+      "domainsHint": "Eine Adresse pro Zeile, z. B. https://www.ihre-firma.de. Der Chat funktioniert nur auf diesen Websites.",
+      "look": "Darstellung",
+      "chatTitle": "Titel",
+      "greeting": "Begrüßung",
+      "color": "Farbe",
+      "position": "Position",
+      "positions": {
+        "right": "Unten rechts",
+        "left": "Unten links"
+      },
+      "privacyUrl": "Link zu Ihrer Datenschutzerklärung",
+      "privacyHint": "Wird im Chat verlinkt (https://…).",
+      "save": "Speichern",
+      "saved": "Einstellungen gespeichert.",
+      "embed": "Einbindung",
+      "embedHint": "Fügen Sie diesen Code vor dem schließenden </body>-Tag Ihrer Website ein.",
+      "copy": "Code kopieren",
+      "copied": "Kopiert!",
+      "preview": "Vorschau auf dieser Seite",
+      "previewHint": "Zeigt den Chat unten auf dieser Seite, damit Sie ihn ausprobieren können.",
+      "previewActive": "Vorschau ist aktiv – der Chat-Button erscheint unten auf der Seite.",
+      "rotate": "Neuen Schlüssel erzeugen",
+      "rotateConfirm": "Der bisherige Einbindungscode funktioniert danach nicht mehr und muss auf Ihrer Website ersetzt werden. Fortfahren?",
+      "rotated": "Neuer Schlüssel erzeugt. Bitte aktualisieren Sie den Code auf Ihrer Website.",
+      "needsDomain": "Tragen Sie mindestens eine Website ein, damit der Chat dort erscheint.",
+      "legal": "Hinweise zu Datenschutz und Einwilligung finden Sie in der Admin-Anleitung (keine Rechtsberatung)."
     }
   },
   "platform": {

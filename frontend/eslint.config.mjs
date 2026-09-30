@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Built chat widget bundle (source and checks live in /widget).
+    "public/widget/**",
   ]),
 ]);
 

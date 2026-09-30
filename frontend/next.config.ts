@@ -34,6 +34,14 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
+      {
+        // Chat widget script embedded on customer websites.
+        source: "/widget/:file*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=300" },
+          { key: "Cross-Origin-Resource-Policy", value: "cross-origin" },
+        ],
+      },
     ];
   },
   // In local development (`npm run dev`) the API is proxied to the backend so that the
