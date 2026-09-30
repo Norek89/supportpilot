@@ -1,3 +1,5 @@
+import base64
+import binascii
 from enum import StrEnum
 from functools import lru_cache
 
@@ -19,6 +21,25 @@ class EmailDelivery(StrEnum):
 class RateLimitBackend(StrEnum):
     REDIS = "redis"
     MEMORY = "memory"
+
+
+class JobExecution(StrEnum):
+    CELERY = "celery"
+    INLINE = "inline"  # tests / single-process development
+
+
+class EmbeddingProviderName(StrEnum):
+    HTTP = "http"  # text-embeddings-inference serving BAAI/bge-m3
+    FAKE = "fake"  # deterministic hashing embeddings for tests and CI
+
+
+class LLMProviderName(StrEnum):
+    ANTHROPIC = "anthropic"
+    FAKE = "fake"
+
+
+# Models a company may choose. Keys are Anthropic model IDs.
+ALLOWED_LLM_MODELS = ("claude-haiku-4-5", "claude-sonnet-5-5")
 
 
 class Settings(BaseSettings):
@@ -44,6 +65,35 @@ class Settings(BaseSettings):
     redis_url: RedisDsn = RedisDsn("redis://localhost:6379/0")
     rate_limit_backend: RateLimitBackend = RateLimitBackend.REDIS
 
+    job_execution: JobExecution = JobExecution.CELERY
+
+    # --- Knowledge base / files ---
+    storage_path: str = "/data/uploads"
+    # base64-encoded 32-byte key that wraps the per-company data keys (AES-256-GCM)
+    storage_master_key: SecretStr
+    max_upload_bytes: int = Field(default=20 * 1024 * 1024, ge=1024)
+    max_pdf_pages: int = 500
+    clamav_enabled: bool = True
+    clamav_host: str = "clamav"
+    clamav_port: int = 3310
+
+    # --- Embeddings (ADR 0004) ---
+    embedding_provider: EmbeddingProviderName = EmbeddingProviderName.HTTP
+    embedding_url: str = "http://embeddings:80"
+    embedding_model: str = "BAAI/bge-m3"
+
+    # --- LLM (ADR 0003) ---
+    llm_provider: LLMProviderName = LLMProviderName.ANTHROPIC
+    anthropic_api_key: SecretStr | None = None
+    llm_model: str = "claude-haiku-4-5"
+    llm_timeout_seconds: float = Field(default=30.0, gt=0)
+
+    # --- Retrieval ---
+    # Cosine similarity below which no answer is generated and a human takes over.
+    retrieval_threshold: float = Field(default=0.5, ge=0.0, le=1.0)
+    retrieval_top_k: int = Field(default=5, ge=1, le=20)
+    max_question_chars: int = 2000
+
     email_delivery: EmailDelivery = EmailDelivery.CELERY
     mail_from: str = "SupportPilot <no-reply@example.de>"
     smtp_host: str = "localhost"
@@ -53,7 +103,7 @@ class Settings(BaseSettings):
     smtp_starttls: bool = False
     smtp_ssl: bool = False
 
-    @field_validator("smtp_username", mode="before")
+    @field_validator("smtp_username", "smtp_password", "anthropic_api_key", mode="before")
     @classmethod
     def _empty_to_none(cls, value: object) -> object:
         return value or None
@@ -67,7 +117,37 @@ class Settings(BaseSettings):
                 raise ValueError("JWT_SECRET still contains the example value")
             if not self.frontend_url.startswith("https://"):
                 raise ValueError("FRONTEND_URL must use https in production")
+            if not self.clamav_enabled:
+                raise ValueError("CLAMAV_ENABLED must be true in production")
+            if (
+                self.embedding_provider == EmbeddingProviderName.FAKE
+                or self.llm_provider == LLMProviderName.FAKE
+            ):
+                raise ValueError("Fake AI providers are not allowed in production")
+            if self.llm_provider == LLMProviderName.ANTHROPIC and not self.anthropic_api_key:
+                raise ValueError("ANTHROPIC_API_KEY is required in production")
         return self
+
+    @field_validator("storage_master_key")
+    @classmethod
+    def _valid_master_key(cls, value: SecretStr) -> SecretStr:
+        try:
+            raw = base64.b64decode(value.get_secret_value(), validate=True)
+        except (binascii.Error, ValueError) as exc:
+            raise ValueError("STORAGE_MASTER_KEY must be base64") from exc
+        if len(raw) != 32:
+            raise ValueError(
+                "STORAGE_MASTER_KEY must decode to 32 bytes, e.g. "
+                'python -c "import os,base64;print(base64.b64encode(os.urandom(32)).decode())"'
+            )
+        return value
+
+    @field_validator("llm_model")
+    @classmethod
+    def _allowed_model(cls, value: str) -> str:
+        if value not in ALLOWED_LLM_MODELS:
+            raise ValueError(f"LLM_MODEL must be one of {ALLOWED_LLM_MODELS}")
+        return value
 
     @property
     def is_production(self) -> bool:

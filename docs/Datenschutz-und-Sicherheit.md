@@ -3,7 +3,7 @@
 Überblick über die technischen und organisatorischen Maßnahmen (TOM), den Datenfluss und
 Unterauftragnehmer. *Keine Rechtsberatung.* Das Dokument wird mit jeder Phase fortgeschrieben.
 
-> Stand: Version 0.2.0
+> Stand: Version 0.3.0
 
 ## 1. Grundsätze
 
@@ -22,6 +22,12 @@ Unterauftragnehmer. *Keine Rechtsberatung.* Das Dokument wird mit jeder Phase fo
 | Sitzungen | Hash des Refresh-Tokens, Ablauf, Widerruf | sichere Anmeldung | bis Ablauf + Bereinigung |
 | Einmal-Token | Hash, Zweck, Ablauf | E-Mail-Bestätigung, Passwort, Einladung | bis Ablauf + Bereinigung |
 | Audit-Log | Aktion, Zeitpunkt, handelnde Benutzer-ID, betroffene Objekt-ID | Nachvollziehbarkeit von Admin-Aktionen | gemäß Aufbewahrungsfrist |
+| Wissensdokumente | Hochgeladene Dateien (verschlüsselt), Titel, Dateiname, Größe, Prüfsumme | Beantwortung von Kundenfragen | bis zur Löschung durch den Kunden |
+| Wissensabschnitte | Textabschnitte und deren Vektoren (Embeddings), FAQ-Einträge | Suche nach passenden Antworten | bis zur Löschung des Dokuments/Eintrags |
+
+**Hinweis für Kunden:** Die Wissensdatenbank soll nur Inhalte enthalten, die öffentlich an
+Kunden weitergegeben werden dürfen (z. B. Versandbedingungen, Produkttexte). Personenbezogene
+Daten gehören nicht hinein.
 
 Rate-Limits speichern IP-Adressen und E-Mail-Adressen nur als Hash und nur für wenige Minuten in
 Redis. Der Reverse-Proxy schreibt kein Zugriffsprotokoll mit IP-Adressen.
@@ -51,7 +57,19 @@ Redis. Der Reverse-Proxy schreibt kein Zugriffsprotokoll mit IP-Adressen.
 
 **Verschlüsselung**
 - Transport: ausschließlich HTTPS (TLS über Caddy).
-- Dateien: AES-256-GCM mit mandantenbezogenem Schlüssel (ab Phase 3).
+- Dateien: AES-256-GCM mit einem eigenen Datenschlüssel je Unternehmen; dieser ist mit einem
+  Hauptschlüssel verschlüsselt. Der Speicherort ist kryptografisch an die Datei gebunden.
+
+**Upload-Sicherheit**
+- Der Dateityp wird anhand des Inhalts geprüft (nicht anhand der Endung); nur PDF und UTF-8-Text.
+- Größenlimit 20 MB, Seitenlimit für PDFs.
+- Virenscan mit ClamAV; ist der Scanner nicht erreichbar, wird der Upload abgelehnt.
+- Dateinamen werden nur angezeigt, nie als Pfad verwendet.
+
+**KI-Sicherheit**
+- Das KI-Modell erhält nur die Wissensabschnitte des jeweiligen Unternehmens und die Kundenfrage.
+- Liegt die Übereinstimmung unter dem Schwellenwert, wird das Modell nicht aufgerufen, sondern an
+  einen Menschen übergeben. Details: ADR 0010.
 
 ## 4. Datenfluss
 
@@ -62,8 +80,17 @@ Browser ──HTTPS──► Caddy ──► Frontend / Backend ──► Postgr
                                    └──► SMTP-Dienst (Versand von System-E-Mails)
 ```
 
-Ab Phase 3 kommt hinzu: Übermittlung der relevanten Wissensausschnitte und der Kundenfrage an
-den KI-Anbieter (siehe Abschnitt 5). Embeddings werden auf dem eigenen Server berechnet.
+**Beantwortung einer Frage (ab v0.3.0):**
+
+```
+Frage ──► Embedding-Dienst (eigener Server, bge-m3) ──► Vektorsuche (nur eigenes Unternehmen)
+                                                          │
+                     Übereinstimmung ≥ Schwellenwert ─────┴─► KI-Anbieter: Frage + passende Abschnitte
+                     Übereinstimmung < Schwellenwert ─────────► Übergabe an einen Menschen
+```
+
+An den KI-Anbieter gehen ausschließlich die Kundenfrage und die gefundenen Abschnitte aus der
+Wissensdatenbank des jeweiligen Unternehmens – keine Kontodaten, keine Daten anderer Unternehmen.
 
 ## 5. Unterauftragnehmer (geplant)
 
@@ -71,7 +98,7 @@ den KI-Anbieter (siehe Abschnitt 5). Embeddings werden auf dem eigenen Server be
 |---|---|---|---|
 | Hetzner Online GmbH | Hosting | Deutschland | geplant |
 | E-Mail-Versanddienst (SMTP) | System-E-Mails | EU | Auswahl offen |
-| Anthropic (Claude) | Formulierung der Antworten | zu prüfen (EU-Verarbeitung/AVV) | ab Phase 3 |
+| Anthropic (Claude) | Formulierung der Antworten aus den gefundenen Abschnitten | vor Produktivstart zu prüfen (Vertragsbedingungen, DPA, Verarbeitungsort) | eingebunden ab v0.3.0 |
 
 ## 6. Betroffenenrechte
 

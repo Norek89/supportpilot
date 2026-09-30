@@ -7,6 +7,42 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unveröffentlicht]
 
+## [0.3.0] – 2026-09-30
+
+Phase 3: Wissensdatenbank und KI-Antworten (RAG).
+
+### Hinzugefügt
+
+- Upload von PDF- und Textdateien: Typprüfung anhand des Inhalts, Größen- und Seitenlimit,
+  Virenscan mit ClamAV (bei Ausfall wird abgelehnt), Duplikaterkennung.
+- Verschlüsselte Dateiablage (AES-256-GCM) mit eigenem Datenschlüssel je Unternehmen und
+  kryptografischer Bindung an den Speicherort.
+- Hintergrundverarbeitung (Celery): Textextraktion, Aufteilung in Abschnitte mit Überlappung,
+  Embeddings mit dem selbst gehosteten Modell BAAI/bge-m3, Neuverarbeitung.
+- Häufige Fragen (FAQ) anlegen, bearbeiten, deaktivieren und löschen.
+- Vektorsuche mit pgvector (HNSW, Kosinus), stets auf das eigene Unternehmen beschränkt.
+- Antworten mit Claude (Haiku 4.5, wahlweise Sonnet 5.5) ausschließlich aus den gefundenen
+  Abschnitten, mit Quellenangabe; Übergabe an einen Menschen bei niedriger Übereinstimmung,
+  fehlendem Wissen, Ablehnung durch das Modell oder Dienstausfall – ohne zu raten.
+- Schutz vor Prompt-Injection: maskierte Kontext- und Fragenblöcke, keine Werkzeuge,
+  Ausgabe nur als Text.
+- Oberfläche „Wissensdatenbank“ mit Dokumenten, FAQ, Antworttest und KI-Einstellungen
+  (Schwellenwert, Modell) je Unternehmen.
+- Docker-Dienste `embeddings` (text-embeddings-inference) und `clamav` im Profil `full`.
+- ADR 0010 (Antwortentscheidung und Prompt-Schutz); Testbericht `docs/Testberichte/v0.3.0.md`.
+
+### Behoben
+
+- Der Celery-Worker lädt alle Datenmodelle, bevor Dokumente verarbeitet werden.
+- Die FAQ-Liste aktualisiert sich automatisch, bis neue Einträge verarbeitet sind.
+
+### Sicherheit
+
+- Rate-Limits verwenden ein gleitendes Zeitfenster; an Fenstergrenzen ist keine doppelte Anzahl
+  von Versuchen mehr möglich.
+- Row-Level Security auch für `documents`, `faq_items` und `chunks`; Isolationstests für
+  Vektorsuche, Dokumente, FAQ und verschlüsselte Dateien.
+
 ## [0.2.0] – 2026-09-30
 
 Phase 2: Mandantentrennung auf Datenbankebene.
@@ -70,6 +106,7 @@ Phase 1: Grundgerüst und Authentifizierung.
 - 49 automatisierte Backend-Tests und 3 End-to-End-Tests, u. a. zu Token-Diebstahl, CSRF, Rate-Limits,
   Rollenrechten, Datenbankrechten und Zugriff auf fremde Unternehmen.
 
-[Unveröffentlicht]: https://github.com/Norek89/supportpilot/compare/v0.2.0...HEAD
+[Unveröffentlicht]: https://github.com/Norek89/supportpilot/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/Norek89/supportpilot/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Norek89/supportpilot/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Norek89/supportpilot/releases/tag/v0.1.0

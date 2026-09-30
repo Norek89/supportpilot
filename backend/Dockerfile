@@ -14,7 +14,7 @@ COPY pyproject.toml uv.lock ./
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev --no-install-project
 
 FROM base AS runtime
-RUN groupadd --system --gid 10001 app && useradd --system --uid 10001 --gid app app
+RUN groupadd --system --gid 10001 app && useradd --system --uid 10001 --gid app app  && mkdir -p /data/uploads && chown app:app /data/uploads && chmod 700 /data/uploads
 COPY --from=deps /opt/venv /opt/venv
 COPY --chown=app:app . .
 USER app

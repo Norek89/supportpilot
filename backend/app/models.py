@@ -9,12 +9,16 @@ from app.modules.auth.models import (
     User,
     UserToken,
 )
+from app.modules.knowledge.models import Chunk, Document, FaqItem
 from app.modules.tenancy.models import Company
 
 __all__ = [
     "AuditLog",
     "Base",
+    "Chunk",
     "Company",
+    "Document",
+    "FaqItem",
     "PlatformAdmin",
     "PlatformAuditLog",
     "PlatformRefreshToken",

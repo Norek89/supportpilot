@@ -33,7 +33,13 @@
     "forbidden": "You are not allowed to do this.",
     "not_found": "Not found.",
     "network": "Cannot reach the server. Please check your internet connection.",
-    "unknown": "An unexpected error occurred. Please try again."
+    "unknown": "An unexpected error occurred. Please try again.",
+    "file_empty": "The file is empty.",
+    "file_too_large": "The file is too large (maximum 20 MB).",
+    "unsupported_file_type": "This file type is not supported. PDF and text files (UTF-8) are allowed.",
+    "malware_detected": "The file was rejected by the virus scanner and was not stored.",
+    "scanner_unavailable": "The virus scanner is currently unavailable. Please try again in a few minutes.",
+    "document_duplicate": "This file has already been uploaded."
   },
   "validation": {
     "required": "This field is required.",
@@ -169,6 +175,100 @@
       "confirmPassword": "Repeat new password",
       "submit": "Change password",
       "success": "Your password has been changed. Other devices were signed out."
+    },
+    "knowledge": {
+      "title": "Knowledge base",
+      "subtitle": "The assistant answers your customers from this content – and only from this content.",
+      "tabs": {
+        "documents": "Documents",
+        "faq": "FAQ",
+        "test": "Test answers"
+      },
+      "documents": {
+        "upload": "Upload file",
+        "uploadHint": "PDF or text file (UTF-8), up to 20 MB. Files are virus-scanned and stored encrypted.",
+        "chooseFile": "Choose file",
+        "titleLabel": "Title",
+        "uploading": "Uploading …",
+        "uploaded": "“{title}” was uploaded and is being processed.",
+        "empty": "No documents yet. Upload e.g. your shipping terms, price lists or product descriptions.",
+        "columns": {
+          "title": "Document",
+          "status": "Status",
+          "size": "Size",
+          "chunks": "Sections",
+          "actions": "Actions"
+        },
+        "status": {
+          "pending": "Waiting",
+          "processing": "Processing",
+          "ready": "Ready",
+          "failed": "Error"
+        },
+        "errors": {
+          "pdf_encrypted": "The PDF is password-protected.",
+          "pdf_too_many_pages": "The PDF has too many pages.",
+          "pdf_unreadable": "The PDF could not be read.",
+          "pdf_no_text": "The PDF contains no text (scanned?).",
+          "embedding_unavailable": "Processing failed. Please try again.",
+          "storage_error": "The file could not be read.",
+          "unknown": "Processing failed."
+        },
+        "reindex": "Process again",
+        "delete": "Delete",
+        "confirmDelete": "Really delete “{title}”? The assistant will no longer use its content.",
+        "deleted": "The document was deleted.",
+        "pages": "{count, plural, one {# page} other {# pages}}"
+      },
+      "faq": {
+        "add": "Add question",
+        "question": "Question",
+        "answer": "Answer",
+        "active": "Active",
+        "inactive": "Inactive",
+        "save": "Save",
+        "edit": "Edit",
+        "delete": "Delete",
+        "confirmDelete": "Really delete this question?",
+        "empty": "No questions yet. Frequent questions with clear answers are the fastest way to improve the assistant.",
+        "saved": "Saved.",
+        "activate": "Activate",
+        "deactivate": "Deactivate"
+      },
+      "test": {
+        "intro": "Ask a question the way your customers would. You will see the answer and the sources used.",
+        "question": "Customer question",
+        "placeholder": "e.g. How long does shipping take?",
+        "ask": "Test answer",
+        "asking": "Creating answer …",
+        "answered": "Assistant's answer",
+        "handover": "Handover to a human",
+        "sources": "Sources used",
+        "score": "Match",
+        "page": "Page {page}",
+        "threshold": "Threshold: {value}",
+        "model": "Model: {model}",
+        "reasons": {
+          "no_knowledge": "There is no matching knowledge yet. The customer would be handed over to your team.",
+          "low_score": "No sufficiently matching passage found (best match below the threshold). The assistant does not guess but hands over to your team.",
+          "model_declined": "The content found is not sufficient for an answer. Handover to your team.",
+          "model_refused": "The assistant does not answer this request. Handover to your team.",
+          "service_unavailable": "The AI service is currently unavailable. Handover to your team."
+        }
+      },
+      "settings": {
+        "title": "AI settings",
+        "threshold": "Answer threshold",
+        "thresholdHint": "Higher = the assistant answers less often but more reliably. Default: {value}.",
+        "model": "AI model",
+        "models": {
+          "claude-haiku-4-5": "Claude Haiku 4.5 (fast, low cost – recommended)",
+          "claude-sonnet-5-5": "Claude Sonnet 5.5 (more detailed, higher cost)"
+        },
+        "reset": "Use default",
+        "save": "Save settings",
+        "saved": "Settings saved."
+      }
     }
   },
   "platform": {

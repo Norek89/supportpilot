@@ -3,7 +3,7 @@
 Diese Anleitung richtet sich an Administratorinnen und Administratoren eines Unternehmens, das
 SupportPilot nutzt. Sie wird mit jeder Ausbaustufe erweitert.
 
-> Stand: Version 0.1.0 – Konto und Team. Wissensdatenbank und Chat-Widget folgen.
+> Stand: Version 0.3.0 – Konto, Team und Wissensdatenbank. Das Chat-Widget folgt.
 
 ## 1. Unternehmen registrieren
 
@@ -61,3 +61,48 @@ E-Mail ist 60 Minuten gültig und nur einmal verwendbar.
 
 Die Oberfläche ist auf Deutsch und Englisch verfügbar. Die Sprache wechseln Sie unten im Menü
 bzw. oben rechts auf den Anmeldeseiten.
+
+## 5. Wissensdatenbank
+
+Unter **Wissensdatenbank** legen Sie fest, woraus der Assistent antwortet – und nur daraus.
+
+### Dokumente hochladen
+
+1. Reiter **Dokumente** → Datei auswählen, optional einen Titel vergeben → **Datei hochladen**.
+2. Erlaubt sind PDF-Dateien mit Textinhalt und Textdateien (UTF-8), jeweils bis 20 MB.
+3. Jede Datei wird auf Viren geprüft und verschlüsselt gespeichert. Anschließend wird sie
+   automatisch verarbeitet; der Status wechselt von **Wartet/Wird verarbeitet** zu **Bereit**.
+
+Hinweise:
+
+- **Eingescannte PDFs** ohne Textebene können nicht gelesen werden (Status „Fehler“). Exportieren
+  Sie das Dokument aus dem Originalprogramm als PDF oder speichern Sie den Text als `.txt`.
+- **Passwortgeschützte PDFs** werden abgelehnt – entfernen Sie den Schutz vorher.
+- Dieselbe Datei kann nicht zweimal hochgeladen werden.
+- **Neu verarbeiten** ist nur nötig, wenn die Verarbeitung fehlgeschlagen ist.
+- **Löschen** entfernt Datei und Inhalte sofort; der Assistent nutzt sie danach nicht mehr.
+
+**Tipp:** Kurze, gut gegliederte Dokumente mit Zwischenüberschriften liefern die besten Antworten.
+
+### Häufige Fragen (FAQ)
+
+Im Reiter **Häufige Fragen** hinterlegen Sie Frage-Antwort-Paare. Sie sind der schnellste Weg,
+den Assistenten zu verbessern – besonders für Fragen, die oft gestellt werden. Einträge lassen sich
+bearbeiten, vorübergehend **deaktivieren** oder löschen.
+
+### Antworten testen
+
+Im Reiter **Antwort testen** stellen Sie eine Frage wie ein Kunde. Sie sehen:
+
+- die Antwort des Assistenten **oder** den Hinweis „Übergabe an einen Menschen“ mit Begründung,
+- die verwendeten **Quellen** mit Übereinstimmung in Prozent.
+
+Der Assistent **rät nie**: Findet er keine ausreichend passende Stelle, übergibt er an Ihr Team.
+
+### KI-Einstellungen (nur Administratoren)
+
+- **Schwellenwert für Antworten:** Mindest-Übereinstimmung, ab der geantwortet wird. Höher =
+  seltener, aber sicherer. Testen Sie Änderungen mit typischen Kundenfragen.
+- **KI-Modell:** *Claude Haiku 4.5* (schnell, günstig – empfohlen) oder *Claude Sonnet 5.5*
+  (ausführlichere Antworten, höhere Kosten).
+- **Standard verwenden** setzt beide Werte auf die Plattform-Vorgaben zurück.

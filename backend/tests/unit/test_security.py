@@ -95,7 +95,7 @@ def test_none_algorithm_rejected(settings: Settings) -> None:
             "iat": datetime.now(UTC),
             "exp": datetime.now(UTC) + timedelta(minutes=5),
         },
-        key=None,
+        key="",
         algorithm="none",
     )
     with pytest.raises(InvalidTokenError):

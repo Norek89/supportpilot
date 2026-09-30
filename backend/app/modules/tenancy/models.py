@@ -1,7 +1,7 @@
 from datetime import datetime
 from enum import StrEnum
 
-from sqlalchemy import String
+from sqlalchemy import LargeBinary, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.types import str_enum
@@ -31,6 +31,11 @@ class Company(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     default_locale: Mapped[Locale] = mapped_column(str_enum(Locale, "locale"), default=Locale.DE)
     retention_days: Mapped[int] = mapped_column(default=180)
     deactivated_at: Mapped[datetime | None]
+    # NULL = platform default (settings.retrieval_threshold / settings.llm_model).
+    retrieval_threshold: Mapped[float | None]
+    llm_model: Mapped[str | None] = mapped_column(String(64))
+    # Company data key, wrapped with the master key (ADR 0008). Created on first upload.
+    encrypted_data_key: Mapped[bytes | None] = mapped_column(LargeBinary)
 
     @property
     def is_active(self) -> bool:

@@ -3,7 +3,7 @@
 Hinweise für Installation, Konfiguration, Updates und Wartung. Wird bis Phase 7 zu einem
 vollständigen Betriebshandbuch (Produktivbetrieb auf Hetzner, Backups, Monitoring) ausgebaut.
 
-> Stand: Version 0.1.0 – lokale Umgebung
+> Stand: Version 0.3.0 – lokale Umgebung
 
 ## 1. Komponenten
 
@@ -17,6 +17,13 @@ vollständigen Betriebshandbuch (Produktivbetrieb auf Hetzner, Backups, Monitori
 | `postgres` | PostgreSQL 16 mit pgvector |
 | `redis` | Warteschlange und Rate-Limits (keine dauerhafte Speicherung) |
 | `mailpit` | nur Entwicklung: fängt alle ausgehenden E-Mails ab |
+| `embeddings` | Embedding-Modell BAAI/bge-m3 (text-embeddings-inference, CPU) – Profil `full` |
+| `clamav` | Virenscanner für Uploads – Profil `full` |
+
+Die Dienste `embeddings` und `clamav` gehören zum Compose-Profil **`full`**
+(`COMPOSE_PROFILES=full` in `.env`). Beim ersten Start lädt `embeddings` das Modell (ca. 2 GB)
+und `clamav` die Virensignaturen – das dauert einige Minuten. Ressourcenbedarf: mindestens
+8 GB RAM für den gesamten Stack.
 
 ## 2. Konfiguration
 
@@ -28,6 +35,13 @@ Wichtig für den Produktivbetrieb:
 - `JWT_SECRET` – mindestens 32 zufällige Zeichen, geheim halten.
 - Datenbank-Passwörter für die drei Rollen unterschiedlich und zufällig wählen.
 - SMTP-Zugangsdaten eines EU-E-Mail-Dienstes.
+- `STORAGE_MASTER_KEY` – 32 zufällige Bytes (base64). **Unbedingt sicher und getrennt von den
+  Daten sichern:** Ohne diesen Schlüssel sind alle hochgeladenen Dateien unwiederbringlich
+  verloren. Erzeugen:
+  `python -c "import os,base64;print(base64.b64encode(os.urandom(32)).decode())"`
+- `ANTHROPIC_API_KEY` – Schlüssel aus https://platform.claude.com (Kostenlimit einrichten!).
+- `CLAMAV_ENABLED=true`, `EMBEDDING_PROVIDER=http`, `LLM_PROVIDER=anthropic` – die Anwendung
+  startet in Produktion nicht mit Test-Ersatzdiensten.
 
 ## 3. Starten
 
@@ -48,14 +62,22 @@ docker compose -f infra/docker-compose.yml --env-file .env exec backend \
 
 Das Passwort wird interaktiv abgefragt.
 
-## 5. Updates
+## 5. Daten und Sicherung (Überblick)
+
+| Volume | Inhalt | Sicherung |
+|---|---|---|
+| `postgres-data` | Datenbank | täglich (Details folgen in Phase 7) |
+| `uploads` | verschlüsselte Dateien | täglich, zusammen mit der Datenbank |
+| `embedding-models`, `clamav-db` | Modell / Signaturen | nicht nötig (werden neu geladen) |
+
+## 6. Updates
 
 ```bash
 git pull
 docker compose -f infra/docker-compose.yml --env-file .env up -d --build
 ```
 
-## 6. Zustand prüfen
+## 7. Zustand prüfen
 
 - `GET /healthz` (Backend intern): Prozess läuft.
 - `GET /readyz` (Backend intern): Datenbank erreichbar.

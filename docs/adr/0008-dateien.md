@@ -1,6 +1,9 @@
 # ADR 0008: Verschlüsselte Dateiablage und Virenscan
 
-- **Status:** Angenommen (2026-09-30); Umsetzung in Phase 3
+- **Status:** Umgesetzt in v0.3.0. Zusätzlich wird der Speicherort (Unternehmen + Dokument) als
+  „Associated Data“ in die Verschlüsselung eingebunden: Eine an einen anderen Ort kopierte Datei
+  lässt sich nicht entschlüsseln. Ohne erfolgreichen Virenscan wird keine Datei angenommen
+  („fail closed“).
 
 ## Kontext
 

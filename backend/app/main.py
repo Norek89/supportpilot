@@ -20,8 +20,11 @@ from app.db import init_database
 from app.mail.sender import init_dispatcher
 from app.modules import health
 from app.modules.auth.router import router as auth_router
+from app.modules.knowledge.jobs import init_jobs
+from app.modules.knowledge.router import router as knowledge_router
 from app.modules.platform_admin.router import router as platform_router
 from app.modules.users.router import router as users_router
+from app.providers.registry import close_providers, init_providers
 
 API_PREFIX = "/api/v1"
 # Public, cookie-less endpoints (chat widget, phase 4) are exempt from CSRF checks.
@@ -44,9 +47,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             store = MemoryRateLimitStore()
         init_rate_limiter(RateLimiter(store))
         init_dispatcher(settings)
+        init_providers(settings)
+        init_jobs(settings)
         try:
             yield
         finally:
+            await close_providers()
             await database.dispose()
             if redis is not None:
                 await redis.aclose()
@@ -76,5 +82,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health.router)
     app.include_router(auth_router, prefix=API_PREFIX)
     app.include_router(users_router, prefix=API_PREFIX)
+    app.include_router(knowledge_router, prefix=API_PREFIX)
     app.include_router(platform_router, prefix=API_PREFIX)
     return app
