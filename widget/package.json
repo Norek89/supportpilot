@@ -1,0 +1,21 @@
+{
+  "name": "supportpilot-widget",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Embeddable SupportPilot chat widget (no runtime dependencies)",
+  "type": "module",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "prettier": "^3.9.9",
+    "typescript": "^5.9.3"
+  }
+}
