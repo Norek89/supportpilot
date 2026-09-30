@@ -1,0 +1,13 @@
+Subject: Registration attempt with your e-mail address
+
+Hello,
+
+someone just tried to register a new SupportPilot account with your e-mail address. An account for this address already exists.
+
+If you forgot your password, you can reset it here:
+{{ link }}
+
+If this was not you, you can ignore this e-mail.
+
+Kind regards
+Your SupportPilot team
