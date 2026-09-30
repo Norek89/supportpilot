@@ -1,0 +1,21 @@
+# Local development entry point (http://localhost:8080).
+# Production uses the same routing with a real domain and automatic HTTPS (see docs/Betrieb.md).
+{
+	auto_https off
+	admin off
+}
+
+:8080 {
+	encode zstd gzip
+
+	@api path /api/*
+	handle @api {
+		reverse_proxy backend:8000
+	}
+
+	handle {
+		reverse_proxy frontend:3000
+	}
+
+	# No access log: it would contain visitor IP addresses (data minimisation).
+}
