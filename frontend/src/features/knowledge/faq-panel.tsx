@@ -40,6 +40,14 @@ export function FaqPanel() {
     void load();
   }, [load]);
 
+  // New or changed entries are indexed in the background; refresh until they are ready.
+  const inProgress = items?.some((i) => i.status === "pending" || i.status === "processing");
+  useEffect(() => {
+    if (!inProgress) return;
+    const timer = window.setInterval(() => void load(), 3000);
+    return () => window.clearInterval(timer);
+  }, [inProgress, load]);
+
   async function run(action: () => Promise<unknown>, success?: string) {
     setNotice(null);
     try {
