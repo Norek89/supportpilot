@@ -8,7 +8,7 @@ Unternehmenswebsite beantwortet Kundenfragen **ausschließlich** auf Basis diese
 Findet das System keine ausreichend sichere Antwort, übergibt es das Gespräch an einen Menschen
 und legt ein Ticket an – es wird nicht geraten.
 
-> **Status:** in Entwicklung (Phase 3 von 7 abgeschlossen – Wissensdatenbank und KI-Antworten).
+> **Status:** in Entwicklung (Phase 4 von 7 abgeschlossen – Chat-Widget für Websites).
 > Siehe [CHANGELOG.md](CHANGELOG.md).
 
 ## Funktionen
@@ -18,7 +18,7 @@ und legt ein Ticket an – es wird nicht geraten.
 | Konten | Firmenregistrierung, Anmeldung, E-Mail-Bestätigung, Passwort zurücksetzen, Rollen, Team-Einladungen | ✅ Phase 1 |
 | Mandantentrennung | PostgreSQL Row-Level Security + Tests zur Datenisolation | ✅ Phase 2 |
 | Wissensdatenbank | Upload, Virenscan, Verschlüsselung, Textextraktion, Embeddings, FAQ, Antworttest | ✅ Phase 3 |
-| Chat-Widget | Einbettbares Skript, quellenbasierte Antworten (RAG) | ⏳ Phase 4 |
+| Chat-Widget | Einbettbares Skript ohne Abhängigkeiten, quellenbasierte Antworten, Live-Updates, keine Cookies | ✅ Phase 4 |
 | Übergabe an Menschen | Operator-Posteingang, Live-Übernahme, Tickets | ⏳ Phase 5 |
 | Dashboards | Gespräche, Lösungsquote, Wissenslücken; Superadmin-Bereich | ⏳ Phase 6 |
 | Härtung | Sicherheit, Betrieb, vollständige Dokumentation | ⏳ Phase 7 |
@@ -73,7 +73,7 @@ Browser / Kundenwebsite
 
 - **Backend:** Python 3.12, FastAPI, SQLAlchemy 2 (async), Alembic, Pydantic v2
 - **Frontend:** Next.js 16 (App Router), TypeScript, Tailwind CSS, next-intl
-- **Widget:** eigenständiges JavaScript ohne Abhängigkeiten (ab Phase 4)
+- **Widget:** eigenständiges TypeScript-Bundle ohne Abhängigkeiten (~13 KB), Shadow DOM
 - **KI:** austauschbar hinter einer `LLMProvider`-Schnittstelle (Claude als Standard)
 
 Architekturentscheidungen sind in [`docs/adr/`](docs/adr/) dokumentiert.
@@ -83,7 +83,7 @@ Architekturentscheidungen sind in [`docs/adr/`](docs/adr/) dokumentiert.
 ```
 backend/    FastAPI-Anwendung, Migrationen, Tests
 frontend/   Next.js-Anwendung (Admin-, Operator- und Plattformoberfläche)
-widget/     Chat-Widget (ab Phase 4)
+widget/     Chat-Widget für Kunden-Websites
 infra/      docker-compose, Caddy, Datenbank-Initialisierung
 docs/       Handbücher, Betrieb, Datenschutz, ADRs
 ```
@@ -94,6 +94,7 @@ docs/       Handbücher, Betrieb, Datenschutz, ADRs
 - [Benutzerhandbuch](docs/Benutzerhandbuch.md) – für Operatoren
 - [Datenschutz und Sicherheit](docs/Datenschutz-und-Sicherheit.md)
 - [Betrieb](docs/Betrieb.md) – Deployment, Backups, Updates
+- [Vorlagen: Widget-Einbindung, Datenschutzerklärung](docs/vorlagen/) – *keine Rechtsberatung*
 - [Sicherheitslücken melden](SECURITY.md)
 
 ## Lizenz

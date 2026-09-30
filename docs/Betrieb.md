@@ -3,19 +3,19 @@
 Hinweise für Installation, Konfiguration, Updates und Wartung. Wird bis Phase 7 zu einem
 vollständigen Betriebshandbuch (Produktivbetrieb auf Hetzner, Backups, Monitoring) ausgebaut.
 
-> Stand: Version 0.3.0 – lokale Umgebung
+> Stand: Version 0.4.0 – lokale Umgebung
 
 ## 1. Komponenten
 
 | Dienst | Aufgabe |
 |---|---|
 | `caddy` | Einstiegspunkt, leitet `/api/*` an das Backend und alles andere an das Frontend |
-| `frontend` | Next.js-Oberfläche |
+| `frontend` | Next.js-Oberfläche; liefert auch das Chat-Widget unter `/widget/v1.js` aus |
 | `backend` | FastAPI-Anwendung (API) |
-| `worker` | Celery-Worker für Hintergrundaufgaben (E-Mail-Versand) |
+| `worker` | Celery-Worker für Hintergrundaufgaben (E-Mail-Versand, Dokumentverarbeitung) |
 | `migrate` | führt beim Start einmalig die Datenbankmigrationen aus |
 | `postgres` | PostgreSQL 16 mit pgvector |
-| `redis` | Warteschlange und Rate-Limits (keine dauerhafte Speicherung) |
+| `redis` | Warteschlange, Rate-Limits und Live-Nachrichten des Chats (keine dauerhafte Speicherung) |
 | `mailpit` | nur Entwicklung: fängt alle ausgehenden E-Mails ab |
 | `embeddings` | Embedding-Modell BAAI/bge-m3 (text-embeddings-inference, CPU) – Profil `full` |
 | `clamav` | Virenscanner für Uploads – Profil `full` |

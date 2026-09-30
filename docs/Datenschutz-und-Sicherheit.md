@@ -3,7 +3,7 @@
 Überblick über die technischen und organisatorischen Maßnahmen (TOM), den Datenfluss und
 Unterauftragnehmer. *Keine Rechtsberatung.* Das Dokument wird mit jeder Phase fortgeschrieben.
 
-> Stand: Version 0.3.0
+> Stand: Version 0.4.0
 
 ## 1. Grundsätze
 
@@ -24,6 +24,11 @@ Unterauftragnehmer. *Keine Rechtsberatung.* Das Dokument wird mit jeder Phase fo
 | Audit-Log | Aktion, Zeitpunkt, handelnde Benutzer-ID, betroffene Objekt-ID | Nachvollziehbarkeit von Admin-Aktionen | gemäß Aufbewahrungsfrist |
 | Wissensdokumente | Hochgeladene Dateien (verschlüsselt), Titel, Dateiname, Größe, Prüfsumme | Beantwortung von Kundenfragen | bis zur Löschung durch den Kunden |
 | Wissensabschnitte | Textabschnitte und deren Vektoren (Embeddings), FAQ-Einträge | Suche nach passenden Antworten | bis zur Löschung des Dokuments/Eintrags |
+| Chat-Unterhaltungen | Nachrichten der Website-Besucher und Antworten, Zeitpunkte, Status, Hash des Besucher-Tokens | Beantwortung von Kundenanfragen | Aufbewahrungsfrist je Unternehmen (automatische Löschung ab v1.0) |
+| Antwort-Quellen | verwendete Wissensabschnitte je Antwort (Rang, Übereinstimmung, Titel, Ausschnitt) | Nachvollziehbarkeit der KI-Antworten | wie die Unterhaltung |
+
+Von Website-Besuchern werden **keine** IP-Adressen, Geräte-Kennungen oder Cookies gespeichert.
+Eine Unterhaltung entsteht erst, wenn der Besucher eine Nachricht absendet.
 
 **Hinweis für Kunden:** Die Wissensdatenbank soll nur Inhalte enthalten, die öffentlich an
 Kunden weitergegeben werden dürfen (z. B. Versandbedingungen, Produkttexte). Personenbezogene
@@ -65,6 +70,12 @@ Redis. Der Reverse-Proxy schreibt kein Zugriffsprotokoll mit IP-Adressen.
 - Größenlimit 20 MB, Seitenlimit für PDFs.
 - Virenscan mit ClamAV; ist der Scanner nicht erreichbar, wird der Upload abgelehnt.
 - Dateinamen werden nur angezeigt, nie als Pfad verwendet.
+
+**Chat-Widget (ADR 0011)**
+- Nur auf vom Unternehmen freigegebenen Websites nutzbar (Origin-Prüfung bei jeder Anfrage).
+- Keine Cookies; Besucher-Token nur im `sessionStorage` des Tabs, übertragen im Header.
+- Darstellung ausschließlich als Text (kein HTML), in einem isolierten Shadow DOM.
+- Hinweis auf KI-generierte Antworten (Art. 50 KI-VO).
 
 **KI-Sicherheit**
 - Das KI-Modell erhält nur die Wissensabschnitte des jeweiligen Unternehmens und die Kundenfrage.
