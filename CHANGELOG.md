@@ -48,5 +48,5 @@ Phase 1: Grundgerüst und Authentifizierung.
 - 49 automatisierte Backend-Tests und 3 End-to-End-Tests, u. a. zu Token-Diebstahl, CSRF, Rate-Limits,
   Rollenrechten, Datenbankrechten und Zugriff auf fremde Unternehmen.
 
-[Unveröffentlicht]: https://github.com/OWNER/supportpilot/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/OWNER/supportpilot/releases/tag/v0.1.0
+[Unveröffentlicht]: https://github.com/Norek89/supportpilot/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Norek89/supportpilot/releases/tag/v0.1.0
