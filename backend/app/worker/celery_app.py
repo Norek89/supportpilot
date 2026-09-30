@@ -1,5 +1,7 @@
 from celery import Celery
 
+# Register every ORM model before tasks run (mapper relationships span modules).
+import app.models  # noqa: F401
 from app.config import get_settings
 from app.core.logging import configure_logging
 
