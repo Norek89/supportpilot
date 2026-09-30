@@ -8,6 +8,21 @@ updates:
     directory: /frontend
     schedule: { interval: weekly }
     commit-message: { prefix: "build" }
+    groups:
+      # Packages that must always move together.
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
+      next:
+        patterns: ["next", "eslint-config-next"]
+    ignore:
+      # Major upgrades of the toolchain are planned migrations, not automatic updates.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      # Types follow the Node.js runtime version (22), not the latest Node.js.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
