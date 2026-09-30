@@ -9,11 +9,11 @@ Einbettbares Chat-Widget für die Websites der Kunden: ein einzelnes Skript ohne
 <script src="https://app.ihr-anbieter.de/widget/v1.js" data-key="wk_…" defer></script>
 ```
 
-| Attribut | Bedeutung |
-|---|---|
-| `data-key` | öffentlicher Widget-Schlüssel (Pflicht) |
-| `data-locale` | `de` oder `en` (optional, sonst Browsersprache) |
-| `data-api` | abweichende API-Adresse (optional, Standard: Herkunft des Skripts) |
+| Attribut      | Bedeutung                                                          |
+| ------------- | ------------------------------------------------------------------ |
+| `data-key`    | öffentlicher Widget-Schlüssel (Pflicht)                            |
+| `data-locale` | `de` oder `en` (optional, sonst Browsersprache)                    |
+| `data-api`    | abweichende API-Adresse (optional, Standard: Herkunft des Skripts) |
 
 Details für Kunden: [`docs/vorlagen/Widget-Einbindung.md`](../docs/vorlagen/Widget-Einbindung.md).
 Sicherheitsmodell: [ADR 0011](../docs/adr/0011-widget-sicherheitsmodell.md).
