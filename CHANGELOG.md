@@ -34,6 +34,7 @@ Phase 3: Wissensdatenbank und KI-Antworten (RAG).
 ### Behoben
 
 - Der Celery-Worker lädt alle Datenmodelle, bevor Dokumente verarbeitet werden.
+- Die FAQ-Liste aktualisiert sich automatisch, bis neue Einträge verarbeitet sind.
 
 ### Sicherheit
 
