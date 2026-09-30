@@ -1,0 +1,13 @@
+Subject: Einladung zu SupportPilot – {{ company_name }}
+
+Guten Tag{% if name %} {{ name }}{% endif %},
+
+Sie wurden eingeladen, im Kundensupport von {{ company_name }} mit SupportPilot zu arbeiten.
+
+Über den folgenden Link legen Sie Ihr Passwort fest und aktivieren Ihr Konto:
+{{ link }}
+
+Der Link ist {{ valid_hours }} Stunden gültig.
+
+Mit freundlichen Grüßen
+Ihr SupportPilot-Team

@@ -1,0 +1,13 @@
+Subject: Please confirm your e-mail address
+
+Hello{% if name %} {{ name }}{% endif %},
+
+thank you for registering {{ company_name }} with SupportPilot.
+
+Please confirm your e-mail address using the following link:
+{{ link }}
+
+The link is valid for {{ valid_hours }} hours. If you did not register, you can ignore this e-mail.
+
+Kind regards
+Your SupportPilot team

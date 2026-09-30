@@ -1,0 +1,80 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from redis.asyncio import Redis
+
+from app.config import RateLimitBackend, Settings, get_settings
+from app.core.cookies import cookie_names
+from app.core.errors import register_error_handlers
+from app.core.logging import configure_logging
+from app.core.middleware import CSRFMiddleware, RequestIdMiddleware, SecurityHeadersMiddleware
+from app.core.rate_limit import (
+    MemoryRateLimitStore,
+    RateLimiter,
+    RateLimitStore,
+    RedisRateLimitStore,
+    init_rate_limiter,
+)
+from app.db import init_database
+from app.mail.sender import init_dispatcher
+from app.modules import health
+from app.modules.auth.router import router as auth_router
+from app.modules.platform_admin.router import router as platform_router
+from app.modules.users.router import router as users_router
+
+API_PREFIX = "/api/v1"
+# Public, cookie-less endpoints (chat widget, phase 4) are exempt from CSRF checks.
+CSRF_EXEMPT_PREFIXES = (f"{API_PREFIX}/widget/",)
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    settings = settings or get_settings()
+    configure_logging(settings.log_level, json=settings.is_production)
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        database = init_database(settings)
+        redis: Redis | None = None
+        store: RateLimitStore
+        if settings.rate_limit_backend == RateLimitBackend.REDIS:
+            redis = Redis.from_url(str(settings.redis_url))
+            store = RedisRateLimitStore(redis)
+        else:
+            store = MemoryRateLimitStore()
+        init_rate_limiter(RateLimiter(store))
+        init_dispatcher(settings)
+        try:
+            yield
+        finally:
+            await database.dispose()
+            if redis is not None:
+                await redis.aclose()
+
+    app = FastAPI(
+        title="SupportPilot API",
+        version="0.1.0",
+        lifespan=lifespan,
+        # API docs only outside production.
+        docs_url=None if settings.is_production else "/api/docs",
+        redoc_url=None,
+        openapi_url=None if settings.is_production else "/api/openapi.json",
+    )
+
+    register_error_handlers(app)
+
+    # Middleware order: the last added runs first.
+    app.add_middleware(
+        CSRFMiddleware,
+        cookie_names=cookie_names(settings),
+        allowed_origins=frozenset({settings.frontend_url.rstrip("/")}),
+        exempt_prefixes=CSRF_EXEMPT_PREFIXES,
+    )
+    app.add_middleware(SecurityHeadersMiddleware, hsts=settings.is_production)
+    app.add_middleware(RequestIdMiddleware)
+
+    app.include_router(health.router)
+    app.include_router(auth_router, prefix=API_PREFIX)
+    app.include_router(users_router, prefix=API_PREFIX)
+    app.include_router(platform_router, prefix=API_PREFIX)
+    return app

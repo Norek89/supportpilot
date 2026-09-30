@@ -1,0 +1,35 @@
+name: Funktionswunsch
+description: Eine neue Funktion oder Verbesserung vorschlagen
+title: "[Wunsch] "
+labels: ["erweiterung"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Welches Problem soll gelöst werden?
+      description: Beschreiben Sie die Situation aus Sicht der Nutzerin bzw. des Nutzers.
+    validations:
+      required: true
+  - type: textarea
+    id: loesung
+    attributes:
+      label: Vorgeschlagene Lösung
+    validations:
+      required: true
+  - type: textarea
+    id: alternativen
+    attributes:
+      label: Betrachtete Alternativen
+  - type: dropdown
+    id: bereich
+    attributes:
+      label: Bereich
+      options:
+        - Konten und Anmeldung
+        - Wissensdatenbank
+        - Chat-Widget
+        - Übergabe und Tickets
+        - Dashboards
+        - Plattform-Administration
+        - Betrieb / Infrastruktur
+        - Sonstiges

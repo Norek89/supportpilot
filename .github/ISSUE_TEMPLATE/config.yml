@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Sicherheitslücke melden
+    url: https://github.com/Norek89/supportpilot/security/advisories/new
+    about: Bitte melden Sie Sicherheitslücken vertraulich (siehe SECURITY.md).

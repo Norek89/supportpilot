@@ -1,0 +1,13 @@
+Subject: Registrierungsversuch mit Ihrer E-Mail-Adresse
+
+Guten Tag,
+
+soeben wurde versucht, mit Ihrer E-Mail-Adresse ein neues Konto bei SupportPilot zu registrieren. Für diese Adresse besteht bereits ein Konto.
+
+Falls Sie Ihr Passwort vergessen haben, können Sie es hier zurücksetzen:
+{{ link }}
+
+Falls Sie dies nicht waren, können Sie diese E-Mail ignorieren.
+
+Mit freundlichen Grüßen
+Ihr SupportPilot-Team

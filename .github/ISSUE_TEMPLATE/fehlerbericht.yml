@@ -1,0 +1,42 @@
+name: Fehlerbericht
+description: Einen Fehler melden
+title: "[Fehler] "
+labels: ["fehler"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Vielen Dank für Ihre Meldung! **Sicherheitslücken bitte nicht hier melden**, sondern wie in SECURITY.md beschrieben.
+  - type: textarea
+    id: beschreibung
+    attributes:
+      label: Beschreibung
+      description: Was ist passiert?
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Schritte zur Reproduktion
+      placeholder: |
+        1. Gehe zu …
+        2. Klicke auf …
+        3. Fehler erscheint
+    validations:
+      required: true
+  - type: textarea
+    id: erwartet
+    attributes:
+      label: Erwartetes Verhalten
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version / Umgebung
+      placeholder: z. B. v0.1.0, Chrome 140, Windows 11
+  - type: textarea
+    id: zusatz
+    attributes:
+      label: Zusätzliche Informationen
+      description: Screenshots, Log-Auszüge (ohne personenbezogene Daten!)

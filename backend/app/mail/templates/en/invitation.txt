@@ -1,0 +1,13 @@
+Subject: Invitation to SupportPilot – {{ company_name }}
+
+Hello{% if name %} {{ name }}{% endif %},
+
+you have been invited to work in the customer support of {{ company_name }} using SupportPilot.
+
+Use the following link to set your password and activate your account:
+{{ link }}
+
+The link is valid for {{ valid_hours }} hours.
+
+Kind regards
+Your SupportPilot team

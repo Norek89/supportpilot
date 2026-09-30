@@ -1,0 +1,13 @@
+Subject: Bitte bestätigen Sie Ihre E-Mail-Adresse
+
+Guten Tag{% if name %} {{ name }}{% endif %},
+
+vielen Dank für Ihre Registrierung bei SupportPilot für {{ company_name }}.
+
+Bitte bestätigen Sie Ihre E-Mail-Adresse über den folgenden Link:
+{{ link }}
+
+Der Link ist {{ valid_hours }} Stunden gültig. Falls Sie sich nicht registriert haben, können Sie diese E-Mail ignorieren.
+
+Mit freundlichen Grüßen
+Ihr SupportPilot-Team

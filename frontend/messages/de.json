@@ -1,0 +1,191 @@
+{
+  "common": {
+    "appName": "SupportPilot",
+    "tagline": "KI-Kundensupport für Ihr Unternehmen",
+    "loading": "Wird geladen …",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "optional": "optional",
+    "language": "Sprache",
+    "languages": {
+      "de": "Deutsch",
+      "en": "English"
+    },
+    "backToLogin": "Zurück zur Anmeldung",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen"
+  },
+  "errors": {
+    "invalid_credentials": "E-Mail-Adresse oder Passwort ist falsch.",
+    "email_not_verified": "Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse.",
+    "account_disabled": "Ihr Konto wurde deaktiviert. Bitte wenden Sie sich an Ihren Administrator.",
+    "company_deactivated": "Der Zugang Ihres Unternehmens ist derzeit gesperrt.",
+    "invalid_token": "Der Link ist ungültig oder abgelaufen. Bitte fordern Sie einen neuen an.",
+    "rate_limited": "Zu viele Versuche. Bitte warten Sie einen Moment und versuchen Sie es erneut.",
+    "validation_error": "Bitte prüfen Sie Ihre Eingaben.",
+    "email_taken": "Diese E-Mail-Adresse wird bereits verwendet.",
+    "already_activated": "Dieses Konto ist bereits aktiviert.",
+    "last_admin": "Ein Unternehmen benötigt mindestens einen aktiven Administrator.",
+    "invalid_current_password": "Das aktuelle Passwort ist falsch.",
+    "csrf_failed": "Ihre Sitzung ist abgelaufen. Bitte laden Sie die Seite neu.",
+    "origin_not_allowed": "Anfrage nicht erlaubt.",
+    "forbidden": "Dafür fehlt Ihnen die Berechtigung.",
+    "not_found": "Nicht gefunden.",
+    "network": "Keine Verbindung zum Server. Bitte prüfen Sie Ihre Internetverbindung.",
+    "unknown": "Es ist ein unerwarteter Fehler aufgetreten. Bitte versuchen Sie es erneut."
+  },
+  "validation": {
+    "required": "Dieses Feld ist erforderlich.",
+    "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "passwordLength": "Das Passwort muss mindestens 12 Zeichen lang sein.",
+    "passwordMismatch": "Die Passwörter stimmen nicht überein.",
+    "terms": "Bitte bestätigen Sie die Nutzungsbedingungen."
+  },
+  "auth": {
+    "login": {
+      "title": "Anmelden",
+      "subtitle": "Melden Sie sich bei Ihrem SupportPilot-Konto an.",
+      "email": "E-Mail-Adresse",
+      "password": "Passwort",
+      "submit": "Anmelden",
+      "forgot": "Passwort vergessen?",
+      "noAccount": "Noch kein Konto?",
+      "register": "Unternehmen registrieren",
+      "resend": "Bestätigungs-E-Mail erneut senden",
+      "resent": "Falls ein unbestätigtes Konto existiert, haben wir eine neue E-Mail gesendet."
+    },
+    "register": {
+      "title": "Unternehmen registrieren",
+      "subtitle": "Starten Sie mit Ihrem eigenen KI-Support-Assistenten.",
+      "companyName": "Name des Unternehmens",
+      "fullName": "Ihr Name",
+      "email": "Geschäftliche E-Mail-Adresse",
+      "password": "Passwort",
+      "passwordHint": "Mindestens 12 Zeichen. Tipp: ein Satz aus mehreren Wörtern ist sicher und gut zu merken.",
+      "acceptTerms": "Ich akzeptiere die Nutzungsbedingungen und habe die Datenschutzhinweise gelesen.",
+      "submit": "Konto erstellen",
+      "haveAccount": "Bereits registriert?",
+      "login": "Zur Anmeldung",
+      "successTitle": "Bitte prüfen Sie Ihr Postfach",
+      "successText": "Wir haben eine E-Mail an {email} gesendet. Bitte klicken Sie auf den Link darin, um Ihre E-Mail-Adresse zu bestätigen."
+    },
+    "verify": {
+      "title": "E-Mail-Adresse bestätigen",
+      "verifying": "Ihre E-Mail-Adresse wird bestätigt …",
+      "success": "Vielen Dank! Ihre E-Mail-Adresse ist bestätigt. Sie können sich jetzt anmelden.",
+      "missingToken": "Der Bestätigungslink ist unvollständig."
+    },
+    "forgot": {
+      "title": "Passwort vergessen",
+      "subtitle": "Geben Sie Ihre E-Mail-Adresse ein. Wir senden Ihnen einen Link zum Zurücksetzen.",
+      "submit": "Link anfordern",
+      "success": "Falls ein Konto mit dieser Adresse existiert, haben wir Ihnen soeben eine E-Mail gesendet."
+    },
+    "reset": {
+      "title": "Neues Passwort festlegen",
+      "password": "Neues Passwort",
+      "confirm": "Passwort wiederholen",
+      "submit": "Passwort speichern",
+      "success": "Ihr Passwort wurde geändert. Aus Sicherheitsgründen wurden Sie auf allen Geräten abgemeldet."
+    },
+    "invitation": {
+      "title": "Einladung annehmen",
+      "subtitle": "Legen Sie Ihr Passwort fest, um Ihr Konto zu aktivieren.",
+      "fullName": "Ihr Name",
+      "submit": "Konto aktivieren",
+      "success": "Ihr Konto ist aktiviert. Sie können sich jetzt anmelden."
+    }
+  },
+  "app": {
+    "nav": {
+      "overview": "Übersicht",
+      "inbox": "Posteingang",
+      "knowledge": "Wissensdatenbank",
+      "team": "Team",
+      "account": "Mein Konto",
+      "logout": "Abmelden",
+      "comingSoon": "Demnächst",
+      "openMenu": "Menü öffnen",
+      "closeMenu": "Menü schließen",
+      "mainNavigation": "Hauptnavigation"
+    },
+    "roles": {
+      "company_admin": "Administrator",
+      "operator": "Operator"
+    },
+    "dashboard": {
+      "title": "Übersicht",
+      "welcome": "Willkommen, {name}!",
+      "intro": "Hier richten Sie Ihren KI-Support-Assistenten für {company} ein.",
+      "nextStepsTitle": "Die nächsten Schritte",
+      "stepTeam": "Laden Sie Ihr Support-Team ein.",
+      "stepKnowledge": "Laden Sie Ihr Wissen hoch (PDFs, FAQ, Produkttexte).",
+      "stepWidget": "Binden Sie den Chat auf Ihrer Website ein.",
+      "available": "Verfügbar",
+      "soon": "Demnächst verfügbar"
+    },
+    "team": {
+      "title": "Team",
+      "subtitle": "Verwalten Sie, wer im Support Ihres Unternehmens mitarbeitet.",
+      "invite": "Person einladen",
+      "inviteTitle": "Neue Person einladen",
+      "email": "E-Mail-Adresse",
+      "fullName": "Name",
+      "role": "Rolle",
+      "sendInvite": "Einladung senden",
+      "inviteSent": "Die Einladung wurde an {email} gesendet.",
+      "columns": {
+        "name": "Name",
+        "email": "E-Mail",
+        "role": "Rolle",
+        "status": "Status",
+        "actions": "Aktionen"
+      },
+      "status": {
+        "active": "Aktiv",
+        "invited": "Eingeladen",
+        "inactive": "Deaktiviert"
+      },
+      "deactivate": "Deaktivieren",
+      "activate": "Aktivieren",
+      "resendInvitation": "Einladung erneut senden",
+      "invitationResent": "Die Einladung wurde erneut gesendet.",
+      "makeAdmin": "Zum Administrator machen",
+      "makeOperator": "Zum Operator machen",
+      "you": "Sie",
+      "updated": "Änderung gespeichert.",
+      "empty": "Noch keine Teammitglieder."
+    },
+    "account": {
+      "title": "Mein Konto",
+      "profile": "Profil",
+      "email": "E-Mail-Adresse",
+      "company": "Unternehmen",
+      "role": "Rolle",
+      "changePassword": "Passwort ändern",
+      "currentPassword": "Aktuelles Passwort",
+      "newPassword": "Neues Passwort",
+      "confirmPassword": "Neues Passwort wiederholen",
+      "submit": "Passwort ändern",
+      "success": "Ihr Passwort wurde geändert. Andere Geräte wurden abgemeldet."
+    }
+  },
+  "platform": {
+    "login": {
+      "title": "Plattform-Administration",
+      "subtitle": "Nur für Betreiber der Plattform."
+    },
+    "home": {
+      "title": "Plattform-Übersicht",
+      "signedInAs": "Angemeldet als {email}",
+      "comingSoon": "Die Mandantenverwaltung (Unternehmen, Nutzung, Sperren) folgt in einer späteren Phase.",
+      "logout": "Abmelden"
+    }
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "text": "Die angeforderte Seite existiert nicht.",
+    "home": "Zur Startseite"
+  }
+}
