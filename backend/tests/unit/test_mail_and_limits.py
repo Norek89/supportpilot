@@ -42,3 +42,23 @@ async def test_rate_limiter_blocks_after_limit() -> None:
         await limiter.check("test", "1.2.3.4", limit=3, window_seconds=60)
     # Other identifiers are unaffected.
     await limiter.check("test", "5.6.7.8", limit=3, window_seconds=60)
+
+
+async def test_rate_limit_holds_across_window_boundary() -> None:
+    """Fixed windows would allow 2x the limit around a boundary; the sliding window must not."""
+    now = [119.0]  # one second before the 60 s window boundary
+    limiter = RateLimiter(MemoryRateLimitStore(), clock=lambda: now[0])
+    for _ in range(10):
+        await limiter.check("b", "1.2.3.4", limit=10, window_seconds=60)
+    now[0] = 121.0  # just after the boundary: previous window still weighs ~97 %
+    with pytest.raises(TooManyRequests):
+        await limiter.check("b", "1.2.3.4", limit=10, window_seconds=60)
+
+
+async def test_rate_limit_recovers_after_a_full_window() -> None:
+    now = [0.0]
+    limiter = RateLimiter(MemoryRateLimitStore(), clock=lambda: now[0])
+    for _ in range(3):
+        await limiter.check("b", "x", limit=3, window_seconds=60)
+    now[0] = 125.0  # two windows later
+    await limiter.check("b", "x", limit=3, window_seconds=60)
