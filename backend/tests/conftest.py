@@ -5,8 +5,10 @@ TEST_DATABASE_MIGRATION_URL. The database is migrated from scratch once per sess
 tables are truncated between tests.
 """
 
+import base64
 import os
 import re
+import tempfile
 from collections.abc import AsyncIterator
 from dataclasses import dataclass
 
@@ -38,6 +40,14 @@ os.environ.update(
         "FRONTEND_URL": "http://app.test",
         "RATE_LIMIT_BACKEND": "memory",
         "EMAIL_DELIVERY": "inline",
+        "JOB_EXECUTION": "inline",
+        "STORAGE_PATH": tempfile.mkdtemp(prefix="supportpilot-test-storage-"),
+        "STORAGE_MASTER_KEY": base64.b64encode(b"k" * 32).decode(),
+        "CLAMAV_ENABLED": "false",
+        "EMBEDDING_PROVIDER": "fake",
+        "LLM_PROVIDER": "fake",
+        # Calibrated for the fake hashing embedder (bge-m3 in production uses ~0.5).
+        "RETRIEVAL_THRESHOLD": "0.2",
         "DATABASE_URL": os.environ["TEST_DATABASE_URL"],
         "DATABASE_PLATFORM_URL": os.environ["TEST_DATABASE_PLATFORM_URL"],
         "DATABASE_MIGRATION_URL": os.environ["TEST_DATABASE_MIGRATION_URL"],
@@ -49,10 +59,24 @@ from app.core.rate_limit import get_rate_limiter  # noqa: E402
 from app.mail.rendering import RenderedEmail  # noqa: E402
 from app.mail.sender import InlineDispatcher, MemoryMailer, init_dispatcher  # noqa: E402
 from app.main import create_app  # noqa: E402
+from app.providers.llm import FakeLLMProvider  # noqa: E402
+from app.providers.registry import init_providers  # noqa: E402
+from app.providers.scanner import ScanResult  # noqa: E402
 
 BACKEND_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ORIGIN = "http://app.test"
 PASSWORD = "Sehr-sicheres-Passwort-42"
+# Standard anti-virus test string (harmless); split so this file is not flagged itself.
+EICAR = rb"X5O!P%@AP[4\PZX54(P^)7CC)7}$" + b"EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*"
+
+
+class EicarScanner:
+    """Test double for ClamAV: flags the EICAR test signature."""
+
+    async def scan(self, data: bytes) -> ScanResult:
+        if b"EICAR-STANDARD-ANTIVIRUS-TEST-FILE" in data:
+            return ScanResult(clean=False, signature="Eicar-Test-Signature")
+        return ScanResult(clean=True)
 
 
 @pytest.fixture(scope="session")
@@ -97,10 +121,18 @@ def mailer() -> MemoryMailer:
 
 
 @pytest.fixture
-async def app(settings: Settings, mailer: MemoryMailer) -> AsyncIterator[FastAPI]:
+def fake_llm() -> FakeLLMProvider:
+    return FakeLLMProvider()
+
+
+@pytest.fixture
+async def app(
+    settings: Settings, mailer: MemoryMailer, fake_llm: FakeLLMProvider
+) -> AsyncIterator[FastAPI]:
     application = create_app(settings)
     async with application.router.lifespan_context(application):
         init_dispatcher(settings, InlineDispatcher(mailer))
+        init_providers(settings, llm=fake_llm, scanner=EicarScanner())
         await get_rate_limiter().store.reset()
         yield application
 
@@ -142,6 +174,22 @@ class Api:
 
     async def get(self, path: str):  # type: ignore[no-untyped-def]
         return await self.client.get(path)
+
+    async def delete(self, path: str):  # type: ignore[no-untyped-def]
+        token = self.client.cookies.get("sp_csrf") or await self.csrf()
+        return await self.client.delete(path, headers={"X-CSRF-Token": token, "Origin": ORIGIN})
+
+    async def upload(self, filename: str, data: bytes, title: str | None = None):  # type: ignore[no-untyped-def]
+        token = self.client.cookies.get("sp_csrf") or await self.csrf()
+        return await self.client.post(
+            "/api/v1/knowledge/documents",
+            files={"file": (filename, data, "application/octet-stream")},
+            data={"title": title} if title else None,
+            headers={"X-CSRF-Token": token, "Origin": ORIGIN},
+        )
+
+    async def ask(self, question: str):  # type: ignore[no-untyped-def]
+        return await self.post("/api/v1/knowledge/test-query", {"question": question})
 
     def last_mail_to(self, address: str) -> RenderedEmail:
         for to, email in reversed(self.mailer.outbox):

@@ -13,7 +13,18 @@ from app.config import Settings
 from tests.conftest import Api
 
 # Every table carrying tenant data. The catalog test guarantees this list stays complete.
-TENANT_TABLES = ("users", "user_tokens", "refresh_tokens", "audit_logs")
+TENANT_TABLES = (
+    "users",
+    "user_tokens",
+    "refresh_tokens",
+    "audit_logs",
+    "documents",
+    "faq_items",
+    "chunks",
+)
+
+# Identical knowledge in both companies: vector search must still never cross tenants.
+SHARED_TEXT = "Unsere Hotline ist montags bis freitags von 8 bis 18 Uhr erreichbar."
 
 
 @dataclass(frozen=True)
@@ -23,11 +34,18 @@ class Tenants:
 
 
 async def _populate(api: Api, admin: str, operator: str, company: str) -> None:
-    """Creates rows in every tenant table: users, tokens, refresh tokens, audit log."""
+    """Creates rows in every tenant table: users, tokens, sessions, audit log, knowledge."""
     await api.register_and_verify(admin, company=company)
     assert (await api.login(admin)).status_code == 200
     response = await api.post("/api/v1/users", {"email": operator, "role": "operator"})
     assert response.status_code == 201, response.text
+    document = await api.upload("hotline.txt", f"{company}: {SHARED_TEXT}".encode())
+    assert document.json()["status"] == "ready", document.text
+    faq = await api.post(
+        "/api/v1/knowledge/faq",
+        {"question": f"Geheimfrage von {company}?", "answer": f"Geheime Antwort von {company}."},
+    )
+    assert faq.status_code == 201, faq.text
     await api.post("/api/v1/auth/logout")
 
 
