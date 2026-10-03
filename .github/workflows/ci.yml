@@ -77,6 +77,38 @@ jobs:
           path: backend/reports/
           retention-days: 90
 
+  security:
+    name: Sicherheit (Abhängigkeiten auf bekannte Schwachstellen)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: uv installieren
+        run: pip install "uv>=0.12,<0.13"
+      - name: Python-Abhängigkeiten prüfen (pip-audit)
+        working-directory: backend
+        run: |
+          uv export --frozen --no-dev --format requirements-txt > "$RUNNER_TEMP/requirements.txt"
+          uvx pip-audit --disable-pip --requirement "$RUNNER_TEMP/requirements.txt"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: npm-Abhängigkeiten prüfen (Frontend)
+        working-directory: frontend
+        run: npm audit --omit=dev --audit-level=high
+      - name: npm-Abhängigkeiten prüfen (Widget)
+        working-directory: widget
+        run: npm audit --audit-level=high
+      - name: Betriebsskripte prüfen (shellcheck)
+        run: shellcheck infra/scripts/*.sh infra/postgres/init/*.sh
+      - name: Produktionskonfiguration prüfen (docker compose config)
+        run: |
+          cp .env.example .env
+          docker compose -f infra/docker-compose.yml -f infra/docker-compose.prod.yml \
+            --env-file .env config --quiet
+
   frontend:
     name: Frontend (Lint, Typen, Build)
     runs-on: ubuntu-latest

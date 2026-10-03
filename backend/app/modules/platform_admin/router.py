@@ -9,6 +9,7 @@ from app.core.cookies import clear_session_cookies, cookie_names, set_session_co
 from app.core.errors import Unauthorized
 from app.core.rate_limit import get_rate_limiter, limit_by_ip
 from app.db import get_platform_session
+from app.mail.sender import EmailDispatcher, get_dispatcher
 from app.modules.auth.deps import get_current_platform_admin
 from app.modules.auth.models import PlatformAdmin
 from app.modules.auth.schemas import LoginRequest, PlatformAdminOut
@@ -152,3 +153,17 @@ async def activate_company(
     service: CompanyAdminService = Depends(get_company_admin_service),
 ) -> CompanyUsage:
     return await service.set_active(admin, company_id, active=True)
+
+
+@router.post("/companies/{company_id}/schedule-deletion", response_model=CompanyUsage)
+async def schedule_company_deletion(
+    company_id: uuid.UUID,
+    admin: PlatformAdmin = Depends(get_current_platform_admin),
+    service: CompanyAdminService = Depends(get_company_admin_service),
+    settings: Settings = Depends(get_settings),
+    dispatcher: EmailDispatcher = Depends(get_dispatcher),
+) -> CompanyUsage:
+    """Schedules the final deletion in 30 days; reactivating the company cancels it."""
+    return await service.schedule_deletion(
+        admin, company_id, settings=settings, dispatcher=dispatcher
+    )

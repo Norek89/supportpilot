@@ -42,7 +42,8 @@
     "document_duplicate": "Diese Datei wurde bereits hochgeladen.",
     "widget_unavailable": "Das Chat-Widget ist nicht verfügbar.",
     "conversation_closed": "Dieses Gespräch ist beendet.",
-    "invalid_assignee": "Diese Person kann nicht zugewiesen werden."
+    "invalid_assignee": "Diese Person kann nicht zugewiesen werden.",
+    "confirmation_mismatch": "Der Name stimmt nicht mit dem Namen Ihres Unternehmens überein."
   },
   "validation": {
     "required": "Dieses Feld ist erforderlich.",
@@ -119,7 +120,8 @@
       "closeMenu": "Menü schließen",
       "mainNavigation": "Hauptnavigation",
       "widget": "Website-Chat",
-      "tickets": "Tickets"
+      "tickets": "Tickets",
+      "company": "Unternehmen"
     },
     "roles": {
       "company_admin": "Administrator",
@@ -434,6 +436,41 @@
       "notePlaceholder": "Notiz …",
       "noNotes": "Noch keine Notizen.",
       "saved": "Gespeichert."
+    },
+    "company": {
+      "title": "Unternehmen",
+      "subtitle": "Datenschutz-Einstellungen und Daten von {company}",
+      "adminsOnly": "Diese Einstellungen können nur Administratoren ändern.",
+      "retention": {
+        "title": "Aufbewahrung von Gesprächen",
+        "text": "Gespräche ohne Aktivität werden nach Ablauf dieser Frist automatisch und endgültig gelöscht – mit Nachrichten, Tickets und Notizen. Kürzere Fristen entsprechen dem Grundsatz der Datenminimierung.",
+        "label": "Löschen nach",
+        "days": "{count, plural, one {# Tag} other {# Tagen}}",
+        "save": "Speichern",
+        "saved": "Die Aufbewahrungsfrist wurde gespeichert."
+      },
+      "export": {
+        "title": "Datenexport",
+        "text": "Laden Sie alle Daten Ihres Unternehmens als ZIP-Archiv herunter: Team, Wissensdatenbank mit Originaldateien, FAQ, Gespräche, Tickets, Wissenslücken und Protokoll (Art. 20 DSGVO).",
+        "button": "Export herunterladen",
+        "done": "Der Export wurde heruntergeladen."
+      },
+      "deletion": {
+        "title": "Unternehmen löschen",
+        "text": "Hiermit beantragen Sie die vollständige Löschung Ihres Unternehmens bei SupportPilot.",
+        "effectImmediate": "Sofort: Alle Teammitglieder werden abgemeldet, die Anmeldung ist gesperrt und der Chat auf Ihrer Website ist nicht mehr erreichbar.",
+        "effectGrace": "30 Tage lang lässt sich die Löschung über den Betreiber der Plattform rückgängig machen.",
+        "effectFinal": "Danach werden alle Daten endgültig gelöscht – auch die hochgeladenen Dateien.",
+        "start": "Löschung beantragen …",
+        "exportFirst": "Laden Sie vorher den Datenexport herunter, wenn Sie Ihre Daten behalten möchten.",
+        "nameLabel": "Zur Bestätigung den Namen eingeben: {company}",
+        "passwordLabel": "Ihr Passwort",
+        "confirm": "Unternehmen endgültig löschen",
+        "cancel": "Abbrechen",
+        "doneTitle": "Löschung beantragt",
+        "doneText": "Ihr Zugang wurde gesperrt und Sie wurden abgemeldet. Alle Daten werden am {date} endgültig gelöscht. Die Administratoren haben eine Bestätigung per E-Mail erhalten.",
+        "toLogin": "Zur Anmeldeseite"
+      }
     }
   },
   "platform": {
@@ -482,7 +519,14 @@
       "deactivateWarning": "{name} wirklich sperren? Alle Nutzer werden sofort abgemeldet, die Anmeldung ist nicht mehr möglich und der Website-Chat ist nicht mehr erreichbar. Daten werden nicht gelöscht; die Sperre lässt sich jederzeit aufheben.",
       "deactivateConfirm": "Ja, sperren",
       "activate": "Sperre aufheben",
-      "cancel": "Abbrechen"
+      "cancel": "Abbrechen",
+      "deletionScheduled": "Löschung geplant: Alle Daten werden am {date} endgültig gelöscht.",
+      "delete": "Löschung planen",
+      "deleteWarning": "{name} zur Löschung vormerken? Das Unternehmen wird sofort gesperrt; die Administratoren werden per E-Mail informiert. Nach 30 Tagen werden alle Daten endgültig gelöscht. Bis dahin können Sie die Löschung abbrechen.",
+      "deleteConfirm": "Ja, Löschung planen",
+      "cancelDeletion": "Löschung abbrechen und entsperren",
+      "auditDeletionScheduled": "Löschung geplant",
+      "auditDeletionCancelled": "Löschung abgebrochen"
     }
   },
   "notFound": {

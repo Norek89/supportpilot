@@ -1,0 +1,14 @@
+Subject: Löschung Ihres SupportPilot-Kontos ist geplant – {{ company_name }}
+
+Guten Tag{% if name %} {{ name }}{% endif %},
+
+für {{ company_name }} wurde die vollständige Löschung aller Daten bei SupportPilot beantragt.
+
+Der Zugang ist ab sofort gesperrt, und der Chat auf Ihrer Website ist nicht mehr erreichbar. Am {{ date }} werden alle Daten endgültig gelöscht: Teamkonten, Wissensdatenbank, hochgeladene Dateien, Gespräche und Tickets.
+
+Bis zu diesem Datum lässt sich die Löschung noch rückgängig machen. {% if support_email %}Schreiben Sie dazu an {{ support_email }}.{% else %}Antworten Sie dazu auf diese E-Mail.{% endif %}
+
+Falls Sie die Löschung nicht selbst veranlasst haben, melden Sie sich bitte umgehend.
+
+Mit freundlichen Grüßen
+Ihr SupportPilot-Team

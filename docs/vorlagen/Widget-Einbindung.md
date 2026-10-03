@@ -67,8 +67,9 @@ Einordnung (keine Rechtsberatung):
   DSGVO (Anfrage zu Vertrag/Leistung) bzw. lit. f (berechtigtes Interesse an effizientem
   Kundenservice).
 - Mit dem Anbieter von SupportPilot ist ein **Auftragsverarbeitungsvertrag (AVV)** zu schließen.
+  Eine Vorlage finden Sie unter `docs/vorlagen/AVV-Vorlage.md`.
 - Weisen Sie Besucher darauf hin, **keine sensiblen Daten** (z. B. Gesundheitsdaten,
   Kontonummern) in den Chat einzugeben.
-- Die **Aufbewahrungsdauer** der Unterhaltungen wird je Unternehmen einstellbar sein
-  (Standard: 180 Tage). *Die automatische Löschung folgt mit Version 1.0; bis dahin bitte keine
-  Löschfrist in der Datenschutzerklärung zusichern.*
+- Die **Aufbewahrungsdauer** der Unterhaltungen stellen Sie unter **Unternehmen** ein (30 Tage
+  bis 3 Jahre, Standard 180 Tage). Gespräche ohne Aktivität werden nach Ablauf automatisch und
+  endgültig gelöscht; nennen Sie dieselbe Frist in Ihrer Datenschutzerklärung.

@@ -3,20 +3,10 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const isDev = process.env.NODE_ENV === "development";
 
-// Strict baseline. Inline scripts/styles are still needed by Next.js hydration;
-// a nonce-based CSP is planned for the hardening phase.
-const contentSecurityPolicy = [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "font-src 'self'",
-  "connect-src 'self'",
-  "frame-ancestors 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "object-src 'none'",
-].join("; ");
+// Pages get a nonce-based Content Security Policy per request (src/proxy.ts). Everything
+// else served here (static files) gets this restrictive fallback.
+const fallbackContentSecurityPolicy =
+  "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -25,9 +15,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Static files and other non-page responses (pages are handled in src/proxy.ts).
+        source: "/:path(.*\\..*)",
+        headers: [{ key: "Content-Security-Policy", value: fallbackContentSecurityPolicy }],
+      },
+      {
         source: "/:path*",
         headers: [
-          { key: "Content-Security-Policy", value: contentSecurityPolicy },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

@@ -11,7 +11,9 @@ from typing import Any
 from sqlalchemy import select, text, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.config import Settings
 from app.core.errors import NotFound
+from app.mail.sender import EmailDispatcher
 from app.modules.audit import service as audit
 from app.modules.audit.models import PlatformAuditLog
 from app.modules.auth.models import PlatformAdmin, RefreshToken, User, UserRole
@@ -23,10 +25,11 @@ from app.modules.platform_admin.schemas import (
     PlatformAuditEntry,
     PlatformOverview,
 )
+from app.modules.privacy import deletion
 from app.modules.tenancy.models import Company, CompanyStatus
 
 _USAGE_SELECT = """
-SELECT c.id, c.name, c.slug, c.status, c.created_at, c.deactivated_at,
+SELECT c.id, c.name, c.slug, c.status, c.created_at, c.deactivated_at, c.deletion_scheduled_for,
        u.active_users, v.conversations_30d, v.last_activity_at,
        m.bot_answers_30d, m.tokens_30d, d.documents, d.storage_bytes
 FROM companies c
@@ -89,6 +92,7 @@ def _usage(row: Any) -> CompanyUsage:
         status=row.status,
         created_at=row.created_at,
         deactivated_at=row.deactivated_at,
+        deletion_scheduled_for=row.deletion_scheduled_for,
         active_users=row.active_users,
         conversations_30d=row.conversations_30d,
         bot_answers_30d=row.bot_answers_30d,
@@ -167,6 +171,23 @@ class CompanyAdminService:
         ).scalar_one_or_none()
         if company is None:
             raise NotFound()
+        if active and company.deletion_scheduled_for is not None:
+            # Reactivating is the way to cancel a scheduled deletion during the grace period.
+            deletion.cancel(company)
+            audit.record_platform(
+                self.session,
+                admin_id=admin.id,
+                action="platform.company_deletion_cancelled",
+                target_company_id=company_id,
+            )
+            audit.record_platform(
+                self.session,
+                admin_id=admin.id,
+                action="platform.company_activated",
+                target_company_id=company_id,
+            )
+            await self.session.commit()
+            return await self.usage(company_id)
         target = CompanyStatus.ACTIVE if active else CompanyStatus.DEACTIVATED
         if company.status != target:
             company.status = target
@@ -188,4 +209,36 @@ class CompanyAdminService:
             await self.session.commit()
         else:
             await self.session.rollback()  # release the row lock
+        return await self.usage(company_id)
+
+    async def schedule_deletion(
+        self,
+        admin: PlatformAdmin,
+        company_id: uuid.UUID,
+        *,
+        settings: Settings,
+        dispatcher: EmailDispatcher,
+    ) -> CompanyUsage:
+        """E.g. on a customer's written request; same 30-day grace period as self-service."""
+        company = (
+            await self.session.execute(
+                select(Company).where(Company.id == company_id).with_for_update()
+            )
+        ).scalar_one_or_none()
+        if company is None:
+            raise NotFound()
+        already = company.deletion_scheduled_for is not None
+        await deletion.schedule(self.session, company)
+        if not already:
+            audit.record_platform(
+                self.session,
+                admin_id=admin.id,
+                action="platform.company_deletion_scheduled",
+                target_company_id=company_id,
+            )
+        await self.session.commit()
+        if not already:
+            await deletion.notify_admins(
+                self.session, company, settings=settings, dispatcher=dispatcher
+            )
         return await self.usage(company_id)

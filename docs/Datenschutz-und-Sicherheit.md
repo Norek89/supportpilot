@@ -3,7 +3,7 @@
 Überblick über die technischen und organisatorischen Maßnahmen (TOM), den Datenfluss und
 Unterauftragnehmer. *Keine Rechtsberatung.* Das Dokument wird mit jeder Phase fortgeschrieben.
 
-> Stand: Version 0.5.0
+> Stand: Version 1.0.0
 
 ## 1. Grundsätze
 
@@ -13,18 +13,18 @@ Unterauftragnehmer. *Keine Rechtsberatung.* Das Dokument wird mit jeder Phase fo
 - **Keine personenbezogenen Daten in Logs:** Protokolliert werden Ereignisse und technische
   IDs, keine E-Mail-Adressen, Namen, Nachrichteninhalte, Passwörter oder Token.
 
-## 2. Verarbeitete Daten (Stand Phase 1)
+## 2. Verarbeitete Daten
 
 | Kategorie | Daten | Zweck | Speicherung |
 |---|---|---|---|
 | Unternehmen | Name, Kurzname, Sprache | Vertragserfüllung | bis zur Löschung des Mandanten |
 | Benutzer | E-Mail, optional Name, Rolle, Passwort-Hash, Zeitpunkte (Bestätigung, letzte Anmeldung) | Zugang, Rechteverwaltung | bis zur Löschung des Kontos |
-| Sitzungen | Hash des Refresh-Tokens, Ablauf, Widerruf | sichere Anmeldung | bis Ablauf + Bereinigung |
-| Einmal-Token | Hash, Zweck, Ablauf | E-Mail-Bestätigung, Passwort, Einladung | bis Ablauf + Bereinigung |
+| Sitzungen | Hash des Refresh-Tokens, Ablauf, Widerruf | sichere Anmeldung | bis Ablauf, danach tägliche Bereinigung |
+| Einmal-Token | Hash, Zweck, Ablauf | E-Mail-Bestätigung, Passwort, Einladung | bis Ablauf, danach tägliche Bereinigung |
 | Audit-Log | Aktion, Zeitpunkt, handelnde Benutzer-ID, betroffene Objekt-ID | Nachvollziehbarkeit von Admin-Aktionen | gemäß Aufbewahrungsfrist |
 | Wissensdokumente | Hochgeladene Dateien (verschlüsselt), Titel, Dateiname, Größe, Prüfsumme | Beantwortung von Kundenfragen | bis zur Löschung durch den Kunden |
 | Wissensabschnitte | Textabschnitte und deren Vektoren (Embeddings), FAQ-Einträge | Suche nach passenden Antworten | bis zur Löschung des Dokuments/Eintrags |
-| Chat-Unterhaltungen | Nachrichten der Website-Besucher und Antworten, Zeitpunkte, Status, Hash des Besucher-Tokens | Beantwortung von Kundenanfragen | Aufbewahrungsfrist je Unternehmen (automatische Löschung ab v1.0) |
+| Chat-Unterhaltungen | Nachrichten der Website-Besucher und Antworten, Zeitpunkte, Status, Hash des Besucher-Tokens | Beantwortung von Kundenanfragen | Aufbewahrungsfrist je Unternehmen (30 Tage bis 3 Jahre, Standard 180 Tage) nach der letzten Nachricht, dann automatische Löschung |
 | Antwort-Quellen | verwendete Wissensabschnitte je Antwort (Rang, Übereinstimmung, Titel, Ausschnitt) | Nachvollziehbarkeit der KI-Antworten | wie die Unterhaltung |
 | Tickets | Nummer, Betreff (erste Frage des Kunden), Status, Zuständige Person, Zeitpunkte | Bearbeitung übergebener Anfragen | wie die Unterhaltung |
 | Interne Notizen | Text der Notiz, Verfasser, Zeitpunkt | Absprachen im Team | wie das Ticket |
@@ -69,7 +69,12 @@ Redis. Der Reverse-Proxy schreibt kein Zugriffsprotokoll mit IP-Adressen.
 
 **Integrität und Nachvollziehbarkeit**
 - Audit-Log für administrative Aktionen, für die Anwendung nur anfügbar.
-- Sicherheits-Header (CSP, HSTS, X-Frame-Options, Referrer-Policy).
+- Sicherheits-Header (HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy).
+- Strenge Content Security Policy mit einer neuen Nonce je Seitenaufruf: Nur die eigenen,
+  gekennzeichneten Skripte der Anwendung werden ausgeführt; eingeschleuster Code wird vom Browser
+  blockiert (durch einen End-to-End-Test belegt).
+- Abhängigkeiten werden in jedem CI-Lauf auf bekannte Schwachstellen geprüft (`pip-audit`,
+  `npm audit`).
 
 **Verschlüsselung**
 - Transport: ausschließlich HTTPS (TLS über Caddy).
@@ -114,16 +119,39 @@ Frage ──► Embedding-Dienst (eigener Server, bge-m3) ──► Vektorsuche 
 An den KI-Anbieter gehen ausschließlich die Kundenfrage und die gefundenen Abschnitte aus der
 Wissensdatenbank des jeweiligen Unternehmens – keine Kontodaten, keine Daten anderer Unternehmen.
 
-## 5. Unterauftragnehmer (geplant)
+## 5. Unterauftragnehmer
 
-| Anbieter | Zweck | Ort | Status |
+| Anbieter | Zweck | Ort | Hinweis |
 |---|---|---|---|
-| Hetzner Online GmbH | Hosting | Deutschland | geplant |
-| E-Mail-Versanddienst (SMTP) | System-E-Mails | EU | Auswahl offen |
-| Anthropic (Claude) | Formulierung der Antworten aus den gefundenen Abschnitten | vor Produktivstart zu prüfen (Vertragsbedingungen, DPA, Verarbeitungsort) | eingebunden ab v0.3.0 |
+| Hetzner Online GmbH | Hosting | Deutschland | Produktivbetrieb laut `docs/Betrieb.md` |
+| E-Mail-Versanddienst (SMTP) | System-E-Mails an Mitarbeitende | EU | vom Betreiber zu wählen |
+| Anthropic (Claude) | Formulierung der Antworten aus den gefundenen Abschnitten | vor Produktivstart zu prüfen (Vertragsbedingungen, DPA, Verarbeitungsort) | erhält nur Frage und Wissensauszüge |
 
-## 6. Betroffenenrechte
+Für den Vertrag mit Kunden steht eine **AVV-Vorlage** bereit: `docs/vorlagen/AVV-Vorlage.md`
+(*keine Rechtsberatung*).
 
-Export und vollständige Löschung aller Daten eines Unternehmens sowie eine konfigurierbare
-Aufbewahrungsfrist für Gespräche werden in den folgenden Phasen umgesetzt. Die Löschung eines
-Unternehmens entfernt über Fremdschlüssel-Kaskaden alle zugehörigen Daten.
+## 6. Betroffenenrechte, Aufbewahrung und Löschung
+
+- **Aufbewahrungsfrist:** Jedes Unternehmen stellt unter „Unternehmen“ ein, wie lange Gespräche
+  ohne Aktivität gespeichert bleiben (30 Tage bis 3 Jahre, Standard 180 Tage). Eine tägliche
+  Wartung (03:15 UTC) löscht ältere Gespräche endgültig – mit Nachrichten, Quellen, Tickets,
+  Notizen und Wissenslücken.
+- **Datenexport (Art. 15, 20 DSGVO):** Administratoren laden alle Daten ihres Unternehmens als
+  ZIP-Archiv herunter (JSON-Dateien und Originaldokumente). Passwort- und Token-Hashes sowie
+  Schlüssel sind nicht enthalten. Jeder Export wird protokolliert.
+- **Löschung des Unternehmens (ADR 0013):** Ein Administrator beantragt sie mit Firmenname und
+  Passwort, alternativ der Plattformbetreiber auf schriftlichen Wunsch. Der Zugang wird sofort
+  gesperrt, alle Sitzungen enden, und die Administratoren erhalten eine E-Mail. Nach einer
+  **Karenzzeit von 30 Tagen** löscht die tägliche Wartung das Unternehmen mit allen Daten und
+  Dateien endgültig. Innerhalb der Karenzzeit kann der Plattformbetreiber die Löschung abbrechen.
+- Einzelne Auskunfts- oder Löschanfragen von Website-Besuchern bearbeitet das Unternehmen als
+  Verantwortlicher; der Export und die Ansicht im Posteingang helfen dabei.
+- Automatisierte Tests belegen, dass Export und Löschung nie Daten anderer Unternehmen erfassen.
+
+## 7. Datensicherung
+
+- Tägliche Sicherung von Datenbank und (verschlüsselten) Dateien, Aufbewahrung 14 Tage
+  (`infra/scripts/backup.sh`, siehe `docs/Betrieb.md`).
+- Gelöschte Daten verschwinden damit spätestens nach 14 Tagen auch aus den Sicherungen.
+- Der Hauptschlüssel für die Dateiverschlüsselung wird getrennt von den Sicherungen aufbewahrt.
+- Sicherungen außerhalb des Servers nur verschlüsselt.

@@ -29,9 +29,9 @@ PBC] übermittelt. [Angaben zu Drittlandübermittlung und Garantien, z. B.
 EU-Standardvertragsklauseln, ergänzen.] Eine Nutzung Ihrer Daten zum Training von KI-Modellen
 findet nicht statt. [Bitte anhand der Vertragsbedingungen prüfen.]
 
-**Speicherdauer:** Chat-Verläufe werden nach [180] Tagen automatisch gelöscht, sofern keine
-gesetzlichen Aufbewahrungspflichten bestehen. [Hinweis für Sie: Die automatische Löschung ist ab
-SupportPilot 1.0 verfügbar – verwenden Sie diesen Satz erst ab dann.]
+**Speicherdauer:** Chat-Verläufe werden [180] Tage nach der letzten Nachricht automatisch
+gelöscht, sofern keine gesetzlichen Aufbewahrungspflichten bestehen. [Hinweis für Sie: Tragen Sie
+hier die Frist ein, die Sie in SupportPilot unter „Unternehmen“ eingestellt haben.]
 
 **Hinweis:** Bitte geben Sie im Chat keine besonders sensiblen Daten (z. B. Gesundheitsdaten
 oder Bankverbindungen) ein.

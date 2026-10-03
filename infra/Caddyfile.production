@@ -1,0 +1,31 @@
+# Production entry point: automatic HTTPS (Let's Encrypt) for {$DOMAIN}.
+{
+	email {$ACME_EMAIL}
+	admin off
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	# Uploads are limited to 20 MB by the API; allow a little overhead for the multipart body.
+	request_body {
+		max_size 25MB
+	}
+
+	@api path /api/*
+	handle @api {
+		# Includes live updates (SSE); Caddy flushes text/event-stream immediately.
+		reverse_proxy backend:8000
+	}
+
+	handle {
+		reverse_proxy frontend:3000
+	}
+
+	# No access log: it would contain visitor IP addresses (data minimisation).
+}

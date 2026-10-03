@@ -3,7 +3,8 @@
 Diese Anleitung richtet sich an Administratorinnen und Administratoren eines Unternehmens, das
 SupportPilot nutzt. Sie wird mit jeder Ausbaustufe erweitert.
 
-> Stand: Version 0.5.0 – Konto, Team, Wissensdatenbank, Website-Chat, Posteingang und Tickets.
+> Stand: Version 1.0.0 – Konto, Team, Wissensdatenbank, Website-Chat, Übersicht, Unternehmen
+> (Aufbewahrung, Datenexport, Löschung).
 
 ## 1. Unternehmen registrieren
 
@@ -165,3 +166,45 @@ Satzzeichen spielen dabei keine Rolle.
 
 Taucht eine erledigte Frage später erneut auf, erscheint sie wieder in der Liste. Operatoren sehen
 die Übersicht ebenfalls; Wissenslücken schließen können nur Administratoren.
+
+## 8. Unternehmen: Aufbewahrung, Datenexport, Löschung
+
+Die Seite **Unternehmen** (nur Administratoren) bündelt die Datenschutzfunktionen.
+
+### Aufbewahrung von Gesprächen
+
+Wählen Sie, wie lange Gespräche nach der letzten Nachricht gespeichert bleiben: 30 Tage bis
+3 Jahre (Standard: 180 Tage). Ältere Gespräche werden jede Nacht automatisch und endgültig gelöscht,
+einschließlich Nachrichten, Tickets, Notizen und Wissenslücken. Ihre Wissensdatenbank und Ihr Team
+sind davon nicht betroffen. Nennen Sie dieselbe Frist in Ihrer Datenschutzerklärung (Vorlage unter
+`docs/vorlagen/`).
+
+### Datenexport
+
+**Export herunterladen** liefert ein ZIP-Archiv mit allen Daten Ihres Unternehmens:
+
+- Team (ohne Passwörter);
+- FAQ und hochgeladene Originaldateien;
+- Einstellungen des Website-Chats;
+- alle Gespräche mit Nachrichten, Quellen, Tickets und Notizen;
+- Wissenslücken und das Protokoll.
+
+Die Datei `LIESMICH.txt` im Archiv erklärt den Inhalt. Den Export können Sie z. B. für Auskunftsersuchen (Art. 15 DSGVO), für einen Anbieterwechsel
+(Art. 20 DSGVO) oder vor einer Löschung nutzen. Jeder Export wird protokolliert.
+
+### Unternehmen löschen
+
+1. **Löschung beantragen …** wählen. Laden Sie vorher den Export herunter, wenn Sie Ihre Daten
+   behalten möchten.
+2. Zur Bestätigung den **Namen Ihres Unternehmens** und **Ihr Passwort** eingeben.
+3. **Unternehmen endgültig löschen** wählen.
+
+Was dann passiert:
+
+- **Sofort:** Alle Teammitglieder werden abgemeldet, die Anmeldung ist gesperrt, und der Chat auf
+  Ihrer Website ist nicht mehr erreichbar. Alle Administratoren erhalten eine E-Mail mit dem
+  Löschdatum.
+- **30 Tage Karenzzeit:** Bis zum Löschdatum lässt sich die Löschung rückgängig machen. Wenden Sie
+  sich dazu an den Betreiber der Plattform (Adresse in der E-Mail).
+- **Danach:** Alle Daten und Dateien werden endgültig gelöscht. Aus den Datensicherungen
+  verschwinden sie spätestens 14 Tage später.

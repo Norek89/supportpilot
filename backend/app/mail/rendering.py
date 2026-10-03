@@ -20,6 +20,7 @@ class EmailTemplate(StrEnum):
     PASSWORD_RESET = "password_reset"  # noqa: S105 - template name, not a secret
     INVITATION = "invitation"
     ACCOUNT_EXISTS = "account_exists"
+    DELETION_SCHEDULED = "deletion_scheduled"
 
 
 @dataclass(frozen=True, slots=True)

@@ -1,0 +1,14 @@
+Subject: Deletion of your SupportPilot account is scheduled – {{ company_name }}
+
+Hello{% if name %} {{ name }}{% endif %},
+
+the complete deletion of all data of {{ company_name }} at SupportPilot has been requested.
+
+Access is blocked as of now, and the chat on your website is no longer available. On {{ date }} all data will be deleted permanently: team accounts, knowledge base, uploaded files, conversations and tickets.
+
+Until then the deletion can still be cancelled. {% if support_email %}Please write to {{ support_email }}.{% else %}Please reply to this e-mail.{% endif %}
+
+If you did not request the deletion yourself, please get in touch immediately.
+
+Kind regards
+Your SupportPilot team

@@ -2,6 +2,7 @@
 
 Usage:
     python -m app.cli create-superadmin --email admin@example.de [--name "Max Muster"]
+    python -m app.cli run-maintenance
 
 The password is read interactively, or from SUPERADMIN_PASSWORD for automation.
 """
@@ -20,6 +21,8 @@ from app.core.security import PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH, hash_pas
 from app.db import init_database
 from app.modules.audit import service as audit
 from app.modules.auth.models import PlatformAdmin
+from app.modules.privacy.maintenance import run_maintenance
+from app.providers.storage import LocalStorage
 
 
 async def create_superadmin(email: str, name: str | None, password: str) -> int:
@@ -45,13 +48,35 @@ async def create_superadmin(email: str, name: str | None, password: str) -> int:
         await database.dispose()
 
 
+async def maintenance() -> int:
+    settings = get_settings()
+    database = init_database(settings)
+    try:
+        report = await run_maintenance(database, LocalStorage(settings.storage_path))
+    finally:
+        await database.dispose()
+    print(
+        f"Wartung abgeschlossen: {report.conversations_deleted} Gespräche gelöscht "
+        f"(Aufbewahrungsfrist), {report.tokens_deleted} abgelaufene Tokens entfernt, "
+        f"{len(report.companies_purged)} Unternehmen endgültig gelöscht."
+    )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m app.cli")
     sub = parser.add_subparsers(dest="command", required=True)
     create = sub.add_parser("create-superadmin", help="Superadmin (Plattform-Admin) anlegen")
     create.add_argument("--email", required=True)
     create.add_argument("--name")
+    sub.add_parser(
+        "run-maintenance",
+        help="Aufbewahrungsfristen anwenden, Tokens bereinigen, fällige Löschungen ausführen",
+    )
     args = parser.parse_args(argv)
+
+    if args.command == "run-maintenance":
+        return asyncio.run(maintenance())
 
     try:
         email = validate_email(args.email, check_deliverability=False).normalized.lower()

@@ -12,7 +12,15 @@ import { useSession } from "./session-provider";
 
 type NavItem = {
   href:
-    "/dashboard" | "/inbox" | "/tickets" | "/knowledge" | "/widget" | "/team" | "/account" | null;
+    | "/dashboard"
+    | "/inbox"
+    | "/tickets"
+    | "/knowledge"
+    | "/widget"
+    | "/team"
+    | "/company"
+    | "/account"
+    | null;
   label: string;
   adminOnly?: boolean;
   soon?: boolean;
@@ -31,6 +39,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     { href: "/knowledge", label: t("nav.knowledge") },
     { href: "/widget", label: t("nav.widget"), adminOnly: true },
     { href: "/team", label: t("nav.team"), adminOnly: true },
+    { href: "/company", label: t("nav.company"), adminOnly: true },
     { href: "/account", label: t("nav.account") },
   ];
   const visible = items.filter((item) => !item.adminOnly || me.role === "company_admin");

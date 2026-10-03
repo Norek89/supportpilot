@@ -10,6 +10,8 @@ CONTEXT = {
     "link": "https://app.example.de/verify-email?token=abc",
     "valid_hours": 48,
     "valid_minutes": 60,
+    "date": "02.11.2026",
+    "support_email": "support@example.de",
 }
 
 

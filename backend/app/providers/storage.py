@@ -1,6 +1,7 @@
 """File storage behind a small interface (local disk in the MVP, S3-compatible later)."""
 
 import re
+import shutil
 import uuid
 from pathlib import Path
 from typing import Protocol
@@ -19,6 +20,7 @@ class StorageBackend(Protocol):
     async def put(self, key: str, data: bytes) -> None: ...
     async def get(self, key: str) -> bytes: ...
     async def delete(self, key: str) -> None: ...
+    async def delete_company(self, company_id: uuid.UUID) -> None: ...
 
 
 class LocalStorage:
@@ -44,6 +46,13 @@ class LocalStorage:
     async def delete(self, key: str) -> None:
         path = self._path(key)
         await anyio.to_thread.run_sync(lambda: path.unlink(missing_ok=True))
+
+    async def delete_company(self, company_id: uuid.UUID) -> None:
+        """Removes all files of a company (final deletion)."""
+        directory = (self.root / str(uuid.UUID(str(company_id)))).resolve()
+        if directory.parent != self.root:
+            raise ValueError("invalid company directory")
+        await anyio.to_thread.run_sync(lambda: shutil.rmtree(directory, ignore_errors=True))
 
 
 def _atomic_write(path: Path, data: bytes) -> None:
