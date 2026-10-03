@@ -3,8 +3,7 @@
 Dieses Handbuch erklärt die tägliche Arbeit mit SupportPilot für Mitarbeitende im
 Kundensupport. Es wird mit jeder Ausbaustufe erweitert.
 
-> Stand: Version 0.3.0 – Anmeldung, Konto und Wissensdatenbank (lesen und testen).
-> Posteingang, Live-Übernahme und Tickets folgen in Phase 5.
+> Stand: Version 0.5.0 – Posteingang, Live-Übernahme und Tickets.
 
 ## 1. Einladung annehmen
 
@@ -35,7 +34,54 @@ Unternehmens. Im Reiter **Antwort testen** können Sie prüfen, wie der Assisten
 Kundenfrage antworten würde – inklusive der verwendeten Quellen. Änderungen an Dokumenten und
 Einstellungen nehmen Administratoren vor.
 
-## 5. Hilfe
+## 5. Posteingang – Gespräche übernehmen
+
+Der Assistent beantwortet Kundenfragen aus der Wissensdatenbank. Weiß er etwas nicht sicher oder
+möchte der Kunde einen Menschen sprechen, landet das Gespräch im **Posteingang** – mit einem
+Ticket.
+
+### Ansichten
+
+| Ansicht | Bedeutung |
+|---|---|
+| **Wartet** | an das Team übergeben, noch niemand kümmert sich |
+| **In Bearbeitung** | eine Kollegin oder ein Kollege ist im Gespräch |
+| **Mit Assistent** | der Assistent antwortet (Sie können jederzeit eingreifen) |
+| **Beendet** | abgeschlossene Gespräche |
+
+„Nur meine“ zeigt die Gespräche, für die Sie zuständig sind. Neue Anfragen erscheinen **live**
+ohne Neuladen; im Browser-Tab steht die Zahl der wartenden Gespräche. Auf Wunsch ertönt bei einer
+neuen Anfrage ein kurzer **Ton** (Schalter oben rechts).
+
+### Ein Gespräch bearbeiten
+
+1. Gespräch links anklicken. Sie sehen den Verlauf, die Antworten des Assistenten mit den
+   verwendeten **Quellen** (und wie gut sie passten) sowie den Grund der Übergabe.
+2. **Übernehmen** – der Kunde erhält sofort den Hinweis, dass eine Mitarbeiterin oder ein
+   Mitarbeiter da ist. Ab jetzt antwortet der Assistent nicht mehr.
+3. Antwort schreiben und mit **Enter** senden (Umschalt+Enter für eine neue Zeile). Der Kunde sieht
+   Ihre Antwort sofort; seine Antworten erscheinen bei Ihnen ebenfalls live.
+   *Tipp:* Sie können auch direkt antworten – das übernimmt das Gespräch automatisch.
+4. Abschließen:
+   - **An Assistent zurückgeben**, wenn die Frage geklärt ist und der Kunde weiter fragen darf.
+   - **Gespräch beenden**, wenn alles erledigt ist. Der Kunde wird informiert; schreibt er danach
+     erneut, beginnt automatisch ein neues Gespräch.
+
+In beiden Fällen wird das Ticket auf **Gelöst** gesetzt. Wird dasselbe Gespräch später erneut
+übergeben, öffnet sich das Ticket wieder.
+
+Der Kunde sieht als Absender nur „Team“ – Ihr Name wird nicht angezeigt.
+
+## 6. Tickets
+
+Jede Übergabe erzeugt ein Ticket mit fortlaufender Nummer (#1, #2, …). Im Gespräch sehen Sie
+rechts das Ticket, unter **Tickets** die Übersicht (Offen / In Bearbeitung / Gelöst, „Nur meine“).
+
+- **Status** und **Zuständig** lassen sich direkt ändern.
+- **Interne Notizen** sind nur für Ihr Team sichtbar – nie für den Kunden. Nutzen Sie sie z. B.
+  für Absprachen oder um fehlendes Wissen festzuhalten („FAQ zu Ratenzahlung ergänzen“).
+
+## 7. Hilfe
 
 Wenden Sie sich bei Problemen mit Ihrem Zugang an die Administratorin bzw. den Administrator
 Ihres Unternehmens.

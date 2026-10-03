@@ -3,7 +3,7 @@
 Diese Anleitung richtet sich an Administratorinnen und Administratoren eines Unternehmens, das
 SupportPilot nutzt. Sie wird mit jeder Ausbaustufe erweitert.
 
-> Stand: Version 0.4.0 – Konto, Team, Wissensdatenbank und Website-Chat.
+> Stand: Version 0.5.0 – Konto, Team, Wissensdatenbank, Website-Chat, Posteingang und Tickets.
 
 ## 1. Unternehmen registrieren
 
@@ -39,7 +39,7 @@ Im Menü **Team** sehen Sie alle Personen Ihres Unternehmens.
 | Rolle | Darf |
 |---|---|
 | **Administrator** | alles: Team verwalten, Einstellungen, Wissensdatenbank, Gespräche |
-| **Operator** | Gespräche und Tickets bearbeiten (ab Phase 5) |
+| **Operator** | Gespräche im Posteingang und Tickets bearbeiten, Wissensdatenbank lesen und testen |
 
 Ein Unternehmen braucht immer mindestens einen aktiven Administrator. Die Rolle des letzten
 Administrators kann daher nicht geändert werden.
@@ -124,7 +124,7 @@ Mit **Vorschau auf dieser Seite** können Sie den Chat sofort in SupportPilot au
 **Was Besucher sehen:** einen Chat-Button unten auf der Seite. Der Assistent antwortet nur aus
 Ihrer Wissensdatenbank und nennt die Quelle. Weiß er etwas nicht sicher, sagt er das und leitet
 die Anfrage an Ihr Team weiter. Besucher können auch jederzeit „Mit einem Menschen sprechen“
-wählen. *(Der Posteingang für Ihr Team folgt in der nächsten Version.)*
+wählen. Übergebene Gespräche bearbeitet Ihr Team im **Posteingang** (siehe Benutzerhandbuch).
 
 **Neuen Schlüssel erzeugen:** Macht den bisherigen Einbindungscode ungültig (z. B. wenn er auf
 einer fremden Website auftaucht). Danach den neuen Code auf Ihrer Website einsetzen.

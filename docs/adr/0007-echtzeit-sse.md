@@ -1,7 +1,8 @@
 # ADR 0007: Echtzeit per Server-Sent Events
 
 - **Status:** Umgesetzt für das Widget in v0.4.0 (per `fetch`-Stream, damit das Besucher-Token
-  im Header statt in der URL übertragen wird); Operator-Posteingang folgt in Phase 5
+  im Header statt in der URL übertragen wird); Operator-Posteingang in v0.5.0 (EventSource,
+  Sitzungs-Cookie derselben Herkunft, Kanal je Unternehmen `inbox:<company_id>`)
 
 ## Kontext
 

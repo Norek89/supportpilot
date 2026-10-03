@@ -3,7 +3,7 @@
 Überblick über die technischen und organisatorischen Maßnahmen (TOM), den Datenfluss und
 Unterauftragnehmer. *Keine Rechtsberatung.* Das Dokument wird mit jeder Phase fortgeschrieben.
 
-> Stand: Version 0.4.0
+> Stand: Version 0.5.0
 
 ## 1. Grundsätze
 
@@ -26,6 +26,11 @@ Unterauftragnehmer. *Keine Rechtsberatung.* Das Dokument wird mit jeder Phase fo
 | Wissensabschnitte | Textabschnitte und deren Vektoren (Embeddings), FAQ-Einträge | Suche nach passenden Antworten | bis zur Löschung des Dokuments/Eintrags |
 | Chat-Unterhaltungen | Nachrichten der Website-Besucher und Antworten, Zeitpunkte, Status, Hash des Besucher-Tokens | Beantwortung von Kundenanfragen | Aufbewahrungsfrist je Unternehmen (automatische Löschung ab v1.0) |
 | Antwort-Quellen | verwendete Wissensabschnitte je Antwort (Rang, Übereinstimmung, Titel, Ausschnitt) | Nachvollziehbarkeit der KI-Antworten | wie die Unterhaltung |
+| Tickets | Nummer, Betreff (erste Frage des Kunden), Status, Zuständige Person, Zeitpunkte | Bearbeitung übergebener Anfragen | wie die Unterhaltung |
+| Interne Notizen | Text der Notiz, Verfasser, Zeitpunkt | Absprachen im Team | wie das Ticket |
+| Wissenslücken | unbeantwortete Fragen, Grund, Übereinstimmung | Verbesserung der Wissensdatenbank | wie die Unterhaltung |
+
+Gegenüber Website-Besuchern werden Mitarbeitende nur als „Team“ angezeigt (keine Namen).
 
 Von Website-Besuchern werden **keine** IP-Adressen, Geräte-Kennungen oder Cookies gespeichert.
 Eine Unterhaltung entsteht erst, wenn der Besucher eine Nachricht absendet.

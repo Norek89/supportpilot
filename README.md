@@ -8,7 +8,7 @@ Unternehmenswebsite beantwortet Kundenfragen **ausschließlich** auf Basis diese
 Findet das System keine ausreichend sichere Antwort, übergibt es das Gespräch an einen Menschen
 und legt ein Ticket an – es wird nicht geraten.
 
-> **Status:** in Entwicklung (Phase 4 von 7 abgeschlossen – Chat-Widget für Websites).
+> **Status:** in Entwicklung (Phase 5 von 7 abgeschlossen – Übergabe an Menschen und Tickets).
 > Siehe [CHANGELOG.md](CHANGELOG.md).
 
 ## Funktionen
@@ -19,7 +19,7 @@ und legt ein Ticket an – es wird nicht geraten.
 | Mandantentrennung | PostgreSQL Row-Level Security + Tests zur Datenisolation | ✅ Phase 2 |
 | Wissensdatenbank | Upload, Virenscan, Verschlüsselung, Textextraktion, Embeddings, FAQ, Antworttest | ✅ Phase 3 |
 | Chat-Widget | Einbettbares Skript ohne Abhängigkeiten, quellenbasierte Antworten, Live-Updates, keine Cookies | ✅ Phase 4 |
-| Übergabe an Menschen | Operator-Posteingang, Live-Übernahme, Tickets | ⏳ Phase 5 |
+| Übergabe an Menschen | Live-Posteingang, Übernahme, Antworten in Echtzeit, Tickets mit Notizen, Wissenslücken | ✅ Phase 5 |
 | Dashboards | Gespräche, Lösungsquote, Wissenslücken; Superadmin-Bereich | ⏳ Phase 6 |
 | Härtung | Sicherheit, Betrieb, vollständige Dokumentation | ⏳ Phase 7 |
 
