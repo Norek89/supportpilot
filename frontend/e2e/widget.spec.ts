@@ -1,26 +1,6 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
-import { registerAndSignIn } from "./helpers";
-
-// Served by e2e/customer-site.mjs (see playwright.config.ts). Both hosts point to the same
-// server but are different origins: only the first one is approved in the widget settings.
-const CUSTOMER_SITE = "http://127.0.0.1:4173";
-const FOREIGN_SITE = "http://localhost:4173";
-
-/** Calls the app API from the signed-in admin page (session cookie + CSRF header). */
-async function adminPost(page: Page, path: string, body: unknown): Promise<void> {
-  const csrf = (await page.context().cookies()).find((c) => c.name.endsWith("sp_csrf"));
-  const response = await page.request.post(path, {
-    data: body,
-    headers: { "X-CSRF-Token": csrf?.value ?? "", Origin: new URL(page.url()).origin },
-  });
-  expect(response.ok(), await response.text()).toBeTruthy();
-}
-
-/** Opens the customer website embedding the widget with the given key. */
-async function openSite(page: Page, site: string, appOrigin: string, key: string) {
-  await page.goto(`${site}/?key=${encodeURIComponent(key)}&app=${encodeURIComponent(appOrigin)}`);
-}
+import { adminPost, CUSTOMER_SITE, FOREIGN_SITE, openSite, registerAndSignIn } from "./helpers";
 
 test("Website-Chat: einrichten, auf Kundenwebsite nutzen, Übergabe, Sicherheit", async ({
   page,
