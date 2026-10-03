@@ -46,10 +46,8 @@ test("Dashboard: Kennzahlen, Wissenslücke als FAQ beantworten – der Assistent
   await page.getByRole("button", { name: "Als Diagramm anzeigen" }).click();
 
   // Close the gap with an FAQ entry.
-  const gaps = page.locator("section, div").filter({
-    has: page.getByRole("heading", { name: /Wissenslücken/ }),
-  });
-  await expect(gaps.getByText("Kann ich mit Bitcoin bezahlen?")).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Wissenslücken/ })).toContainText("1");
+  await expect(page.getByText("Kann ich mit Bitcoin bezahlen?", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Als FAQ beantworten" }).click();
   await page
     .getByLabel("Antwort", { exact: true })
