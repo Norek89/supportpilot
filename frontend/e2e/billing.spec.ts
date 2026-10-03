@@ -38,8 +38,8 @@ test("Abrechnung: Testphase, Tarif wählen, Zahlung per Webhook bestätigt", asy
   await expect(page.getByText("Testphase").first()).toBeVisible();
 
   // Choosing a plan leads to the (fake) Stripe checkout.
-  const business = page.locator("div", { has: page.getByRole("heading", { name: "Business" }) });
-  await business.getByRole("button", { name: "Tarif wählen" }).last().click();
+  const business = page.getByRole("heading", { name: "Business", exact: true }).locator("..");
+  await business.getByRole("button", { name: "Tarif wählen" }).click();
   await expect(page).toHaveURL(/checkout=fake/);
 
   // Stripe confirms the subscription.
