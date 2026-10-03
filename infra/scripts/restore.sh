@@ -21,6 +21,7 @@ echo "Stoppe Anwendung …"
 "${COMPOSE[@]}" stop caddy frontend backend worker scheduler
 
 echo "Stelle Datenbank wieder her …"
+# shellcheck disable=SC2016 # the variables are expanded inside the container
 "${COMPOSE[@]}" exec -T postgres sh -c \
   'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists --no-owner --role="$POSTGRES_USER" --exit-on-error' \
   < "$DB_DUMP"

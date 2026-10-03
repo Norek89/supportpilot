@@ -20,6 +20,7 @@ umask 077
 mkdir -p "$DEST"
 
 echo "Sichere Datenbank …"
+# shellcheck disable=SC2016 # the variables are expanded inside the container
 "${COMPOSE[@]}" exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --format=custom' \
   > "$DEST/db-$STAMP.dump.partial"
 mv "$DEST/db-$STAMP.dump.partial" "$DEST/db-$STAMP.dump"
