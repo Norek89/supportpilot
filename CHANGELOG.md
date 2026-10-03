@@ -7,6 +7,39 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unveröffentlicht]
 
+## [0.6.0] – 2026-10-03
+
+Phase 6: Dashboards für Unternehmen und Plattformbetreiber.
+
+### Hinzugefügt
+
+- **Übersicht (Unternehmens-Dashboard)** für Administratoren und Operatoren, Zeitraum 7/30/90
+  Tage: Gespräche, Anteil *automatisch gelöst* (ohne Übergabe), an das Team übergeben, offene
+  Tickets und wartende Gespräche, erste Antwort des Teams (Median nach der Übergabe),
+  Gespräche pro Tag als Balkendiagramm (mit Tabellenansicht), Gründe für Übergaben.
+- **Wissenslücken:** unbeantwortete Kundenfragen, nach Wortlaut gruppiert und nach Häufigkeit
+  sortiert. Administratoren beantworten sie direkt als FAQ oder markieren sie als erledigt.
+- **Superadmin-Bereich:** Plattform-Kennzahlen, Unternehmensliste mit Suche und Statusfilter,
+  Nutzung je Unternehmen (aktive Nutzer, Gespräche, KI-Antworten, Tokens, Dokumente, Speicher,
+  letzte Aktivität), Ansprechpartner, Verlauf, Unternehmen sperren und entsperren.
+- API: `GET /dashboard/stats`, `GET /dashboard/knowledge-gaps`,
+  `POST /dashboard/knowledge-gaps/{id}/resolve`, `GET /platform/overview`,
+  `GET /platform/companies`, `GET /platform/companies/{id}`,
+  `POST /platform/companies/{id}/deactivate|activate`.
+- ADR 0012 (Kennzahlen aus vorhandenen Daten); Testbericht `docs/Testberichte/v0.6.0.md`.
+
+### Sicherheit
+
+- Gesperrte Unternehmen: laufende Sitzungen enden sofort, Refresh-Tokens werden widerrufen,
+  Anmeldung und Website-Chat sind blockiert; jede Sperrung steht im Plattform-Audit-Log.
+- Der Superadmin sieht nur Nutzungszahlen, keine Gesprächsinhalte, Dokumente oder Endkundendaten.
+- Isolationstests: Kennzahlen und Wissenslücken mischen nie Unternehmen, auch nicht bei identischen
+  Fragen; fremde Wissenslücken können nicht erledigt werden.
+
+### Geändert
+
+- Posteingang: veraltetes `DISTINCT ON`-Muster durch `distinct_on` ersetzt (keine Verhaltensänderung).
+
 ## [0.5.0] – 2026-10-03
 
 Phase 5: Übergabe an Menschen, Posteingang und Tickets.

@@ -81,7 +81,15 @@ rechts das Ticket, unter **Tickets** die Übersicht (Offen / In Bearbeitung / Ge
 - **Interne Notizen** sind nur für Ihr Team sichtbar – nie für den Kunden. Nutzen Sie sie z. B.
   für Absprachen oder um fehlendes Wissen festzuhalten („FAQ zu Ratenzahlung ergänzen“).
 
-## 7. Hilfe
+## 7. Übersicht
+
+Auf der Seite **Übersicht** sehen Sie die wichtigsten Zahlen Ihres Support-Teams, darunter
+wartende Gespräche, offene Tickets und die typische Zeit bis zur ersten Antwort. Dort steht auch
+die Liste der Fragen, die der Assistent nicht beantworten konnte. Ihre Administratorin oder Ihr
+Administrator ergänzt daraus die Wissensdatenbank. Erklärungen zu den einzelnen Kennzahlen finden
+Sie in der Admin-Anleitung, Abschnitt 7.
+
+## 8. Hilfe
 
 Wenden Sie sich bei Problemen mit Ihrem Zugang an die Administratorin bzw. den Administrator
 Ihres Unternehmens.

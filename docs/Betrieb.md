@@ -62,6 +62,29 @@ docker compose -f infra/docker-compose.yml --env-file .env exec backend \
 
 Das Passwort wird interaktiv abgefragt.
 
+### Plattform-Administration
+
+Der Superadmin meldet sich unter `/platform/login` an (eigene Anmeldung, getrennt von den
+Unternehmenskonten). Die Plattform-Übersicht zeigt:
+
+- Kennzahlen der Plattform: aktive Unternehmen, Gespräche, KI-Antworten und Tokens der letzten
+  30 Tage sowie den Speicherbedarf;
+- die Unternehmensliste mit Suche und Statusfilter und der Nutzung je Unternehmen. Aus den Tokens
+  lassen sich die KI-Kosten abschätzen.
+
+Ein Klick auf ein Unternehmen öffnet die Details: Administratoren als Ansprechpartner und den
+Verlauf der Plattform-Aktionen.
+
+**Unternehmen sperren** (z. B. bei Missbrauch oder Zahlungsverzug):
+
+- alle Nutzer werden sofort abgemeldet, eine Anmeldung ist nicht mehr möglich;
+- der Website-Chat ist nicht mehr erreichbar;
+- es werden **keine Daten gelöscht**; die Sperre lässt sich mit „Sperre aufheben“ jederzeit rückgängig machen;
+- jede Sperrung und Freischaltung wird im Plattform-Audit-Log protokolliert.
+
+Aus Datenschutzgründen sieht der Superadmin keine Gesprächsinhalte, Dokumente oder Daten von
+Endkunden.
+
 ## 5. Daten und Sicherung (Überblick)
 
 | Volume | Inhalt | Sicherung |

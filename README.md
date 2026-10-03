@@ -20,7 +20,7 @@ und legt ein Ticket an – es wird nicht geraten.
 | Wissensdatenbank | Upload, Virenscan, Verschlüsselung, Textextraktion, Embeddings, FAQ, Antworttest | ✅ Phase 3 |
 | Chat-Widget | Einbettbares Skript ohne Abhängigkeiten, quellenbasierte Antworten, Live-Updates, keine Cookies | ✅ Phase 4 |
 | Übergabe an Menschen | Live-Posteingang, Übernahme, Antworten in Echtzeit, Tickets mit Notizen, Wissenslücken | ✅ Phase 5 |
-| Dashboards | Gespräche, Lösungsquote, Wissenslücken; Superadmin-Bereich | ⏳ Phase 6 |
+| Dashboards | Kennzahlen, Lösungsquote, Tagesverlauf, Wissenslücken als FAQ beantworten; Superadmin: Unternehmen, Nutzung, Sperren | ✅ Phase 6 |
 | Härtung | Sicherheit, Betrieb, vollständige Dokumentation | ⏳ Phase 7 |
 
 ## Schnellstart (Docker)

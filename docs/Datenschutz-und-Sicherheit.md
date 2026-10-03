@@ -57,6 +57,12 @@ Redis. Der Reverse-Proxy schreibt kein Zugriffsprotokoll mit IP-Adressen.
   und Schreiben; ohne gesetzten Mandanten ist nichts sichtbar (Default Deny).
 - Zusätzliche Filterung nach Unternehmen im Anwendungscode (Defense in Depth).
 - Getrennte Datenbankrollen mit minimalen Rechten; Plattformdaten für die Anwendung unsichtbar.
+- **Plattformbetreiber (Superadmin):** sieht je Unternehmen nur Nutzungszahlen (z. B. Anzahl
+  Gespräche, Tokens, Speicher) und die Kontaktdaten der Administratoren – keine Gesprächsinhalte,
+  Dokumente oder Endkundendaten. Sperren und Entsperren von Unternehmen wird protokolliert
+  (ADR 0006).
+- **Dashboard-Kennzahlen** werden nur aus den Daten des eigenen Unternehmens berechnet
+  (Row-Level Security plus Anwendungsfilter, durch Isolationstests belegt).
 - Nachschlagen vor dem Login nur über eng begrenzte Datenbankfunktionen, die ausschließlich eine
   Unternehmens-ID zurückgeben.
 - Automatisierte Nachweise (Isolationstests) in jedem CI-Lauf; siehe `docs/Testberichte/`.

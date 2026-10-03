@@ -132,3 +132,36 @@ einer fremden Website auftaucht). Danach den neuen Code auf Ihrer Website einset
 **Datenschutz:** Der Chat setzt keine Cookies. Hinweise zur Einbindung, zur Einwilligung und
 einen Baustein für Ihre Datenschutzerklärung finden Sie unter `docs/vorlagen/`
 (*keine Rechtsberatung*).
+
+## 7. Übersicht (Dashboard)
+
+Die Seite **Übersicht** zeigt, wie gut Ihr Assistent arbeitet. Oben rechts wählen Sie den
+Zeitraum: 7, 30 oder 90 Tage.
+
+| Kennzahl | Bedeutung |
+|---|---|
+| Gespräche | im Zeitraum begonnene Chat-Gespräche |
+| Automatisch gelöst | Anteil der Gespräche, die ohne Übergabe an Ihr Team auskamen |
+| An das Team übergeben | Gespräche, die ein Mensch übernommen hat oder übernehmen soll |
+| Offene Tickets | derzeit offene oder in Bearbeitung befindliche Tickets; darunter die Zahl der wartenden Gespräche |
+| Erste Antwort des Teams | typische Zeit (Median) von der Übergabe bis zur ersten Antwort Ihres Teams |
+
+Darunter sehen Sie die **Gespräche pro Tag**: blau die automatisch gelösten, orange die
+übergebenen Gespräche. Fahren Sie mit der Maus über einen Balken, um die genauen Zahlen zu sehen.
+Mit „Als Tabelle anzeigen“ erhalten Sie dieselben Werte als Tabelle. Rechts daneben stehen die
+**Gründe für Übergaben**, zum Beispiel „Keine passende Antwort gefunden“ oder „Kunde möchte einen
+Menschen“.
+
+### Wissenslücken schließen
+
+Unter **Wissenslücken** stehen die Fragen, die der Assistent nicht beantworten konnte, die
+häufigsten zuerst. Gleich lautende Fragen werden zusammengefasst; Groß- und Kleinschreibung sowie
+Satzzeichen spielen dabei keine Rolle.
+
+- **Als FAQ beantworten:** Die Frage ist schon vorausgefüllt. Sie tragen nur die Antwort ein. Die
+  FAQ wird sofort verarbeitet, und der Assistent beantwortet die Frage künftig selbst.
+- **Erledigt:** Wählen Sie diese Option, wenn Sie das Wissen anders ergänzt haben (z. B. durch ein
+  neues Dokument) oder die Frage nicht beantwortet werden soll.
+
+Taucht eine erledigte Frage später erneut auf, erscheint sie wieder in der Liste. Operatoren sehen
+die Übersicht ebenfalls; Wissenslücken schließen können nur Administratoren.
