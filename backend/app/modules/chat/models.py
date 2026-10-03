@@ -57,6 +57,10 @@ class Conversation(UUIDPrimaryKeyMixin, TenantMixin, Base):
     visitor_token_hash: Mapped[str] = mapped_column(String(64), unique=True)
     locale: Mapped[str] = mapped_column(String(8), default="de")
     handover_reason: Mapped[str | None] = mapped_column(String(32))
+    # Operator currently responsible (set on takeover).
+    assigned_user_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL")
+    )
     started_at: Mapped[datetime] = mapped_column(server_default=func.now())
     last_message_at: Mapped[datetime] = mapped_column(server_default=func.now())
     closed_at: Mapped[datetime | None]
