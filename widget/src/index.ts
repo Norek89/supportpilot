@@ -190,6 +190,13 @@ class ChatWidget {
     }
   }
 
+  private resetSession(): void {
+    this.listening?.abort();
+    this.listening = null;
+    this.session = null;
+    this.writeSession(null);
+  }
+
   private async ensureSession(): Promise<Session> {
     if (this.session) return this.session;
     this.session = await this.api.start(this.locale);
@@ -205,8 +212,15 @@ class ChatWidget {
     if (!content || this.busy) return;
     this.setBusy(true);
     try {
-      const session = await this.ensureSession();
-      const messages = await this.api.send(session, content);
+      let messages: ChatMessage[];
+      try {
+        messages = await this.api.send(await this.ensureSession(), content);
+      } catch (error) {
+        // The team closed the conversation: continue seamlessly in a new one.
+        if (!(error instanceof ApiError && error.status === 409)) throw error;
+        this.resetSession();
+        messages = await this.api.send(await this.ensureSession(), content);
+      }
       this.input.value = "";
       messages.forEach((m) => this.render(m));
     } catch (error) {

@@ -118,12 +118,13 @@ export class WidgetApi {
       while ((boundary = buffer.indexOf("\n\n")) >= 0) {
         const block = buffer.slice(0, boundary);
         buffer = buffer.slice(boundary + 2);
-        const data = block
-          .split("\n")
+        const lines = block.split("\n");
+        const type = lines.find((line) => line.startsWith("event: "))?.slice(7) ?? "message";
+        const data = lines
           .filter((line) => line.startsWith("data: "))
           .map((line) => line.slice(6))
           .join("\n");
-        if (!data) continue;
+        if (!data || type !== "message") continue;
         try {
           onMessage(JSON.parse(data) as ChatMessage);
         } catch {
