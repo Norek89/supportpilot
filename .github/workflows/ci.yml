@@ -152,6 +152,14 @@ jobs:
             sleep 2
           done
           echo "Stack nicht bereit"; exit 1
+      - name: Superadmin für E2E anlegen
+        run: |
+          docker compose -f infra/docker-compose.yml --env-file .env exec -T \
+            -e SUPERADMIN_PASSWORD="$E2E_SUPERADMIN_PASSWORD" backend \
+            python -m app.cli create-superadmin --email "$E2E_SUPERADMIN_EMAIL"
+        env:
+          E2E_SUPERADMIN_EMAIL: root@e2e.example.de
+          E2E_SUPERADMIN_PASSWORD: E2E-Plattform-Passwort-2026
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -165,6 +173,8 @@ jobs:
         env:
           E2E_BASE_URL: http://localhost:8080
           MAILPIT_URL: http://localhost:8025
+          E2E_SUPERADMIN_EMAIL: root@e2e.example.de
+          E2E_SUPERADMIN_PASSWORD: E2E-Plattform-Passwort-2026
         run: npm run test:e2e
       - name: Container-Logs bei Fehler
         if: failure()
