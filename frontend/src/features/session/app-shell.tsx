@@ -11,7 +11,8 @@ import { cn } from "@/lib/cn";
 import { useSession } from "./session-provider";
 
 type NavItem = {
-  href: "/dashboard" | "/knowledge" | "/widget" | "/team" | "/account" | null;
+  href:
+    "/dashboard" | "/inbox" | "/tickets" | "/knowledge" | "/widget" | "/team" | "/account" | null;
   label: string;
   adminOnly?: boolean;
   soon?: boolean;
@@ -25,7 +26,8 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const items: NavItem[] = [
     { href: "/dashboard", label: t("nav.overview") },
-    { href: null, label: t("nav.inbox"), soon: true },
+    { href: "/inbox", label: t("nav.inbox") },
+    { href: "/tickets", label: t("nav.tickets") },
     { href: "/knowledge", label: t("nav.knowledge") },
     { href: "/widget", label: t("nav.widget"), adminOnly: true },
     { href: "/team", label: t("nav.team"), adminOnly: true },
