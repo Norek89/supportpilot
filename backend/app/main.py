@@ -24,6 +24,7 @@ from app.core.rate_limit import (
 from app.db import init_database
 from app.mail.sender import init_dispatcher
 from app.modules import health
+from app.modules.analytics.router import router as analytics_router
 from app.modules.auth.router import router as auth_router
 from app.modules.chat.channels_router import router as channels_router
 from app.modules.chat.widget_router import router as widget_router
@@ -97,5 +98,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(channels_router, prefix=API_PREFIX)
     app.include_router(widget_router, prefix=API_PREFIX)
     app.include_router(handover_router, prefix=API_PREFIX)
+    app.include_router(analytics_router, prefix=API_PREFIX)
     app.include_router(platform_router, prefix=API_PREFIX)
     return app
