@@ -15,7 +15,13 @@ from redis.asyncio import Redis
 
 
 def conversation_topic(conversation_id: object) -> str:
+    """What the visitor's widget listens to."""
     return f"conversation:{conversation_id}"
+
+
+def inbox_topic(company_id: object) -> str:
+    """What the company's operators listen to (all conversations of that company)."""
+    return f"inbox:{company_id}"
 
 
 class Subscription(Protocol):

@@ -20,10 +20,11 @@ from app.modules.chat.models import (
     MessageSender,
     MessageSource,
 )
+from app.modules.handover.tickets import ensure_ticket, record_gap
 from app.modules.rag.service import AnswerStatus, HandoverReason, RagService
 from app.modules.tenancy.models import Company
 from app.providers.registry import Providers
-from app.realtime.bus import EventBus
+from app.realtime.bus import EventBus, inbox_topic
 
 log = get_logger(__name__)
 
@@ -130,10 +131,11 @@ class ConversationService:
         if conversation.status == ConversationStatus.CLOSED:
             raise Conflict("Conversation closed", code="conversation_closed")
 
+        status_before = conversation.status
         visitor = self._add_message(conversation, MessageSender.VISITOR, text)
         created: list[tuple[Message, list[MessageSource]]] = [(visitor, [])]
 
-        # Once a human is involved, the bot stays silent (phase 5: operator inbox).
+        # Once a human is involved, the bot stays silent; the operator answers.
         if conversation.status == ConversationStatus.BOT:
             result = await RagService(self.session, self.providers, self.settings).answer(
                 company, text
@@ -168,11 +170,21 @@ class ConversationService:
                 created.append((bot, sources))
             else:
                 reason = (result.reason or HandoverReason.NO_KNOWLEDGE).value
-                created.append((self._handover(conversation, reason, HANDOVER_TEXT), []))
+                record_gap(
+                    self.session,
+                    conversation,
+                    question=text,
+                    reason=reason,
+                    top_score=result.top_score,
+                    message_id=visitor.id,
+                )
+                created.append(
+                    (await self._handover(conversation, reason, HANDOVER_TEXT, subject=text), [])
+                )
 
         await self.session.commit()
         payloads = [message_payload(m, s) for m, s in created]
-        await adapter_for(channel.channel_type, self.bus).deliver(conversation, payloads)
+        await self.publish(conversation, channel, payloads, conversation.status != status_before)
         return payloads
 
     async def request_human(
@@ -182,15 +194,34 @@ class ConversationService:
             raise Conflict("Conversation closed", code="conversation_closed")
         if conversation.status != ConversationStatus.BOT:
             return []  # already with the team
-        message = self._handover(conversation, "visitor_request", REQUESTED_HANDOVER_TEXT)
+        last_question = await self.session.scalar(
+            select(Message.content)
+            .where(
+                Message.conversation_id == conversation.id,
+                Message.company_id == conversation.company_id,
+                Message.sender == MessageSender.VISITOR,
+            )
+            .order_by(Message.created_at.desc())
+            .limit(1)
+        )
+        message = await self._handover(
+            conversation,
+            "visitor_request",
+            REQUESTED_HANDOVER_TEXT,
+            subject=last_question or "Rückfrage über Website-Chat",
+        )
         await self.session.commit()
         payloads = [message_payload(message)]
-        await adapter_for(channel.channel_type, self.bus).deliver(conversation, payloads)
+        await self.publish(conversation, channel, payloads, status_changed=True)
         return payloads
 
-    def _handover(self, conversation: Conversation, reason: str, texts: dict[str, str]) -> Message:
+    async def _handover(
+        self, conversation: Conversation, reason: str, texts: dict[str, str], *, subject: str
+    ) -> Message:
         conversation.status = ConversationStatus.WAITING_FOR_HUMAN
         conversation.handover_reason = reason
+        conversation.assigned_user_id = None
+        await ensure_ticket(self.session, conversation, reason=reason, subject=subject)
         log.info("conversation_handover", conversation_id=str(conversation.id), reason=reason)
         return self._add_message(
             conversation,
@@ -198,3 +229,40 @@ class ConversationService:
             texts.get(conversation.locale, texts["de"]),
             handover_reason=reason,
         )
+
+    async def publish(
+        self,
+        conversation: Conversation,
+        channel: Channel,
+        payloads: list[dict[str, Any]],
+        status_changed: bool,
+    ) -> None:
+        """Deliver to the customer's channel and notify the company's operators."""
+        await adapter_for(channel.channel_type, self.bus).deliver(conversation, payloads)
+        topic = inbox_topic(conversation.company_id)
+        for payload in payloads:
+            await self.bus.publish(
+                topic,
+                {
+                    "type": "message",
+                    "data": {"conversation_id": str(conversation.id), "message": payload},
+                },
+            )
+        if status_changed:
+            await self.bus.publish(
+                topic, {"type": "conversation", "data": conversation_summary(conversation)}
+            )
+
+
+def conversation_summary(conversation: Conversation) -> dict[str, Any]:
+    return {
+        "id": str(conversation.id),
+        "status": conversation.status.value,
+        "assigned_user_id": (
+            str(conversation.assigned_user_id) if conversation.assigned_user_id else None
+        ),
+        "handover_reason": conversation.handover_reason,
+        "last_message_at": conversation.last_message_at.isoformat()
+        if conversation.last_message_at
+        else None,
+    }

@@ -5,10 +5,7 @@ proven by a bearer token that only the visitor's browser tab knows. Access is fu
 to the origins the company allowed, and by rate limits.
 """
 
-import json
-import time
 import uuid
-from collections.abc import AsyncIterator
 from dataclasses import dataclass
 
 from fastapi import APIRouter, Depends, Header, Query, Request, status
@@ -33,6 +30,7 @@ from app.modules.chat.service import ConversationService
 from app.modules.tenancy.models import Company, CompanyStatus
 from app.providers.registry import Providers, get_providers
 from app.realtime.bus import EventBus, conversation_topic, get_event_bus
+from app.realtime.sse import sse_response
 
 router = APIRouter(prefix="/widget", tags=["widget"])
 
@@ -222,26 +220,6 @@ async def events(
     settings: Settings = Depends(get_settings),
 ) -> StreamingResponse:
     """Server-Sent Events. The stream ends after ``sse_max_seconds``; the widget reconnects."""
-    topic = conversation_topic(visitor.conversation.id)
     # Long-lived stream: give the database connection back to the pool before streaming.
     await session.close()
-
-    async def stream() -> AsyncIterator[str]:
-        deadline = time.monotonic() + settings.sse_max_seconds
-        async with bus.subscribe(topic) as subscription:
-            yield "retry: 3000\n\n"
-            while (remaining := deadline - time.monotonic()) > 0:
-                event = await subscription.get(
-                    wait_seconds=min(settings.sse_heartbeat_seconds, remaining)
-                )
-                if event is None:
-                    yield ": ping\n\n"
-                    continue
-                data = json.dumps(event["message"], separators=(",", ":"))
-                yield f"event: {event['type']}\ndata: {data}\n\n"
-
-    return StreamingResponse(
-        stream(),
-        media_type="text/event-stream",
-        headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
-    )
+    return sse_response(bus, conversation_topic(visitor.conversation.id), settings)
