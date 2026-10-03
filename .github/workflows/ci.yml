@@ -172,6 +172,9 @@ jobs:
           sed -i "s|^RETRIEVAL_THRESHOLD=.*|RETRIEVAL_THRESHOLD=0.2|" .env
           # All e2e registrations come from one IP (incl. retries).
           echo "REGISTER_RATE_LIMIT_PER_HOUR=100" >> .env
+          # Billing without Stripe calls; webhooks are signed with this test secret.
+          sed -i "s|^BILLING_PROVIDER=.*|BILLING_PROVIDER=fake|" .env
+          sed -i "s|^STRIPE_WEBHOOK_SECRET=.*|STRIPE_WEBHOOK_SECRET=whsec_e2e_test_secret|" .env
       - name: Stack starten
         run: docker compose -f infra/docker-compose.yml --env-file .env up -d --build
       - name: Auf Bereitschaft warten
@@ -207,6 +210,7 @@ jobs:
           MAILPIT_URL: http://localhost:8025
           E2E_SUPERADMIN_EMAIL: root@e2e.example.de
           E2E_SUPERADMIN_PASSWORD: E2E-Plattform-Passwort-2026
+          E2E_STRIPE_WEBHOOK_SECRET: whsec_e2e_test_secret
         run: npm run test:e2e
       - name: Container-Logs bei Fehler
         if: failure()

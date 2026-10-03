@@ -43,7 +43,14 @@
     "widget_unavailable": "The chat widget is not available.",
     "conversation_closed": "This conversation has ended.",
     "invalid_assignee": "This person cannot be assigned.",
-    "confirmation_mismatch": "The name does not match the name of your company."
+    "confirmation_mismatch": "The name does not match the name of your company.",
+    "subscription_inactive": "Your subscription is not active. Please choose a plan under Billing.",
+    "plan_limit_documents": "Your plan's maximum number of documents has been reached. Please change plan or delete older documents.",
+    "plan_limit_users": "Your plan's maximum number of team members has been reached. Please change plan.",
+    "already_subscribed": "You already have a subscription. Plan changes happen in the customer portal.",
+    "no_billing_account": "There is no billing account yet.",
+    "billing_disabled": "Billing is not enabled.",
+    "plan_unavailable": "This plan cannot be booked at the moment."
   },
   "validation": {
     "required": "This field is required.",
@@ -121,7 +128,8 @@
       "mainNavigation": "Main navigation",
       "widget": "Website chat",
       "tickets": "Tickets",
-      "company": "Company"
+      "company": "Company",
+      "billing": "Billing"
     },
     "roles": {
       "company_admin": "Administrator",
@@ -386,7 +394,8 @@
         "model_refused": "Declined by the assistant",
         "service_unavailable": "AI service unavailable",
         "visitor_request": "Customer wants a human",
-        "operator_takeover": "Taken over by the team"
+        "operator_takeover": "Taken over by the team",
+        "plan_limit": "Monthly allowance used up"
       },
       "senders": {
         "visitor": "Customer",
@@ -471,6 +480,62 @@
         "doneText": "Your access was blocked and you were signed out. All data will be deleted permanently on {date}. The administrators received a confirmation by e-mail.",
         "toLogin": "Go to sign-in"
       }
+    },
+    "billing": {
+      "title": "Billing",
+      "subtitle": "Your plan, usage and payments",
+      "disabled": "Billing is not enabled on this installation. All features are available without limits.",
+      "plans": {
+        "trial": "Trial",
+        "starter": "Starter",
+        "business": "Business",
+        "pro": "Pro",
+        "unlimited": "Unlimited"
+      },
+      "status": {
+        "trialing": "Trial",
+        "active": "Active",
+        "past_due": "Payment due",
+        "canceled": "Ended",
+        "inactive": "Inactive"
+      },
+      "reasons": {
+        "trial_expired": "Your trial has ended. The website chat is switched off until you choose a plan.",
+        "payment_overdue": "A payment is overdue. The website chat is switched off. Please update your payment method in the customer portal.",
+        "canceled": "Your subscription has ended. The website chat is switched off until you choose a plan again.",
+        "no_subscription": "Your company has no subscription."
+      },
+      "trialUntil": "Free trial until {date} – no payment details needed.",
+      "renewsOn": "Renews automatically on {date}.",
+      "endsOn": "Cancelled – ends on {date}.",
+      "pastDue": "The last payment failed. Please update your payment method in the customer portal.",
+      "portal": "Manage payments and invoices",
+      "usageTitle": "Usage",
+      "usageConversations": "Conversations with the assistant (this month)",
+      "usageDocuments": "Documents",
+      "usageUsers": "Team members",
+      "usageOf": "{used} of {limit}",
+      "usageUnlimited": "{used} (unlimited)",
+      "usageHint": "When the monthly allowance is used up, your team answers new conversations – no request is lost.",
+      "choosePlan": "Choose a plan",
+      "perMonth": "per month plus VAT",
+      "limitConversations": "{count} conversations with the assistant per month",
+      "limitDocuments": "{count} documents in the knowledge base",
+      "limitUsers": "{count} team members",
+      "currentPlan": "Your current plan",
+      "changeInPortal": "Change in customer portal",
+      "choose": "Choose plan",
+      "checkoutSuccess": "Thank you! Your payment is being confirmed – your plan will be active in a few seconds.",
+      "checkoutCancel": "The payment was cancelled. You can choose a plan again at any time.",
+      "legal": "Payments are processed securely by Stripe; your payment details are not stored by SupportPilot. Cancel monthly at the end of the billing period.",
+      "banner": {
+        "inactiveAdmin": "Your subscription is not active – the chat on your website is switched off.",
+        "inactiveOperator": "Your company's subscription is not active – the website chat is switched off. Please contact your administrator.",
+        "pastDueAdmin": "A payment failed. Please update your payment method so that the website chat stays active.",
+        "pastDueOperator": "A payment of your company is outstanding. Please inform your administrator.",
+        "trialEnding": "Your trial ends on {date}. Choose a plan in time.",
+        "action": "Go to billing"
+      }
     }
   },
   "platform": {
@@ -487,7 +552,8 @@
         "conversations": "Conversations (30 days)",
         "botAnswers": "AI answers (30 days)",
         "tokens": "Tokens (30 days)",
-        "storage": "Storage"
+        "storage": "Storage",
+        "mrr": "Monthly revenue (MRR)"
       },
       "privacyNote": "Privacy: you only see usage figures – no conversation contents, documents or end-customer data.",
       "search": "Search companies",
@@ -504,7 +570,8 @@
         "conversations": "Conversations (30 d)",
         "tokens": "Tokens (30 d)",
         "documents": "Documents",
-        "lastActivity": "Last activity"
+        "lastActivity": "Last activity",
+        "plan": "Plan"
       },
       "since": "Customer since {date}",
       "deactivatedOn": "blocked on {date}",
@@ -526,7 +593,20 @@
       "deleteConfirm": "Yes, schedule deletion",
       "cancelDeletion": "Cancel deletion and unblock",
       "auditDeletionScheduled": "Deletion scheduled",
-      "auditDeletionCancelled": "Deletion cancelled"
+      "auditDeletionCancelled": "Deletion cancelled",
+      "plans": {
+        "trial": "Trial",
+        "starter": "Starter",
+        "business": "Business",
+        "pro": "Pro",
+        "unlimited": "Unlimited"
+      },
+      "subscription": {
+        "trialing": "Trial",
+        "active": "Active",
+        "past_due": "Payment due",
+        "canceled": "Ended"
+      }
     }
   },
   "notFound": {

@@ -200,6 +200,9 @@ export interface CompanyUsage {
   created_at: string;
   deactivated_at: string | null;
   deletion_scheduled_for: string | null;
+  plan: PlanId | null;
+  subscription_status: SubscriptionStatus | null;
+  trial_ends_at: string | null;
   active_users: number;
   conversations_30d: number;
   bot_answers_30d: number;
@@ -222,4 +225,31 @@ export interface PlatformOverview {
   bot_answers_30d: number;
   tokens_30d: number;
   storage_bytes: number;
+  mrr_cents: number;
+}
+
+// --- billing -------------------------------------------------------------------------------
+
+export type PlanId = "trial" | "starter" | "business" | "pro" | "unlimited";
+export type SubscriptionStatus = "trialing" | "active" | "past_due" | "canceled";
+
+export interface PlanLimits {
+  conversations_per_month: number | null;
+  documents: number | null;
+  users: number | null;
+}
+
+export interface BillingStatus {
+  enabled: boolean;
+  plan: PlanId;
+  status: SubscriptionStatus | null;
+  active: boolean;
+  reason: "trial_expired" | "payment_overdue" | "canceled" | "no_subscription" | null;
+  trial_ends_at: string | null;
+  current_period_end: string | null;
+  cancel_at_period_end: boolean;
+  has_billing_account: boolean;
+  limits: PlanLimits;
+  usage: { conversations_this_month: number; documents: number; users: number };
+  plans: { id: PlanId; monthly_price_cents: number; limits: PlanLimits }[];
 }
