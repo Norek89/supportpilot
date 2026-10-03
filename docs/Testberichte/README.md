@@ -13,6 +13,7 @@ bestandene wie fehlgeschlagene. Die Berichte werden aus den JUnit-Ausgaben mit
 | v0.5.0 | 5 – Übergabe, Posteingang, Tickets | 202/202 ✅ (davon 57 Isolation) | 6/6 ✅ | [v0.5.0.md](v0.5.0.md) |
 | v0.6.0 | 6 – Dashboards (Unternehmen, Plattform) | 222/222 ✅ (davon 62 Isolation) | 8/8 ✅ | [v0.6.0.md](v0.6.0.md) |
 | v1.0.0 | 7 – Härtung, DSGVO, Betrieb | 242/242 ✅ (davon 66 Isolation) | 11/11 ✅ | [v1.0.0.md](v1.0.0.md) |
+| v1.1.0 | 8 – Abrechnung mit Stripe | 261/261 ✅ (davon 72 Isolation) | 12/12 ✅ | [v1.1.0.md](v1.1.0.md) |
 
 ## Ergebnisse jedes CI-Laufs
 
