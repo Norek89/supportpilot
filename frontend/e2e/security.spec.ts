@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 test("Strenge Content Security Policy mit Nonce, ohne Verstöße", async ({ page }) => {
   const violations: string[] = [];
@@ -24,12 +24,25 @@ test("Strenge Content Security Policy mit Nonce, ohne Verstöße", async ({ page
   const second = await page.request.get("/login");
   expect(second.headers()["content-security-policy"]).not.toBe(csp);
 
-  // An injected inline script without the nonce is blocked by the browser.
-  const executed = await page.evaluate(() => {
-    const script = document.createElement("script");
-    script.textContent = "window.__injected = true";
-    document.body.append(script);
-    return (window as unknown as { __injected?: boolean }).__injected === true;
-  });
-  expect(executed).toBe(false);
+  // Typical XSS payload (injected markup with an inline event handler) is blocked ...
+  expect(await injectMarkup(page)).toBe(false);
 });
+
+test("Gegenprobe: ohne CSP würde dieselbe Einschleusung ausgeführt", async ({ browser }) => {
+  // Proves that the test above is meaningful: with the policy bypassed the payload runs.
+  const context = await browser.newContext({ bypassCSP: true });
+  const page = await context.newPage();
+  await page.goto("/login");
+  expect(await injectMarkup(page)).toBe(true);
+  await context.close();
+});
+
+async function injectMarkup(page: Page): Promise<boolean> {
+  await page.evaluate(() => {
+    const container = document.createElement("div");
+    container.innerHTML = '<img src="/xss-test-missing.png" onerror="window.__injected = true">';
+    document.body.append(container);
+  });
+  await page.waitForTimeout(1000);
+  return page.evaluate(() => (window as unknown as { __injected?: boolean }).__injected === true);
+}
