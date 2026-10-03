@@ -101,6 +101,13 @@ jobs:
       - name: npm-Abhängigkeiten prüfen (Widget)
         working-directory: widget
         run: npm audit --audit-level=high
+      - name: Betriebsskripte prüfen (shellcheck)
+        run: shellcheck infra/scripts/*.sh infra/postgres/init/*.sh
+      - name: Produktionskonfiguration prüfen (docker compose config)
+        run: |
+          cp .env.example .env
+          docker compose -f infra/docker-compose.yml -f infra/docker-compose.prod.yml \
+            --env-file .env config --quiet
 
   frontend:
     name: Frontend (Lint, Typen, Build)
