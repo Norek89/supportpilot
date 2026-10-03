@@ -94,3 +94,65 @@ export interface WidgetChannel {
     privacy_url: string | null;
   };
 }
+
+export type ConversationStatus = "bot" | "waiting_for_human" | "human" | "closed";
+export type TicketStatus = "open" | "pending" | "resolved";
+
+export interface TicketBrief {
+  id: string;
+  number: number;
+  status: TicketStatus;
+  subject: string;
+}
+
+export interface InboxConversation {
+  id: string;
+  status: ConversationStatus;
+  handover_reason: string | null;
+  assigned_user_id: string | null;
+  assignee_name: string | null;
+  started_at: string;
+  last_message_at: string;
+  preview: string | null;
+  preview_sender: string | null;
+  ticket: TicketBrief | null;
+}
+
+export interface InboxMessage {
+  id: string;
+  sender: "visitor" | "bot" | "operator" | "system";
+  content: string;
+  created_at: string | null;
+  handover: boolean;
+  sources: { title: string; page: number | null; score?: number }[];
+  author_name?: string | null;
+}
+
+export interface TicketNote {
+  id: string;
+  content: string;
+  author_name: string | null;
+  created_at: string;
+}
+
+export interface Ticket {
+  id: string;
+  number: number;
+  status: TicketStatus;
+  subject: string;
+  reason: string;
+  assignee_id: string | null;
+  assignee_name: string | null;
+  conversation_id: string;
+  conversation_status?: ConversationStatus | null;
+  created_at: string;
+  updated_at: string;
+  resolved_at: string | null;
+  notes: TicketNote[];
+}
+
+export interface ConversationDetail {
+  conversation: InboxConversation;
+  messages: InboxMessage[];
+  ticket: Ticket | null;
+}

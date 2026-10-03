@@ -36,6 +36,8 @@ class Company(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     llm_model: Mapped[str | None] = mapped_column(String(64))
     # Company data key, wrapped with the master key (ADR 0008). Created on first upload.
     encrypted_data_key: Mapped[bytes | None] = mapped_column(LargeBinary)
+    # Source of per-company ticket numbers (incremented atomically).
+    ticket_counter: Mapped[int] = mapped_column(default=0, server_default="0")
 
     @property
     def is_active(self) -> bool:

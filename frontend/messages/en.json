@@ -41,7 +41,8 @@
     "scanner_unavailable": "The virus scanner is currently unavailable. Please try again in a few minutes.",
     "document_duplicate": "This file has already been uploaded.",
     "widget_unavailable": "The chat widget is not available.",
-    "conversation_closed": "This conversation has ended."
+    "conversation_closed": "This conversation has ended.",
+    "invalid_assignee": "This person cannot be assigned."
   },
   "validation": {
     "required": "This field is required.",
@@ -117,7 +118,8 @@
       "openMenu": "Open menu",
       "closeMenu": "Close menu",
       "mainNavigation": "Main navigation",
-      "widget": "Website chat"
+      "widget": "Website chat",
+      "tickets": "Tickets"
     },
     "roles": {
       "company_admin": "Administrator",
@@ -306,6 +308,84 @@
       "rotated": "New key generated. Please update the code on your website.",
       "needsDomain": "Add at least one website so the chat appears there.",
       "legal": "Notes on privacy and consent are in the admin guide (no legal advice)."
+    },
+    "inbox": {
+      "title": "Inbox",
+      "subtitle": "Conversations handed over to your team – live.",
+      "filters": {
+        "waiting": "Waiting",
+        "active": "In progress",
+        "bot": "With assistant",
+        "closed": "Closed",
+        "all": "All"
+      },
+      "mine": "Only mine",
+      "empty": "No conversations in this view.",
+      "select": "Select a conversation on the left.",
+      "back": "Back to list",
+      "status": {
+        "bot": "Assistant",
+        "waiting_for_human": "Waiting for team",
+        "human": "In progress",
+        "closed": "Closed"
+      },
+      "reasons": {
+        "low_score": "No matching answer found",
+        "no_knowledge": "No knowledge available",
+        "model_declined": "Assistant unsure",
+        "model_refused": "Declined by the assistant",
+        "service_unavailable": "AI service unavailable",
+        "visitor_request": "Customer wants a human",
+        "operator_takeover": "Taken over by the team"
+      },
+      "senders": {
+        "visitor": "Customer",
+        "bot": "Assistant",
+        "operator": "Team",
+        "system": "System"
+      },
+      "takeover": "Take over",
+      "release": "Hand back to assistant",
+      "close": "Close conversation",
+      "confirmClose": "Really close this conversation? The customer will be informed.",
+      "reply": "Reply to the customer",
+      "replyPlaceholder": "Write a reply … (Enter to send, Shift+Enter for a new line)",
+      "send": "Send",
+      "takeoverHint": "Sending takes over the conversation; the assistant will no longer reply.",
+      "closedHint": "This conversation has ended.",
+      "assignedTo": "Assigned: {name}",
+      "unassigned": "Unassigned",
+      "sources": "Sources",
+      "live": "Live",
+      "reconnecting": "Reconnecting …",
+      "sound": "Sound on new request",
+      "newRequest": "New request in the inbox"
+    },
+    "tickets": {
+      "title": "Tickets",
+      "subtitle": "Every handover to your team creates a ticket.",
+      "ticket": "Ticket",
+      "number": "No.",
+      "subject": "Subject",
+      "status": "Status",
+      "assignee": "Assignee",
+      "created": "Created",
+      "conversation": "Conversation",
+      "open": "Open",
+      "statuses": {
+        "open": "Open",
+        "pending": "In progress",
+        "resolved": "Resolved"
+      },
+      "filterAll": "All",
+      "mine": "Only mine",
+      "empty": "No tickets in this view.",
+      "notes": "Internal notes",
+      "notesHint": "Visible to your team only – never to the customer.",
+      "addNote": "Add note",
+      "notePlaceholder": "Note …",
+      "noNotes": "No notes yet.",
+      "saved": "Saved."
     }
   },
   "platform": {

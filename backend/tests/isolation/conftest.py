@@ -25,6 +25,9 @@ TENANT_TABLES = (
     "conversations",
     "messages",
     "message_sources",
+    "tickets",
+    "ticket_notes",
+    "knowledge_gaps",
 )
 
 # Identical knowledge in both companies: vector search must still never cross tenants.
@@ -69,6 +72,19 @@ async def _populate(api: Api, admin: str, operator: str, company: str) -> None:
     )
     assert reply.status_code == 201, reply.text
     assert reply.json()["items"][1]["sender"] == "bot", reply.text
+    # Unknown question: handover creates a ticket and a knowledge gap; add an internal note.
+    handover = await api.client.post(
+        f"/api/v1/widget/conversations/{body['conversation_id']}/messages",
+        json={"content": "Kann ich mit Bitcoin bezahlen?"},
+        headers={"Origin": origin, "Authorization": f"Bearer {body['token']}"},
+    )
+    assert handover.json()["items"][1]["handover"] is True, handover.text
+    tickets = (await api.get("/api/v1/tickets")).json()["items"]
+    assert len(tickets) == 1, tickets
+    note = await api.post(
+        f"/api/v1/tickets/{tickets[0]['id']}/notes", {"content": f"Interne Notiz {company}"}
+    )
+    assert note.status_code == 201, note.text
     await api.post("/api/v1/auth/logout")
 
 

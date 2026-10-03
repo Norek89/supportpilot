@@ -27,6 +27,7 @@ from app.modules import health
 from app.modules.auth.router import router as auth_router
 from app.modules.chat.channels_router import router as channels_router
 from app.modules.chat.widget_router import router as widget_router
+from app.modules.handover.router import router as handover_router
 from app.modules.knowledge.jobs import init_jobs
 from app.modules.knowledge.router import router as knowledge_router
 from app.modules.platform_admin.router import router as platform_router
@@ -95,5 +96,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(knowledge_router, prefix=API_PREFIX)
     app.include_router(channels_router, prefix=API_PREFIX)
     app.include_router(widget_router, prefix=API_PREFIX)
+    app.include_router(handover_router, prefix=API_PREFIX)
     app.include_router(platform_router, prefix=API_PREFIX)
     return app

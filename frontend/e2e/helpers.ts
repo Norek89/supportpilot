@@ -4,6 +4,37 @@ import { linkFromLatestMail } from "./mailpit";
 
 export const PASSWORD = "Ein-sehr-sicheres-Passwort-2026";
 
+// Served by e2e/customer-site.mjs (see playwright.config.ts). Both hosts point to the same
+// server but are different origins: only the first one is approved in the widget settings.
+export const CUSTOMER_SITE = "http://127.0.0.1:4173";
+export const FOREIGN_SITE = "http://localhost:4173";
+
+/** Calls the app API from the signed-in admin page (session cookie + CSRF header). */
+export async function adminApi(
+  page: Page,
+  method: "POST" | "PATCH",
+  path: string,
+  body: unknown,
+): Promise<unknown> {
+  const csrf = (await page.context().cookies()).find((c) => c.name.endsWith("sp_csrf"));
+  const response = await page.request.fetch(path, {
+    method,
+    data: body,
+    headers: { "X-CSRF-Token": csrf?.value ?? "", Origin: new URL(page.url()).origin },
+  });
+  expect(response.ok(), await response.text()).toBeTruthy();
+  return response.json();
+}
+
+export async function adminPost(page: Page, path: string, body: unknown): Promise<void> {
+  await adminApi(page, "POST", path, body);
+}
+
+/** Opens the customer website embedding the widget with the given key. */
+export async function openSite(page: Page, site: string, appOrigin: string, key: string) {
+  await page.goto(`${site}/?key=${encodeURIComponent(key)}&app=${encodeURIComponent(appOrigin)}`);
+}
+
 export function uniqueEmail(prefix: string): string {
   return `${prefix}-${Date.now()}-${Math.floor(Math.random() * 1e6)}@e2e.example.de`;
 }

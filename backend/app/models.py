@@ -10,6 +10,7 @@ from app.modules.auth.models import (
     UserToken,
 )
 from app.modules.chat.models import Channel, Conversation, Message, MessageSource
+from app.modules.handover.models import KnowledgeGap, Ticket, TicketNote
 from app.modules.knowledge.models import Chunk, Document, FaqItem
 from app.modules.tenancy.models import Company
 
@@ -22,12 +23,15 @@ __all__ = [
     "Conversation",
     "Document",
     "FaqItem",
+    "KnowledgeGap",
     "Message",
     "MessageSource",
     "PlatformAdmin",
     "PlatformAuditLog",
     "PlatformRefreshToken",
     "RefreshToken",
+    "Ticket",
+    "TicketNote",
     "User",
     "UserToken",
 ]

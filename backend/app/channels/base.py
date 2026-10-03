@@ -30,7 +30,7 @@ class WebWidgetAdapter:
     async def deliver(self, conversation: Conversation, payloads: list[dict[str, Any]]) -> None:
         topic = conversation_topic(conversation.id)
         for payload in payloads:
-            await self.bus.publish(topic, {"type": "message", "message": payload})
+            await self.bus.publish(topic, {"type": "message", "data": payload})
 
 
 def adapter_for(channel_type: ChannelType, bus: EventBus) -> ChannelAdapter:
