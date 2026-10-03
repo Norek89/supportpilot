@@ -26,6 +26,8 @@ from app.mail.sender import init_dispatcher
 from app.modules import health
 from app.modules.analytics.router import router as analytics_router
 from app.modules.auth.router import router as auth_router
+from app.modules.billing.provider import init_billing
+from app.modules.billing.router import router as billing_router
 from app.modules.chat.channels_router import router as channels_router
 from app.modules.chat.widget_router import router as widget_router
 from app.modules.handover.router import router as handover_router
@@ -38,8 +40,9 @@ from app.providers.registry import close_providers, init_providers
 from app.realtime.bus import MemoryEventBus, RedisEventBus, init_event_bus
 
 API_PREFIX = "/api/v1"
-# Public, cookie-less endpoints (chat widget, phase 4) are exempt from CSRF checks.
-CSRF_EXEMPT_PREFIXES = (f"{API_PREFIX}/widget/",)
+# Public, cookie-less endpoints (chat widget; Stripe webhooks, authenticated by signature) are
+# exempt from CSRF checks.
+CSRF_EXEMPT_PREFIXES = (f"{API_PREFIX}/widget/", f"{API_PREFIX}/billing/webhook")
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -61,6 +64,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         init_dispatcher(settings)
         init_providers(settings)
         init_jobs(settings)
+        init_billing(settings)
         try:
             yield
         finally:
@@ -101,5 +105,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(handover_router, prefix=API_PREFIX)
     app.include_router(analytics_router, prefix=API_PREFIX)
     app.include_router(privacy_router, prefix=API_PREFIX)
+    app.include_router(billing_router, prefix=API_PREFIX)
     app.include_router(platform_router, prefix=API_PREFIX)
     return app

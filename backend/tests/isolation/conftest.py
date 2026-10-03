@@ -28,6 +28,7 @@ TENANT_TABLES = (
     "tickets",
     "ticket_notes",
     "knowledge_gaps",
+    "subscriptions",
 )
 
 # Identical knowledge in both companies: vector search must still never cross tenants.

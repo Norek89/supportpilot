@@ -3,8 +3,8 @@
 Diese Anleitung richtet sich an Administratorinnen und Administratoren eines Unternehmens, das
 SupportPilot nutzt. Sie wird mit jeder Ausbaustufe erweitert.
 
-> Stand: Version 1.0.0 – Konto, Team, Wissensdatenbank, Website-Chat, Übersicht, Unternehmen
-> (Aufbewahrung, Datenexport, Löschung).
+> Stand: Version 1.1.0 – Konto, Team, Wissensdatenbank, Website-Chat, Übersicht, Unternehmen
+> (Aufbewahrung, Datenexport, Löschung), Abrechnung.
 
 ## 1. Unternehmen registrieren
 
@@ -208,3 +208,40 @@ Was dann passiert:
   sich dazu an den Betreiber der Plattform (Adresse in der E-Mail).
 - **Danach:** Alle Daten und Dateien werden endgültig gelöscht. Aus den Datensicherungen
   verschwinden sie spätestens 14 Tage später.
+
+## 9. Abrechnung
+
+Neue Unternehmen testen SupportPilot **14 Tage kostenlos** mit dem vollen Funktionsumfang des
+Tarifs Business. Zahlungsdaten sind dafür nicht nötig. Unter **Abrechnung** (nur Administratoren)
+sehen Sie:
+
+- Ihren **Tarif** und seinen Status: Testphase, aktiv, Zahlung offen oder beendet;
+- die **Nutzung**: Gespräche mit dem Assistenten in diesem Monat, Dokumente, Teammitglieder;
+- die **Tarife** mit Preis und Grenzen.
+
+**Tarif buchen:** Bei *Tarif wählen* gelangen Sie zur sicheren Bezahlseite von Stripe (Karte
+oder SEPA-Lastschrift). Nach der Zahlung ist der Tarif nach wenigen Sekunden aktiv. Ihre
+Zahlungsdaten werden nicht bei SupportPilot gespeichert.
+
+**Zahlungen und Rechnungen verwalten:** Im Stripe-Kundenportal laden Sie Rechnungen herunter,
+ändern die Zahlungsmethode, wechseln den Tarif oder kündigen zum Ende des Abrechnungszeitraums.
+
+**Grenzen der Tarife:**
+
+- *Gespräche pro Monat:* Ist das Kontingent erreicht, beantwortet der Assistent neue Gespräche
+  nicht mehr. Sie erscheinen als übergebene Gespräche im Posteingang (Grund „Monatliches
+  Kontingent erreicht“). Kein Kunde bleibt ohne Antwort. Am Monatsanfang beginnt das Kontingent
+  neu.
+- *Dokumente und Teammitglieder:* Weitere Uploads bzw. Einladungen sind erst nach einem
+  Tarifwechsel oder nach dem Löschen nicht mehr benötigter Einträge möglich.
+
+**Wenn das Abo nicht aktiv ist** (Testphase abgelaufen, Zahlung länger als 7 Tage offen,
+gekündigt):
+
+- Der Chat auf Ihrer Website ist ausgeschaltet.
+- Neue Uploads und Einladungen sind nicht möglich.
+- Ihre Daten bleiben erhalten, und Sie können sie weiterhin exportieren.
+- Sobald Sie einen Tarif buchen, ist alles sofort wieder aktiv.
+
+Ein Hinweis oben auf jeder Seite informiert Sie rechtzeitig über das Ende der Testphase oder eine
+offene Zahlung.

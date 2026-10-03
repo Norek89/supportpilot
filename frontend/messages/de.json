@@ -43,7 +43,14 @@
     "widget_unavailable": "Das Chat-Widget ist nicht verfügbar.",
     "conversation_closed": "Dieses Gespräch ist beendet.",
     "invalid_assignee": "Diese Person kann nicht zugewiesen werden.",
-    "confirmation_mismatch": "Der Name stimmt nicht mit dem Namen Ihres Unternehmens überein."
+    "confirmation_mismatch": "Der Name stimmt nicht mit dem Namen Ihres Unternehmens überein.",
+    "subscription_inactive": "Ihr Abo ist nicht aktiv. Bitte wählen Sie unter „Abrechnung“ einen Tarif.",
+    "plan_limit_documents": "Die maximale Anzahl an Dokumenten Ihres Tarifs ist erreicht. Bitte wechseln Sie den Tarif oder löschen Sie ältere Dokumente.",
+    "plan_limit_users": "Die maximale Anzahl an Teammitgliedern Ihres Tarifs ist erreicht. Bitte wechseln Sie den Tarif.",
+    "already_subscribed": "Sie haben bereits ein Abo. Tarifwechsel erfolgen im Kundenportal.",
+    "no_billing_account": "Es gibt noch kein Kundenkonto für die Abrechnung.",
+    "billing_disabled": "Die Abrechnung ist nicht aktiviert.",
+    "plan_unavailable": "Dieser Tarif ist derzeit nicht buchbar."
   },
   "validation": {
     "required": "Dieses Feld ist erforderlich.",
@@ -121,7 +128,8 @@
       "mainNavigation": "Hauptnavigation",
       "widget": "Website-Chat",
       "tickets": "Tickets",
-      "company": "Unternehmen"
+      "company": "Unternehmen",
+      "billing": "Abrechnung"
     },
     "roles": {
       "company_admin": "Administrator",
@@ -386,7 +394,8 @@
         "model_refused": "Vom Assistenten abgelehnt",
         "service_unavailable": "KI-Dienst nicht erreichbar",
         "visitor_request": "Kunde möchte einen Menschen",
-        "operator_takeover": "Vom Team übernommen"
+        "operator_takeover": "Vom Team übernommen",
+        "plan_limit": "Monatliches Kontingent erreicht"
       },
       "senders": {
         "visitor": "Kunde",
@@ -471,6 +480,62 @@
         "doneText": "Ihr Zugang wurde gesperrt und Sie wurden abgemeldet. Alle Daten werden am {date} endgültig gelöscht. Die Administratoren haben eine Bestätigung per E-Mail erhalten.",
         "toLogin": "Zur Anmeldeseite"
       }
+    },
+    "billing": {
+      "title": "Abrechnung",
+      "subtitle": "Ihr Tarif, Ihre Nutzung und Ihre Zahlungen",
+      "disabled": "Die Abrechnung ist auf dieser Installation nicht aktiviert. Alle Funktionen stehen ohne Begrenzung zur Verfügung.",
+      "plans": {
+        "trial": "Testphase",
+        "starter": "Starter",
+        "business": "Business",
+        "pro": "Pro",
+        "unlimited": "Unbegrenzt"
+      },
+      "status": {
+        "trialing": "Testphase",
+        "active": "Aktiv",
+        "past_due": "Zahlung offen",
+        "canceled": "Beendet",
+        "inactive": "Nicht aktiv"
+      },
+      "reasons": {
+        "trial_expired": "Ihre Testphase ist abgelaufen. Der Website-Chat ist ausgeschaltet, bis Sie einen Tarif wählen.",
+        "payment_overdue": "Eine Zahlung ist überfällig. Der Website-Chat ist ausgeschaltet. Bitte aktualisieren Sie Ihre Zahlungsmethode im Kundenportal.",
+        "canceled": "Ihr Abo ist beendet. Der Website-Chat ist ausgeschaltet, bis Sie wieder einen Tarif wählen.",
+        "no_subscription": "Für Ihr Unternehmen besteht kein Abo."
+      },
+      "trialUntil": "Kostenlos testen bis {date} – ohne Zahlungsdaten.",
+      "renewsOn": "Verlängert sich automatisch am {date}.",
+      "endsOn": "Gekündigt – endet am {date}.",
+      "pastDue": "Die letzte Zahlung ist fehlgeschlagen. Bitte aktualisieren Sie Ihre Zahlungsmethode im Kundenportal.",
+      "portal": "Zahlungen und Rechnungen verwalten",
+      "usageTitle": "Nutzung",
+      "usageConversations": "Gespräche mit dem Assistenten (dieser Monat)",
+      "usageDocuments": "Dokumente",
+      "usageUsers": "Teammitglieder",
+      "usageOf": "{used} von {limit}",
+      "usageUnlimited": "{used} (unbegrenzt)",
+      "usageHint": "Ist das Monatskontingent erreicht, beantwortet Ihr Team neue Gespräche – es geht keine Anfrage verloren.",
+      "choosePlan": "Tarif wählen",
+      "perMonth": "pro Monat zzgl. USt.",
+      "limitConversations": "{count} Gespräche mit dem Assistenten pro Monat",
+      "limitDocuments": "{count} Dokumente in der Wissensdatenbank",
+      "limitUsers": "{count} Teammitglieder",
+      "currentPlan": "Ihr aktueller Tarif",
+      "changeInPortal": "Im Kundenportal wechseln",
+      "choose": "Tarif wählen",
+      "checkoutSuccess": "Vielen Dank! Ihre Zahlung wird bestätigt – Ihr Tarif ist in wenigen Sekunden aktiv.",
+      "checkoutCancel": "Die Bezahlung wurde abgebrochen. Sie können jederzeit erneut einen Tarif wählen.",
+      "legal": "Die Bezahlung erfolgt sicher über Stripe; Ihre Zahlungsdaten werden nicht bei SupportPilot gespeichert. Monatlich kündbar zum Ende des Abrechnungszeitraums.",
+      "banner": {
+        "inactiveAdmin": "Ihr Abo ist nicht aktiv – der Chat auf Ihrer Website ist ausgeschaltet.",
+        "inactiveOperator": "Das Abo Ihres Unternehmens ist nicht aktiv – der Website-Chat ist ausgeschaltet. Bitte wenden Sie sich an Ihren Administrator.",
+        "pastDueAdmin": "Eine Zahlung ist fehlgeschlagen. Bitte aktualisieren Sie Ihre Zahlungsmethode, damit der Website-Chat aktiv bleibt.",
+        "pastDueOperator": "Eine Zahlung Ihres Unternehmens ist offen. Bitte informieren Sie Ihren Administrator.",
+        "trialEnding": "Ihre Testphase endet am {date}. Wählen Sie rechtzeitig einen Tarif.",
+        "action": "Zur Abrechnung"
+      }
     }
   },
   "platform": {
@@ -487,7 +552,8 @@
         "conversations": "Gespräche (30 Tage)",
         "botAnswers": "KI-Antworten (30 Tage)",
         "tokens": "Tokens (30 Tage)",
-        "storage": "Speicher"
+        "storage": "Speicher",
+        "mrr": "Monatlicher Umsatz (MRR)"
       },
       "privacyNote": "Datenschutz: Hier sehen Sie nur Nutzungszahlen – keine Gesprächsinhalte, Dokumente oder Daten von Endkunden.",
       "search": "Unternehmen suchen",
@@ -504,7 +570,8 @@
         "conversations": "Gespräche (30 T.)",
         "tokens": "Tokens (30 T.)",
         "documents": "Dokumente",
-        "lastActivity": "Letzte Aktivität"
+        "lastActivity": "Letzte Aktivität",
+        "plan": "Tarif"
       },
       "since": "Kunde seit {date}",
       "deactivatedOn": "gesperrt am {date}",
@@ -526,7 +593,20 @@
       "deleteConfirm": "Ja, Löschung planen",
       "cancelDeletion": "Löschung abbrechen und entsperren",
       "auditDeletionScheduled": "Löschung geplant",
-      "auditDeletionCancelled": "Löschung abgebrochen"
+      "auditDeletionCancelled": "Löschung abgebrochen",
+      "plans": {
+        "trial": "Testphase",
+        "starter": "Starter",
+        "business": "Business",
+        "pro": "Pro",
+        "unlimited": "Unbegrenzt"
+      },
+      "subscription": {
+        "trialing": "Testphase",
+        "active": "Aktiv",
+        "past_due": "Zahlung offen",
+        "canceled": "Beendet"
+      }
     }
   },
   "notFound": {

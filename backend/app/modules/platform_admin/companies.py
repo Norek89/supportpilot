@@ -17,6 +17,7 @@ from app.mail.sender import EmailDispatcher
 from app.modules.audit import service as audit
 from app.modules.audit.models import PlatformAuditLog
 from app.modules.auth.models import PlatformAdmin, RefreshToken, User, UserRole
+from app.modules.billing.plans import PLANS, PlanId
 from app.modules.platform_admin.schemas import (
     CompanyAdminContact,
     CompanyDetail,
@@ -30,9 +31,11 @@ from app.modules.tenancy.models import Company, CompanyStatus
 
 _USAGE_SELECT = """
 SELECT c.id, c.name, c.slug, c.status, c.created_at, c.deactivated_at, c.deletion_scheduled_for,
+       s.plan, s.status AS subscription_status, s.trial_ends_at,
        u.active_users, v.conversations_30d, v.last_activity_at,
        m.bot_answers_30d, m.tokens_30d, d.documents, d.storage_bytes
 FROM companies c
+LEFT JOIN subscriptions s ON s.company_id = c.id
 CROSS JOIN LATERAL (
     SELECT count(*) AS active_users FROM users WHERE company_id = c.id AND is_active
 ) u
@@ -61,6 +64,11 @@ WHERE (CAST(:status AS text) IS NULL OR c.status = :status)
 _LIST_SQL = text(_USAGE_SELECT + _FILTER + "ORDER BY c.created_at DESC LIMIT :limit OFFSET :offset")
 _COUNT_SQL = text("SELECT count(*) FROM companies c" + _FILTER)  # noqa: S608 - constants only
 _ONE_SQL = text(_USAGE_SELECT + "WHERE c.id = :company_id")
+
+# Paying subscriptions per plan (estimated monthly recurring revenue from the plan prices).
+_PAYING_SQL = text(
+    "SELECT plan, count(*) FROM subscriptions WHERE status IN ('active', 'past_due') GROUP BY plan"
+)
 
 _OVERVIEW_SQL = text("""
 SELECT
@@ -100,6 +108,9 @@ def _usage(row: Any) -> CompanyUsage:
         documents=row.documents,
         storage_bytes=int(row.storage_bytes),
         last_activity_at=row.last_activity_at,
+        plan=row.plan,
+        subscription_status=row.subscription_status,
+        trial_ends_at=row.trial_ends_at,
     )
 
 
@@ -109,6 +120,8 @@ class CompanyAdminService:
 
     async def overview(self) -> PlatformOverview:
         row = (await self.session.execute(_OVERVIEW_SQL)).one()
+        paying = await self.session.execute(_PAYING_SQL)
+        mrr = sum(PLANS[PlanId(plan)].monthly_price_cents * count for plan, count in paying)
         return PlatformOverview(
             companies=row.companies,
             active_companies=row.active_companies,
@@ -116,6 +129,7 @@ class CompanyAdminService:
             bot_answers_30d=row.bot_answers_30d,
             tokens_30d=int(row.tokens_30d),
             storage_bytes=int(row.storage_bytes),
+            mrr_cents=mrr,
         )
 
     async def list(

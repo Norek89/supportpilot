@@ -15,6 +15,7 @@ from app.core.logging import get_logger
 from app.db import TenantSession
 from app.modules.audit import service as audit
 from app.modules.auth.deps import CurrentUser
+from app.modules.billing.service import BillingService
 from app.modules.knowledge.indexing import company_data_key, file_aad
 from app.modules.knowledge.jobs import KnowledgeJobs
 from app.modules.knowledge.models import Document, FaqItem, IndexStatus
@@ -99,6 +100,7 @@ class KnowledgeService:
         return document
 
     async def upload(self, current: CurrentUser, upload: UploadFile, title: str | None) -> Document:
+        await BillingService(self.session, self.settings).check_document_limit(current.company.id)
         data = await upload.read(self.settings.max_upload_bytes + 1)
         if not data:
             raise FileEmpty()

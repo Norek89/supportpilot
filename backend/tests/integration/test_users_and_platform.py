@@ -144,6 +144,7 @@ async def test_platform_admin_login_and_scope_separation(
         "SELECT count(*) FROM platform_admins",
         "SELECT count(*) FROM platform_refresh_tokens",
         "SELECT count(*) FROM platform_audit_logs",
+        "SELECT count(*) FROM billing_events",
         "DELETE FROM audit_logs",
         "UPDATE audit_logs SET action = 'x'",
     ],

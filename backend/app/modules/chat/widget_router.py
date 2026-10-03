@@ -17,6 +17,7 @@ from app.core.errors import Forbidden, NotFound, Unauthorized
 from app.core.rate_limit import client_ip, get_rate_limiter
 from app.core.security import hash_token
 from app.db import TenantSession, get_session
+from app.modules.billing.service import BillingService
 from app.modules.chat.models import Channel, Conversation
 from app.modules.chat.schemas import (
     ConversationStarted,
@@ -62,7 +63,10 @@ def check_origin(request: Request, channel: Channel, settings: Settings) -> None
 
 
 async def _load_context(
-    session: TenantSession, company_id: uuid.UUID | None, channel_filter: object
+    session: TenantSession,
+    settings: Settings,
+    company_id: uuid.UUID | None,
+    channel_filter: object,
 ) -> WidgetContext:
     if company_id is None:
         raise WidgetUnavailable()
@@ -76,6 +80,9 @@ async def _load_context(
         or company.status != CompanyStatus.ACTIVE
     ):
         raise WidgetUnavailable()
+    # No active subscription (trial expired, payment overdue, canceled): chat switched off.
+    if not (await BillingService(session, settings).access(company_id)).active:
+        raise WidgetUnavailable()
     return WidgetContext(channel=channel, company=company)
 
 
@@ -83,7 +90,7 @@ async def context_for_key(
     key: str, request: Request, session: TenantSession, settings: Settings
 ) -> WidgetContext:
     company_id = await session.scalar(select(func.widget_company_for_key(key)))
-    context = await _load_context(session, company_id, Channel.public_key == key)
+    context = await _load_context(session, settings, company_id, Channel.public_key == key)
     check_origin(request, context.channel, settings)
     return context
 
@@ -113,7 +120,9 @@ async def get_visitor(
     conversation = await session.get(Conversation, conversation_id)
     if conversation is None:
         raise Unauthorized(code="conversation_invalid")
-    widget = await _load_context(session, company_id, Channel.id == conversation.channel_id)
+    widget = await _load_context(
+        session, settings, company_id, Channel.id == conversation.channel_id
+    )
     check_origin(request, widget.channel, settings)
     return VisitorContext(widget=widget, conversation=conversation)
 

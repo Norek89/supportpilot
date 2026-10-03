@@ -8,6 +8,8 @@ import { Logo } from "@/components/logo";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
+import { BillingBanner } from "@/features/billing/billing-banner";
+
 import { useSession } from "./session-provider";
 
 type NavItem = {
@@ -19,6 +21,7 @@ type NavItem = {
     | "/widget"
     | "/team"
     | "/company"
+    | "/billing"
     | "/account"
     | null;
   label: string;
@@ -40,6 +43,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     { href: "/widget", label: t("nav.widget"), adminOnly: true },
     { href: "/team", label: t("nav.team"), adminOnly: true },
     { href: "/company", label: t("nav.company"), adminOnly: true },
+    { href: "/billing", label: t("nav.billing"), adminOnly: true },
     { href: "/account", label: t("nav.account") },
   ];
   const visible = items.filter((item) => !item.adminOnly || me.role === "company_admin");
@@ -149,7 +153,10 @@ export function AppShell({ children }: { children: ReactNode }) {
       )}
 
       <main className="flex-1 px-4 py-6 sm:px-8 sm:py-10">
-        <div className="mx-auto max-w-5xl">{children}</div>
+        <div className="mx-auto max-w-5xl">
+          <BillingBanner />
+          {children}
+        </div>
       </main>
     </div>
   );

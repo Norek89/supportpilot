@@ -7,6 +7,41 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unveröffentlicht]
 
+## [1.1.0] – 2026-10-03
+
+Phase 8: Abrechnung mit Stripe.
+
+### Hinzugefügt
+
+- **14 Tage kostenlose Testphase** für neue Unternehmen (Umfang Business, ohne Zahlungsdaten);
+  bestehende Unternehmen starten mit dem Update eine neue Testphase.
+- **Tarife** Starter, Business und Pro mit Grenzen für Gespräche pro Monat, Dokumente und
+  Teammitglieder (ADR 0015).
+- **Seite „Abrechnung“:**
+  - Tarif, Status und Nutzung;
+  - Tarifwahl über **Stripe Checkout**;
+  - **Stripe-Kundenportal** für Rechnungen, Zahlungsmethode, Tarifwechsel und Kündigung.
+- **Stripe-Webhooks** mit Signaturprüfung, Schutz vor Doppelverarbeitung und Reihenfolgeprüfung.
+- **Zugriffsregeln:**
+  - Bei abgelaufener Testphase, Kündigung oder einer Zahlung, die länger als 7 Tage offen ist,
+    werden der Website-Chat, Uploads und Einladungen gesperrt. Daten und Export bleiben
+    erhalten.
+  - Ist das Monatskontingent erreicht, übergibt der Assistent neue Gespräche an das Team (Grund
+    „Monatliches Kontingent erreicht“).
+- Hinweisleiste bei endender Testphase, offener Zahlung oder inaktivem Abo.
+- Superadmin: Tarif und Status je Unternehmen, geschätzter monatlicher Umsatz (MRR).
+- `BILLING_PROVIDER=none` für Installationen ohne Abrechnung (unbegrenzte Nutzung).
+- Betriebshandbuch: Einrichtung von Stripe (Preise, Webhook, Kundenportal).
+
+### Sicherheit
+
+- Webhooks werden nur mit gültiger Stripe-Signatur (HMAC, max. 5 Minuten alt) verarbeitet;
+  gefälschte oder wiederholte Aufrufe werden abgelehnt.
+- Keine Kartendaten bei SupportPilot. An Stripe gehen nur Firmenname, E-Mail der buchenden
+  Person und Unternehmens-ID.
+- Row-Level Security für `subscriptions`; Isolationstests für Status, Nutzung, Checkout und
+  Webhooks zwischen Unternehmen.
+
 ## [1.0.0] – 2026-10-03
 
 Phase 7: Härtung, DSGVO-Funktionen, Produktivbetrieb und vollständige Dokumentation. Erste

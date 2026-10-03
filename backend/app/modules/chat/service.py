@@ -12,6 +12,7 @@ from app.core.errors import Conflict
 from app.core.logging import get_logger
 from app.core.security import generate_token, hash_token
 from app.db import TenantSession
+from app.modules.billing.service import BillingService
 from app.modules.chat.models import (
     Channel,
     Conversation,
@@ -36,6 +37,16 @@ HANDOVER_TEXT = {
     "en": (
         "I'm afraid I don't have reliable information on that. I'm passing your request on to "
         "our team – a colleague will reply here in the chat."
+    ),
+}
+LIMIT_HANDOVER_TEXT = {
+    "de": (
+        "Vielen Dank für Ihre Nachricht. Ich leite sie an unser Team weiter – eine Mitarbeiterin "
+        "oder ein Mitarbeiter meldet sich hier im Chat."
+    ),
+    "en": (
+        "Thank you for your message. I am passing it on to our team – a colleague will reply "
+        "here in the chat."
     ),
 }
 REQUESTED_HANDOVER_TEXT = {
@@ -136,7 +147,19 @@ class ConversationService:
         created: list[tuple[Message, list[MessageSource]]] = [(visitor, [])]
 
         # Once a human is involved, the bot stays silent; the operator answers.
-        if conversation.status == ConversationStatus.BOT:
+        if conversation.status == ConversationStatus.BOT and await BillingService(
+            self.session, self.settings
+        ).conversation_over_limit(conversation):
+            # Monthly AI conversations of the plan used up: the team answers instead.
+            created.append(
+                (
+                    await self._handover(
+                        conversation, "plan_limit", LIMIT_HANDOVER_TEXT, subject=text
+                    ),
+                    [],
+                )
+            )
+        elif conversation.status == ConversationStatus.BOT:
             result = await RagService(self.session, self.providers, self.settings).answer(
                 company, text
             )

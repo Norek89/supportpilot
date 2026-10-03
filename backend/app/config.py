@@ -38,6 +38,12 @@ class LLMProviderName(StrEnum):
     FAKE = "fake"
 
 
+class BillingProviderName(StrEnum):
+    NONE = "none"  # no billing: every company is unlimited (e.g. self-hosted single company)
+    STRIPE = "stripe"
+    FAKE = "fake"  # tests and CI: no calls to Stripe, real webhook signature checks
+
+
 # Models a company may choose. Keys are Anthropic model IDs.
 ALLOWED_LLM_MODELS = ("claude-haiku-4-5", "claude-sonnet-5-5")
 
@@ -100,6 +106,18 @@ class Settings(BaseSettings):
     sse_max_seconds: int = Field(default=300, ge=1)
     sse_heartbeat_seconds: float = Field(default=15.0, gt=0)
 
+    # --- Billing (ADR 0015) ---
+    billing_provider: BillingProviderName = BillingProviderName.NONE
+    stripe_secret_key: SecretStr | None = None
+    stripe_webhook_secret: SecretStr | None = None
+    # Stripe price IDs (price_...) of the monthly plans.
+    stripe_price_starter: str | None = None
+    stripe_price_business: str | None = None
+    stripe_price_pro: str | None = None
+    billing_trial_days: int = Field(default=14, ge=1, le=90)
+    # Days a company keeps full service while a payment is overdue.
+    billing_grace_days: int = Field(default=7, ge=0, le=30)
+
     email_delivery: EmailDelivery = EmailDelivery.CELERY
     mail_from: str = "SupportPilot <no-reply@example.de>"
     # Contact of the platform operator, named in e-mails (e.g. to cancel a scheduled deletion).
@@ -111,7 +129,18 @@ class Settings(BaseSettings):
     smtp_starttls: bool = False
     smtp_ssl: bool = False
 
-    @field_validator("smtp_username", "smtp_password", "anthropic_api_key", mode="before")
+    @field_validator(
+        "smtp_username",
+        "smtp_password",
+        "anthropic_api_key",
+        "stripe_secret_key",
+        "stripe_webhook_secret",
+        "stripe_price_starter",
+        "stripe_price_business",
+        "stripe_price_pro",
+        "support_email",
+        mode="before",
+    )
     @classmethod
     def _empty_to_none(cls, value: object) -> object:
         return value or None
@@ -134,6 +163,21 @@ class Settings(BaseSettings):
                 raise ValueError("Fake AI providers are not allowed in production")
             if self.llm_provider == LLMProviderName.ANTHROPIC and not self.anthropic_api_key:
                 raise ValueError("ANTHROPIC_API_KEY is required in production")
+            if self.billing_provider == BillingProviderName.FAKE:
+                raise ValueError("BILLING_PROVIDER=fake is not allowed in production")
+        if self.billing_provider == BillingProviderName.STRIPE and not (
+            self.stripe_secret_key
+            and self.stripe_webhook_secret
+            and self.stripe_price_starter
+            and self.stripe_price_business
+            and self.stripe_price_pro
+        ):
+            raise ValueError(
+                "BILLING_PROVIDER=stripe requires STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET and "
+                "STRIPE_PRICE_STARTER/BUSINESS/PRO"
+            )
+        if self.billing_provider == BillingProviderName.FAKE and not self.stripe_webhook_secret:
+            raise ValueError("BILLING_PROVIDER=fake requires STRIPE_WEBHOOK_SECRET")
         return self
 
     @field_validator("storage_master_key")

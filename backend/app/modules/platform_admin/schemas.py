@@ -23,6 +23,9 @@ class CompanyUsage(BaseModel):
     documents: int
     storage_bytes: int
     last_activity_at: datetime | None
+    plan: str | None
+    subscription_status: str | None
+    trial_ends_at: datetime | None
 
 
 class CompanyList(BaseModel):
@@ -54,3 +57,4 @@ class PlatformOverview(BaseModel):
     bot_answers_30d: int
     tokens_30d: int
     storage_bytes: int
+    mrr_cents: int = 0

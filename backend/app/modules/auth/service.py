@@ -28,6 +28,7 @@ from app.modules.audit import service as audit
 from app.modules.auth import sessions
 from app.modules.auth.models import RefreshToken, TokenPurpose, User, UserRole, UserToken
 from app.modules.auth.schemas import RegisterRequest
+from app.modules.billing.service import new_trial
 from app.modules.tenancy.models import Company, CompanyStatus
 
 log = get_logger(__name__)
@@ -159,6 +160,7 @@ class AuthService:
         )
         self.session.add(company)
         await self.session.flush()
+        self.session.add(new_trial(company_id, self.settings))
         self.session.add(user)
         try:
             await self.session.flush()

@@ -116,13 +116,17 @@ export function PlatformHome() {
         {error && <Alert tone="error">{error}</Alert>}
 
         {overview && (
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-6">
             {[
               [t("tiles.companies"), `${overview.active_companies} / ${overview.companies}`],
               [t("tiles.conversations"), format.number(overview.conversations_30d)],
               [t("tiles.botAnswers"), format.number(overview.bot_answers_30d)],
               [t("tiles.tokens"), format.number(overview.tokens_30d)],
               [t("tiles.storage"), bytes(overview.storage_bytes, format)],
+              [
+                t("tiles.mrr"),
+                format.number(overview.mrr_cents / 100, { style: "currency", currency: "EUR" }),
+              ],
             ].map(([label, value]) => (
               <Card key={label} className="p-4">
                 <p className="text-xs font-medium text-slate-500">{label}</p>
@@ -168,6 +172,7 @@ export function PlatformHome() {
                   <tr>
                     <th className="px-4 py-2 font-medium">{t("columns.company")}</th>
                     <th className="px-4 py-2 font-medium">{t("columns.status")}</th>
+                    <th className="px-4 py-2 font-medium">{t("columns.plan")}</th>
                     <th className="px-4 py-2 text-right font-medium">{t("columns.users")}</th>
                     <th className="px-4 py-2 text-right font-medium">
                       {t("columns.conversations")}
@@ -196,6 +201,14 @@ export function PlatformHome() {
                       </td>
                       <td className="px-4 py-2">
                         <StatusBadge status={c.status} />
+                      </td>
+                      <td className="px-4 py-2 text-slate-700">
+                        {c.plan ? t(`plans.${c.plan}`) : "–"}
+                        {c.subscription_status && (
+                          <span className="block text-xs text-slate-500">
+                            {t(`subscription.${c.subscription_status}`)}
+                          </span>
+                        )}
                       </td>
                       <td className="px-4 py-2 text-right tabular-nums">{c.active_users}</td>
                       <td className="px-4 py-2 text-right tabular-nums">{c.conversations_30d}</td>

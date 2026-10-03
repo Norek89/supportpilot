@@ -49,6 +49,8 @@ os.environ.update(
         # Calibrated for the fake hashing embedder (bge-m3 in production uses ~0.5).
         "RETRIEVAL_THRESHOLD": "0.2",
         "SSE_MAX_SECONDS": "1",
+        "BILLING_PROVIDER": "fake",
+        "STRIPE_WEBHOOK_SECRET": "whsec_test_secret",
         "SSE_HEARTBEAT_SECONDS": "0.2",
         "DATABASE_URL": os.environ["TEST_DATABASE_URL"],
         "DATABASE_PLATFORM_URL": os.environ["TEST_DATABASE_PLATFORM_URL"],
