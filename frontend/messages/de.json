@@ -41,7 +41,8 @@
     "scanner_unavailable": "Der Virenscanner ist gerade nicht erreichbar. Bitte versuchen Sie es in einigen Minuten erneut.",
     "document_duplicate": "Diese Datei wurde bereits hochgeladen.",
     "widget_unavailable": "Das Chat-Widget ist nicht verfügbar.",
-    "conversation_closed": "Diese Unterhaltung ist beendet."
+    "conversation_closed": "Dieses Gespräch ist beendet.",
+    "invalid_assignee": "Diese Person kann nicht zugewiesen werden."
   },
   "validation": {
     "required": "Dieses Feld ist erforderlich.",
@@ -117,7 +118,8 @@
       "openMenu": "Menü öffnen",
       "closeMenu": "Menü schließen",
       "mainNavigation": "Hauptnavigation",
-      "widget": "Website-Chat"
+      "widget": "Website-Chat",
+      "tickets": "Tickets"
     },
     "roles": {
       "company_admin": "Administrator",
@@ -306,6 +308,84 @@
       "rotated": "Neuer Schlüssel erzeugt. Bitte aktualisieren Sie den Code auf Ihrer Website.",
       "needsDomain": "Tragen Sie mindestens eine Website ein, damit der Chat dort erscheint.",
       "legal": "Hinweise zu Datenschutz und Einwilligung finden Sie in der Admin-Anleitung (keine Rechtsberatung)."
+    },
+    "inbox": {
+      "title": "Posteingang",
+      "subtitle": "Gespräche, die an Ihr Team übergeben wurden – live.",
+      "filters": {
+        "waiting": "Wartet",
+        "active": "In Bearbeitung",
+        "bot": "Mit Assistent",
+        "closed": "Beendet",
+        "all": "Alle"
+      },
+      "mine": "Nur meine",
+      "empty": "Keine Gespräche in dieser Ansicht.",
+      "select": "Wählen Sie links ein Gespräch aus.",
+      "back": "Zurück zur Liste",
+      "status": {
+        "bot": "Assistent",
+        "waiting_for_human": "Wartet auf Team",
+        "human": "In Bearbeitung",
+        "closed": "Beendet"
+      },
+      "reasons": {
+        "low_score": "Keine passende Antwort gefunden",
+        "no_knowledge": "Kein Wissen vorhanden",
+        "model_declined": "Assistent unsicher",
+        "model_refused": "Vom Assistenten abgelehnt",
+        "service_unavailable": "KI-Dienst nicht erreichbar",
+        "visitor_request": "Kunde möchte einen Menschen",
+        "operator_takeover": "Vom Team übernommen"
+      },
+      "senders": {
+        "visitor": "Kunde",
+        "bot": "Assistent",
+        "operator": "Team",
+        "system": "System"
+      },
+      "takeover": "Übernehmen",
+      "release": "An Assistent zurückgeben",
+      "close": "Gespräch beenden",
+      "confirmClose": "Gespräch wirklich beenden? Der Kunde wird darüber informiert.",
+      "reply": "Antwort an den Kunden",
+      "replyPlaceholder": "Antwort schreiben … (Enter zum Senden, Umschalt+Enter für neue Zeile)",
+      "send": "Senden",
+      "takeoverHint": "Mit dem Senden übernehmen Sie das Gespräch; der Assistent antwortet dann nicht mehr.",
+      "closedHint": "Dieses Gespräch ist beendet.",
+      "assignedTo": "Zuständig: {name}",
+      "unassigned": "Nicht zugewiesen",
+      "sources": "Quellen",
+      "live": "Live",
+      "reconnecting": "Verbindung wird wiederhergestellt …",
+      "sound": "Ton bei neuer Anfrage",
+      "newRequest": "Neue Anfrage im Posteingang"
+    },
+    "tickets": {
+      "title": "Tickets",
+      "subtitle": "Jede Übergabe an Ihr Team erzeugt ein Ticket.",
+      "ticket": "Ticket",
+      "number": "Nr.",
+      "subject": "Betreff",
+      "status": "Status",
+      "assignee": "Zuständig",
+      "created": "Erstellt",
+      "conversation": "Gespräch",
+      "open": "Öffnen",
+      "statuses": {
+        "open": "Offen",
+        "pending": "In Bearbeitung",
+        "resolved": "Gelöst"
+      },
+      "filterAll": "Alle",
+      "mine": "Nur meine",
+      "empty": "Keine Tickets in dieser Ansicht.",
+      "notes": "Interne Notizen",
+      "notesHint": "Nur für Ihr Team sichtbar – nie für den Kunden.",
+      "addNote": "Notiz hinzufügen",
+      "notePlaceholder": "Notiz …",
+      "noNotes": "Noch keine Notizen.",
+      "saved": "Gespeichert."
     }
   },
   "platform": {
