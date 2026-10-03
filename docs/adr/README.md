@@ -20,3 +20,4 @@ sondern als „Ersetzt durch ADR-xxxx“ markiert.
 | [0012](0012-kennzahlen-aus-vorhandenen-daten.md) | Dashboard-Kennzahlen aus vorhandenen Daten berechnen | Umgesetzt (v0.6.0) |
 | [0013](0013-aufbewahrung-export-loeschung.md) | Aufbewahrungsfrist, Datenexport und Löschung mit Karenzzeit | Umgesetzt (v1.0.0) |
 | [0014](0014-content-security-policy.md) | Content Security Policy mit Nonce je Anfrage | Umgesetzt (v1.0.0) |
+| [0015](0015-abrechnung-stripe.md) | Abrechnung mit Stripe, Testphase und Tarifgrenzen | Umgesetzt (v1.1.0) |

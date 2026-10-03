@@ -41,6 +41,7 @@ Die Datei enthält Geheimnisse: Rechte `600`, niemals ins Git-Repository.
 | `ANTHROPIC_API_KEY` | Schlüssel aus https://platform.claude.com – Kostenlimit einrichten |
 | `SMTP_*`, `MAIL_FROM` | Zugang eines EU-E-Mail-Dienstes |
 | `SUPPORT_EMAIL` | Kontakt des Betreibers; wird z. B. in der E-Mail zur geplanten Löschung genannt |
+| `BILLING_PROVIDER`, `STRIPE_*`, `BILLING_TRIAL_DAYS`, `BILLING_GRACE_DAYS` | Abrechnung, siehe Abschnitt 5a (`none` = ohne Abrechnung) |
 | `CLAMAV_ENABLED=true`, `EMBEDDING_PROVIDER=http`, `LLM_PROVIDER=anthropic` | in Produktion Pflicht |
 
 ## 3. Lokale Umgebung
@@ -129,6 +130,41 @@ Verlauf der Plattform-Aktionen.
 
 Aus Datenschutzgründen sieht der Superadmin keine Gesprächsinhalte, Dokumente oder Daten von
 Endkunden.
+
+## 5a. Abrechnung mit Stripe einrichten
+
+Ohne Abrechnung (`BILLING_PROVIDER=none`) sind alle Unternehmen unbegrenzt nutzbar, z. B. wenn
+Sie SupportPilot nur für Ihr eigenes Unternehmen betreiben. Für den Verkauf:
+
+1. **Stripe-Konto** anlegen (https://dashboard.stripe.com). Zuerst im **Testmodus** arbeiten.
+2. **Produkt und Preise:** Unter *Produktkatalog* ein Produkt „SupportPilot“ mit drei
+   **monatlich wiederkehrenden** Preisen (Starter, Business, Pro) anlegen und die Preis-IDs
+   (`price_…`) in `.env` eintragen: `STRIPE_PRICE_STARTER`, `STRIPE_PRICE_BUSINESS`,
+   `STRIPE_PRICE_PRO`. Die Anzeigepreise und Grenzen der Tarife stehen in
+   `backend/app/modules/billing/plans.py` (ADR 0015). Bei Preisänderungen beides anpassen.
+3. **API-Schlüssel:** *Entwickler → API-Schlüssel*. Den geheimen Schlüssel als
+   `STRIPE_SECRET_KEY` eintragen, idealerweise einen eingeschränkten Schlüssel mit Schreibrechten
+   für Customers, Checkout Sessions und Billing Portal.
+4. **Webhook:** *Entwickler → Webhooks → Endpunkt hinzufügen*:
+   - URL: `https://<DOMAIN>/api/v1/billing/webhook`
+   - Ereignisse: `checkout.session.completed`, `customer.subscription.created`,
+     `customer.subscription.updated`, `customer.subscription.deleted`
+   - Das Signaturgeheimnis (`whsec_…`) als `STRIPE_WEBHOOK_SECRET` eintragen.
+5. **Kundenportal:** *Einstellungen → Billing → Kundenportal*: Rechnungen, Zahlungsmethode,
+   Tarifwechsel (die drei Preise freigeben) und Kündigung zum Periodenende aktivieren.
+6. **Rechnungen und Steuern:** Firmendaten, Rechnungs-Branding und Umsatzsteuer einrichten
+   (optional Stripe Tax). Zahlungsmethoden z. B. Karte und SEPA-Lastschrift aktivieren.
+   Unter *Einstellungen → Billing → Abonnements* die automatischen Wiederholungsversuche und
+   E-Mails bei fehlgeschlagenen Zahlungen aktivieren.
+7. `BILLING_PROVIDER=stripe` setzen und neu starten (`sp up -d`). Die Anwendung verweigert den
+   Start, wenn ein Schlüssel oder Preis fehlt.
+8. Test: Mit einem Testunternehmen einen Tarif buchen (Testkarte `4242 4242 4242 4242`) und
+   prüfen, ob die Abrechnungsseite „Aktiv“ zeigt. Danach auf die Live-Schlüssel wechseln.
+
+Verlauf: Neue Unternehmen erhalten automatisch eine **14-tägige Testphase**
+(`BILLING_TRIAL_DAYS`). Bei fehlgeschlagener Zahlung läuft der Dienst `BILLING_GRACE_DAYS`
+(7 Tage) weiter. Die Plattform-Übersicht zeigt Tarif und Status je Unternehmen sowie den
+geschätzten monatlichen Umsatz (MRR).
 
 ## 6. Tägliche Wartung
 

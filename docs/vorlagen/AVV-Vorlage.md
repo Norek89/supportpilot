@@ -125,3 +125,7 @@ Ausführlich: `docs/Datenschutz-und-Sicherheit.md`.
 | [Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen] | Server-Hosting | Deutschland | – |
 | [Anthropic PBC, San Francisco, USA – bzw. EU-Vertragspartner prüfen] | Formulierung der KI-Antworten (Frage und passende Wissensauszüge) | [USA] | [EU-Standardvertragsklauseln / EU-U.S. Data Privacy Framework – prüfen]; keine Nutzung zum Training [laut Vertragsbedingungen prüfen] |
 | [E-Mail-Dienst, z. B. EU-Anbieter] | Versand von System-E-Mails an Mitarbeitende | [EU] | – |
+
+*Hinweis:* Stripe verarbeitet Zahlungsdaten im Rahmen des Abonnements zwischen Plattformbetreiber
+und Kunde in eigener Verantwortung bzw. als Auftragsverarbeiter des Plattformbetreibers. Die
+Daten der Website-Besucher erhält Stripe nicht. [Einordnung prüfen lassen.]

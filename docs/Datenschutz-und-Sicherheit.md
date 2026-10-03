@@ -29,6 +29,8 @@ Unterauftragnehmer. *Keine Rechtsberatung.* Das Dokument wird mit jeder Phase fo
 | Tickets | Nummer, Betreff (erste Frage des Kunden), Status, Zuständige Person, Zeitpunkte | Bearbeitung übergebener Anfragen | wie die Unterhaltung |
 | Interne Notizen | Text der Notiz, Verfasser, Zeitpunkt | Absprachen im Team | wie das Ticket |
 | Wissenslücken | unbeantwortete Fragen, Grund, Übereinstimmung | Verbesserung der Wissensdatenbank | wie die Unterhaltung |
+| Abonnement | Tarif, Status, Testphasen- und Periodenende, Stripe-Kunden- und Abo-ID (keine Zahlungsdaten) | Vertragserfüllung, Abrechnung | bis zur Löschung des Unternehmens; Rechnungen bei Stripe gemäß gesetzlicher Aufbewahrungspflicht |
+| Stripe-Ereignisse | nur Ereignis-ID und Typ (Schutz vor Doppelverarbeitung) | Integrität der Abrechnung | unbegrenzt (kein Personenbezug) |
 
 Gegenüber Website-Besuchern werden Mitarbeitende nur als „Team“ angezeigt (keine Namen).
 
@@ -126,6 +128,7 @@ Wissensdatenbank des jeweiligen Unternehmens – keine Kontodaten, keine Daten a
 | Hetzner Online GmbH | Hosting | Deutschland | Produktivbetrieb laut `docs/Betrieb.md` |
 | E-Mail-Versanddienst (SMTP) | System-E-Mails an Mitarbeitende | EU | vom Betreiber zu wählen |
 | Anthropic (Claude) | Formulierung der Antworten aus den gefundenen Abschnitten | vor Produktivstart zu prüfen (Vertragsbedingungen, DPA, Verarbeitungsort) | erhält nur Frage und Wissensauszüge |
+| Stripe Payments Europe, Ltd. (Irland) | Abrechnung der Abonnements (Checkout, Rechnungen, Kundenportal) | EU, ggf. USA (DPA, Standardvertragsklauseln) | nur bei aktivierter Abrechnung; erhält Firmenname, E-Mail der buchenden Person, Unternehmens-ID; Zahlungsdaten werden nur bei Stripe erfasst |
 
 Für den Vertrag mit Kunden steht eine **AVV-Vorlage** bereit: `docs/vorlagen/AVV-Vorlage.md`
 (*keine Rechtsberatung*).
