@@ -11,6 +11,7 @@ bestandene wie fehlgeschlagene. Die Berichte werden aus den JUnit-Ausgaben mit
 | v0.3.0 | 3 – Wissensdatenbank und KI-Antworten | 147/147 ✅ (davon 39 Isolation) | 4/4 ✅ | [v0.3.0.md](v0.3.0.md) |
 | v0.4.0 | 4 – Chat-Widget für Websites | 181/181 ✅ (davon 47 Isolation) | 5/5 ✅ | [v0.4.0.md](v0.4.0.md) |
 | v0.5.0 | 5 – Übergabe, Posteingang, Tickets | 202/202 ✅ (davon 57 Isolation) | 6/6 ✅ | [v0.5.0.md](v0.5.0.md) |
+| v0.6.0 | 6 – Dashboards (Unternehmen, Plattform) | 222/222 ✅ (davon 62 Isolation) | 8/8 ✅ | [v0.6.0.md](v0.6.0.md) |
 
 ## Ergebnisse jedes CI-Laufs
 
