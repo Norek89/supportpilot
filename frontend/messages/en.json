@@ -128,13 +128,61 @@
     "dashboard": {
       "title": "Overview",
       "welcome": "Welcome, {name}!",
-      "intro": "Set up your AI support assistant for {company} here.",
+      "intro": "How your AI support assistant is doing for {company}.",
       "nextStepsTitle": "Next steps",
       "stepTeam": "Invite your support team.",
       "stepKnowledge": "Upload your knowledge (PDFs, FAQ, product texts).",
       "stepWidget": "Embed the chat on your website.",
-      "available": "Available",
-      "soon": "Coming soon"
+      "period": "Period",
+      "days": "{count} days",
+      "seconds": "{count} s",
+      "minutes": "{count} min",
+      "hours": "{count} h",
+      "tiles": {
+        "conversations": "Conversations",
+        "resolutionRate": "Resolved automatically",
+        "resolutionRateHint": "without handover to the team",
+        "handedOver": "Handed over to the team",
+        "openTickets": "Open tickets",
+        "waiting": "{count, plural, one {# conversation waiting} other {# conversations waiting}}",
+        "firstResponse": "First team response",
+        "firstResponseHint": "median after handover"
+      },
+      "chart": {
+        "title": "Conversations per day (last {count} days)",
+        "legend": "Legend",
+        "automated": "Resolved automatically",
+        "handedOver": "Handed over",
+        "conversations": "Conversations",
+        "day": "Day",
+        "showTable": "Show as table",
+        "showChart": "Show as chart",
+        "ariaLabel": "Bar chart of conversations per day; the values are also available as a table.",
+        "tooltipTotal": "{count, plural, one {# conversation} other {# conversations}}"
+      },
+      "reasons": {
+        "title": "Reasons for handovers",
+        "empty": "No conversation was handed over in this period.",
+        "botAnswers": "{count, plural, one {# answer} other {# answers}} by the assistant in this period"
+      },
+      "gaps": {
+        "title": "Knowledge gaps",
+        "subtitle": "Questions the assistant could not answer – most frequent first. Fill the gaps here.",
+        "empty": "No open knowledge gaps. Well done!",
+        "asked": "{count, plural, one {asked once} other {asked # times}}",
+        "lastAsked": "last {when}",
+        "answer": "Answer as FAQ",
+        "markDone": "Done",
+        "faqQuestion": "Question",
+        "faqAnswer": "Answer",
+        "faqAnswerHint": "The assistant will use this answer for similar questions from now on.",
+        "saveFaq": "Save FAQ",
+        "cancel": "Cancel",
+        "faqCreated": "The FAQ was created and is being processed.",
+        "resolved": "The knowledge gap was marked as done.",
+        "more": "{count, plural, one {# more open question} other {# more open questions}}",
+        "hint": "For detailed content, upload documents in the <link>knowledge base</link> and then mark the question as done."
+      }
     },
     "team": {
       "title": "Team",
@@ -396,8 +444,45 @@
     "home": {
       "title": "Platform overview",
       "signedInAs": "Signed in as {email}",
-      "comingSoon": "Tenant management (companies, usage, suspension) follows in a later phase.",
-      "logout": "Sign out"
+      "logout": "Sign out",
+      "tiles": {
+        "companies": "Active companies",
+        "conversations": "Conversations (30 days)",
+        "botAnswers": "AI answers (30 days)",
+        "tokens": "Tokens (30 days)",
+        "storage": "Storage"
+      },
+      "privacyNote": "Privacy: you only see usage figures – no conversation contents, documents or end-customer data.",
+      "search": "Search companies",
+      "status": "Status",
+      "statusAll": "All",
+      "statusActive": "Active",
+      "statusDeactivated": "Blocked",
+      "empty": "No companies found.",
+      "truncated": "Showing {shown} of {total} companies – please refine the search.",
+      "columns": {
+        "company": "Company",
+        "status": "Status",
+        "users": "Users",
+        "conversations": "Conversations (30 d)",
+        "tokens": "Tokens (30 d)",
+        "documents": "Documents",
+        "lastActivity": "Last activity"
+      },
+      "since": "Customer since {date}",
+      "deactivatedOn": "blocked on {date}",
+      "close": "Close",
+      "admins": "Administrators (contacts)",
+      "lastLogin": "last sign-in {date}",
+      "history": "History",
+      "historyEmpty": "No platform actions yet.",
+      "auditDeactivated": "Blocked",
+      "auditActivated": "Unblocked",
+      "deactivate": "Block company",
+      "deactivateWarning": "Really block {name}? All users are signed out immediately, sign-in is no longer possible and the website chat stops working. No data is deleted; the block can be lifted at any time.",
+      "deactivateConfirm": "Yes, block",
+      "activate": "Lift block",
+      "cancel": "Cancel"
     }
   },
   "notFound": {
