@@ -45,7 +45,10 @@ class ConversationStatus(StrEnum):
 
 class Conversation(UUIDPrimaryKeyMixin, TenantMixin, Base):
     __tablename__ = "conversations"
-    __table_args__ = (Index(None, "company_id", "status", "last_message_at"),)
+    __table_args__ = (
+        Index(None, "company_id", "status", "last_message_at"),
+        Index(None, "last_message_at"),  # retention job
+    )
 
     channel_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("channels.id", ondelete="CASCADE"), index=True
