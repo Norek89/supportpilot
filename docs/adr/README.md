@@ -18,3 +18,5 @@ sondern als „Ersetzt durch ADR-xxxx“ markiert.
 | [0010](0010-antwortentscheidung-und-prompt-schutz.md) | Antwortentscheidung, Quellenbindung und Schutz vor Prompt-Injection | Umgesetzt (v0.3.0) |
 | [0011](0011-widget-sicherheitsmodell.md) | Sicherheits- und Datenschutzmodell des Chat-Widgets | Umgesetzt (v0.4.0) |
 | [0012](0012-kennzahlen-aus-vorhandenen-daten.md) | Dashboard-Kennzahlen aus vorhandenen Daten berechnen | Umgesetzt (v0.6.0) |
+| [0013](0013-aufbewahrung-export-loeschung.md) | Aufbewahrungsfrist, Datenexport und Löschung mit Karenzzeit | Umgesetzt (v1.0.0) |
+| [0014](0014-content-security-policy.md) | Content Security Policy mit Nonce je Anfrage | Umgesetzt (v1.0.0) |

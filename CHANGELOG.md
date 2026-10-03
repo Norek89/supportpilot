@@ -7,6 +7,53 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unveröffentlicht]
 
+## [1.0.0] – 2026-10-03
+
+Phase 7: Härtung, DSGVO-Funktionen, Produktivbetrieb und vollständige Dokumentation. Erste
+vollständige Version mit allen MVP-Funktionen.
+
+### Hinzugefügt
+
+- **Aufbewahrungsfrist** je Unternehmen (Seite „Unternehmen“, 30 Tage bis 3 Jahre, Standard
+  180 Tage). Gespräche ohne Aktivität werden danach automatisch und endgültig gelöscht.
+- **Datenexport** (Art. 15/20 DSGVO): alle Daten eines Unternehmens als ZIP-Archiv mit
+  JSON-Dateien und Originaldokumenten, ohne Passwort-/Token-Hashes und Schlüssel.
+- **Löschung des Unternehmens mit 30 Tagen Karenzzeit:**
+  - Ablauf: Antrag durch Administratoren (Bestätigung mit Firmenname und Passwort) oder den
+    Superadmin; sofortige Sperre und E-Mail an alle Administratoren; endgültige Löschung aller
+    Daten und Dateien nach 30 Tagen.
+  - Der Superadmin kann die Löschung bis dahin abbrechen.
+- **Tägliche Wartung** (neuer Dienst `scheduler` mit Celery Beat, CLI `run-maintenance`):
+  - Aufbewahrungsfristen anwenden;
+  - abgelaufene Tokens entfernen;
+  - fällige Löschungen ausführen.
+- **Produktivbetrieb:** `infra/docker-compose.prod.yml` und `infra/Caddyfile.production`:
+  - automatisches HTTPS, HSTS, Neustart-Richtlinien;
+  - Datenbank-Port geschlossen, Mailpit deaktiviert.
+- **Sicherung und Wiederherstellung:** `infra/scripts/backup.sh` (Datenbank und Dateien,
+  14 Tage Aufbewahrung) und `infra/scripts/restore.sh`.
+- Vollständiges **Betriebshandbuch** (Hetzner-Einrichtung, Wartung, Sicherung, Updates,
+  Überwachung).
+- Vorlage **AVV** (Art. 28 DSGVO) mit TOM und Unterauftragnehmern (*keine Rechtsberatung*).
+- ADR 0013 (Aufbewahrung, Export, Löschung) und ADR 0014 (CSP mit Nonce); Testbericht
+  `docs/Testberichte/v1.0.0.md`.
+
+### Sicherheit
+
+- **Content Security Policy mit Nonce je Anfrage** und `'strict-dynamic'`: Es gibt kein
+  `'unsafe-inline'` für Skripte mehr; eingeschleuste Skripte werden blockiert (E2E-Test).
+- CI prüft Abhängigkeiten auf bekannte Schwachstellen (`pip-audit`, `npm audit`), Betriebsskripte
+  (`shellcheck`) und die Produktionskonfiguration (`docker compose config`).
+- Isolationstests: Export, Löschantrag, Aufbewahrung und endgültige Löschung betreffen nie Daten
+  anderer Unternehmen.
+
+### Geändert
+
+- Datenschutzerklärungs-Baustein und Widget-Hinweise nennen die nun verfügbare automatische
+  Löschfrist.
+- Datenbank: Spalte `companies.deletion_scheduled_for`, Prüfregel für `retention_days`,
+  Index für die Aufbewahrungslöschung (Migration 0006).
+
 ## [0.6.0] – 2026-10-03
 
 Phase 6: Dashboards für Unternehmen und Plattformbetreiber.

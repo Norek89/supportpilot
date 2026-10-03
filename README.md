@@ -8,8 +8,8 @@ Unternehmenswebsite beantwortet Kundenfragen **ausschließlich** auf Basis diese
 Findet das System keine ausreichend sichere Antwort, übergibt es das Gespräch an einen Menschen
 und legt ein Ticket an – es wird nicht geraten.
 
-> **Status:** in Entwicklung (Phase 5 von 7 abgeschlossen – Übergabe an Menschen und Tickets).
-> Siehe [CHANGELOG.md](CHANGELOG.md).
+> **Status:** Version 1.0 – alle MVP-Funktionen sind umgesetzt und getestet.
+> Siehe [CHANGELOG.md](CHANGELOG.md) und die [Testberichte](docs/Testberichte/).
 
 ## Funktionen
 
@@ -21,7 +21,7 @@ und legt ein Ticket an – es wird nicht geraten.
 | Chat-Widget | Einbettbares Skript ohne Abhängigkeiten, quellenbasierte Antworten, Live-Updates, keine Cookies | ✅ Phase 4 |
 | Übergabe an Menschen | Live-Posteingang, Übernahme, Antworten in Echtzeit, Tickets mit Notizen, Wissenslücken | ✅ Phase 5 |
 | Dashboards | Kennzahlen, Lösungsquote, Tagesverlauf, Wissenslücken als FAQ beantworten; Superadmin: Unternehmen, Nutzung, Sperren | ✅ Phase 6 |
-| Härtung | Sicherheit, Betrieb, vollständige Dokumentation | ⏳ Phase 7 |
+| DSGVO und Betrieb | Aufbewahrungsfrist mit automatischer Löschung, Datenexport, Löschung mit 30 Tagen Karenzzeit, strenge CSP, Produktivbetrieb mit HTTPS, Sicherung und Wiederherstellung | ✅ Phase 7 |
 
 ## Schnellstart (Docker)
 
@@ -64,7 +64,7 @@ Browser / Kundenwebsite
         └─/api─► Backend (FastAPI) ──► PostgreSQL 16 + pgvector (Row-Level Security)
                     │                   Redis (Warteschlange, Rate-Limits)
                     ▼
-               Celery-Worker (E-Mails, Dokumentverarbeitung)
+               Celery-Worker (E-Mails, Dokumentverarbeitung, tägliche Wartung)
                     │
                     ├─► Embedding-Dienst (bge-m3, eigener Server)
                     ├─► ClamAV (Virenscan)
@@ -84,7 +84,7 @@ Architekturentscheidungen sind in [`docs/adr/`](docs/adr/) dokumentiert.
 backend/    FastAPI-Anwendung, Migrationen, Tests
 frontend/   Next.js-Anwendung (Admin-, Operator- und Plattformoberfläche)
 widget/     Chat-Widget für Kunden-Websites
-infra/      docker-compose, Caddy, Datenbank-Initialisierung
+infra/      docker-compose (lokal + Produktion), Caddy, Datenbank-Init, Sicherungsskripte
 docs/       Handbücher, Betrieb, Datenschutz, ADRs
 ```
 
@@ -93,8 +93,9 @@ docs/       Handbücher, Betrieb, Datenschutz, ADRs
 - [Admin-Anleitung](docs/Admin-Anleitung.md) – Einrichtung für Unternehmen
 - [Benutzerhandbuch](docs/Benutzerhandbuch.md) – für Operatoren
 - [Datenschutz und Sicherheit](docs/Datenschutz-und-Sicherheit.md)
-- [Betrieb](docs/Betrieb.md) – Deployment, Backups, Updates
-- [Vorlagen: Widget-Einbindung, Datenschutzerklärung](docs/vorlagen/) – *keine Rechtsberatung*
+- [Betrieb](docs/Betrieb.md) – Produktivbetrieb auf Hetzner, Sicherung, Wartung, Updates, Überwachung
+- [Vorlagen: Widget-Einbindung, Datenschutzerklärung, AVV](docs/vorlagen/) – *keine Rechtsberatung*
+- [Testberichte](docs/Testberichte/) – alle Testergebnisse je Version
 - [Sicherheitslücken melden](SECURITY.md)
 
 ## Lizenz
