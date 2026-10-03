@@ -102,6 +102,8 @@ class Settings(BaseSettings):
 
     email_delivery: EmailDelivery = EmailDelivery.CELERY
     mail_from: str = "SupportPilot <no-reply@example.de>"
+    # Contact of the platform operator, named in e-mails (e.g. to cancel a scheduled deletion).
+    support_email: str | None = None
     smtp_host: str = "localhost"
     smtp_port: int = 1025
     smtp_username: str | None = None

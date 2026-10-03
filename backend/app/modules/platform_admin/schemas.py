@@ -15,6 +15,7 @@ class CompanyUsage(BaseModel):
     status: CompanyStatus
     created_at: datetime
     deactivated_at: datetime | None
+    deletion_scheduled_for: datetime | None
     active_users: int
     conversations_30d: int
     bot_answers_30d: int
