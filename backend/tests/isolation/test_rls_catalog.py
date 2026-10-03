@@ -16,6 +16,7 @@ PLATFORM_TABLES = {
     "platform_admins",
     "platform_refresh_tokens",
     "platform_audit_logs",
+    "billing_events",  # Stripe event ids only (idempotency); app_user has no access
 }
 
 LOOKUP_FUNCTIONS = {

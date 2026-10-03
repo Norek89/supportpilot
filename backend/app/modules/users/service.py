@@ -16,6 +16,7 @@ from app.modules.auth import sessions
 from app.modules.auth.deps import CurrentUser
 from app.modules.auth.models import TokenPurpose, User, UserRole
 from app.modules.auth.service import AuthService
+from app.modules.billing.service import BillingService
 from app.modules.users.schemas import InviteUserRequest, UpdateUserRequest
 
 
@@ -50,6 +51,7 @@ class UserService:
         return user
 
     async def invite(self, current: CurrentUser, data: InviteUserRequest) -> User:
+        await BillingService(self.session, self.settings).check_user_limit(current.company.id)
         user = User(
             company_id=current.company.id,
             email=data.email,
