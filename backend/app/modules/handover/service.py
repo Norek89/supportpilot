@@ -5,6 +5,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from sqlalchemy import func, select
+from sqlalchemy.dialects.postgresql import distinct_on
 
 from app.config import Settings
 from app.core.errors import AppError, Conflict, NotFound
@@ -191,7 +192,7 @@ class InboxService:
         last = await self.session.execute(
             select(Message.conversation_id, Message.content, Message.sender)
             .where(Message.conversation_id.in_(ids), Message.company_id == current.company.id)
-            .distinct(Message.conversation_id)
+            .ext(distinct_on(Message.conversation_id))
             .order_by(Message.conversation_id, Message.created_at.desc())
         )
         previews = {cid: (content, sender) for cid, content, sender in last}

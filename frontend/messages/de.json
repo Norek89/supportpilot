@@ -128,13 +128,61 @@
     "dashboard": {
       "title": "Übersicht",
       "welcome": "Willkommen, {name}!",
-      "intro": "Hier richten Sie Ihren KI-Support-Assistenten für {company} ein.",
+      "intro": "So arbeitet Ihr KI-Support-Assistent für {company}.",
       "nextStepsTitle": "Die nächsten Schritte",
       "stepTeam": "Laden Sie Ihr Support-Team ein.",
       "stepKnowledge": "Laden Sie Ihr Wissen hoch (PDFs, FAQ, Produkttexte).",
       "stepWidget": "Binden Sie den Chat auf Ihrer Website ein.",
-      "available": "Verfügbar",
-      "soon": "Demnächst verfügbar"
+      "period": "Zeitraum",
+      "days": "{count} Tage",
+      "seconds": "{count} s",
+      "minutes": "{count} min",
+      "hours": "{count} h",
+      "tiles": {
+        "conversations": "Gespräche",
+        "resolutionRate": "Automatisch gelöst",
+        "resolutionRateHint": "ohne Übergabe an das Team",
+        "handedOver": "An das Team übergeben",
+        "openTickets": "Offene Tickets",
+        "waiting": "{count, plural, one {# Gespräch wartet} other {# Gespräche warten}}",
+        "firstResponse": "Erste Antwort des Teams",
+        "firstResponseHint": "Median nach der Übergabe"
+      },
+      "chart": {
+        "title": "Gespräche pro Tag (letzte {count} Tage)",
+        "legend": "Legende",
+        "automated": "Automatisch gelöst",
+        "handedOver": "Übergeben",
+        "conversations": "Gespräche",
+        "day": "Tag",
+        "showTable": "Als Tabelle anzeigen",
+        "showChart": "Als Diagramm anzeigen",
+        "ariaLabel": "Balkendiagramm der Gespräche pro Tag; die Werte sind auch als Tabelle verfügbar.",
+        "tooltipTotal": "{count, plural, one {# Gespräch} other {# Gespräche}}"
+      },
+      "reasons": {
+        "title": "Gründe für Übergaben",
+        "empty": "Im gewählten Zeitraum wurde kein Gespräch übergeben.",
+        "botAnswers": "{count, plural, one {# Antwort} other {# Antworten}} des Assistenten im Zeitraum"
+      },
+      "gaps": {
+        "title": "Wissenslücken",
+        "subtitle": "Fragen, die der Assistent nicht beantworten konnte – die häufigsten zuerst. Ergänzen Sie hier Ihr Wissen.",
+        "empty": "Keine offenen Wissenslücken. Sehr gut!",
+        "asked": "{count, plural, one {einmal gefragt} other {# Mal gefragt}}",
+        "lastAsked": "zuletzt {when}",
+        "answer": "Als FAQ beantworten",
+        "markDone": "Erledigt",
+        "faqQuestion": "Frage",
+        "faqAnswer": "Antwort",
+        "faqAnswerHint": "Diese Antwort nutzt der Assistent künftig für ähnliche Fragen.",
+        "saveFaq": "FAQ speichern",
+        "cancel": "Abbrechen",
+        "faqCreated": "Die FAQ wurde angelegt und wird jetzt verarbeitet.",
+        "resolved": "Die Wissenslücke wurde als erledigt markiert.",
+        "more": "{count, plural, one {# weitere offene Frage} other {# weitere offene Fragen}}",
+        "hint": "Für ausführliche Inhalte laden Sie Dokumente in der <link>Wissensdatenbank</link> hoch und markieren die Frage danach als erledigt."
+      }
     },
     "team": {
       "title": "Team",
@@ -396,8 +444,45 @@
     "home": {
       "title": "Plattform-Übersicht",
       "signedInAs": "Angemeldet als {email}",
-      "comingSoon": "Die Mandantenverwaltung (Unternehmen, Nutzung, Sperren) folgt in einer späteren Phase.",
-      "logout": "Abmelden"
+      "logout": "Abmelden",
+      "tiles": {
+        "companies": "Aktive Unternehmen",
+        "conversations": "Gespräche (30 Tage)",
+        "botAnswers": "KI-Antworten (30 Tage)",
+        "tokens": "Tokens (30 Tage)",
+        "storage": "Speicher"
+      },
+      "privacyNote": "Datenschutz: Hier sehen Sie nur Nutzungszahlen – keine Gesprächsinhalte, Dokumente oder Daten von Endkunden.",
+      "search": "Unternehmen suchen",
+      "status": "Status",
+      "statusAll": "Alle",
+      "statusActive": "Aktiv",
+      "statusDeactivated": "Gesperrt",
+      "empty": "Keine Unternehmen gefunden.",
+      "truncated": "{shown} von {total} Unternehmen angezeigt – bitte Suche verfeinern.",
+      "columns": {
+        "company": "Unternehmen",
+        "status": "Status",
+        "users": "Nutzer",
+        "conversations": "Gespräche (30 T.)",
+        "tokens": "Tokens (30 T.)",
+        "documents": "Dokumente",
+        "lastActivity": "Letzte Aktivität"
+      },
+      "since": "Kunde seit {date}",
+      "deactivatedOn": "gesperrt am {date}",
+      "close": "Schließen",
+      "admins": "Administratoren (Ansprechpartner)",
+      "lastLogin": "letzte Anmeldung {date}",
+      "history": "Verlauf",
+      "historyEmpty": "Noch keine Plattform-Aktionen.",
+      "auditDeactivated": "Gesperrt",
+      "auditActivated": "Wieder freigeschaltet",
+      "deactivate": "Unternehmen sperren",
+      "deactivateWarning": "{name} wirklich sperren? Alle Nutzer werden sofort abgemeldet, die Anmeldung ist nicht mehr möglich und der Website-Chat ist nicht mehr erreichbar. Daten werden nicht gelöscht; die Sperre lässt sich jederzeit aufheben.",
+      "deactivateConfirm": "Ja, sperren",
+      "activate": "Sperre aufheben",
+      "cancel": "Abbrechen"
     }
   },
   "notFound": {

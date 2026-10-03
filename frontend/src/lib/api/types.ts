@@ -156,3 +156,69 @@ export interface ConversationDetail {
   messages: InboxMessage[];
   ticket: Ticket | null;
 }
+
+// --- dashboard ---------------------------------------------------------------------------
+
+export interface DailyPoint {
+  day: string;
+  conversations: number;
+  handed_over: number;
+}
+
+export interface DashboardStats {
+  period_days: number;
+  conversations: number;
+  automated: number;
+  handed_over: number;
+  resolution_rate: number | null;
+  bot_answers: number;
+  knowledge_gaps: number;
+  open_tickets: number;
+  waiting: number;
+  first_response_median_seconds: number | null;
+  handover_reasons: Record<string, number>;
+  daily: DailyPoint[];
+}
+
+export interface KnowledgeGap {
+  id: string;
+  question: string;
+  reason: string;
+  occurrences: number;
+  last_asked_at: string;
+}
+
+// --- platform administration -----------------------------------------------------------
+
+export type CompanyStatus = "active" | "deactivated";
+
+export interface CompanyUsage {
+  id: string;
+  name: string;
+  slug: string;
+  status: CompanyStatus;
+  created_at: string;
+  deactivated_at: string | null;
+  active_users: number;
+  conversations_30d: number;
+  bot_answers_30d: number;
+  tokens_30d: number;
+  documents: number;
+  storage_bytes: number;
+  last_activity_at: string | null;
+}
+
+export interface CompanyDetail {
+  company: CompanyUsage;
+  admins: { name: string | null; email: string; last_login_at: string | null }[];
+  audit: { action: string; created_at: string }[];
+}
+
+export interface PlatformOverview {
+  companies: number;
+  active_companies: number;
+  conversations_30d: number;
+  bot_answers_30d: number;
+  tokens_30d: number;
+  storage_bytes: number;
+}

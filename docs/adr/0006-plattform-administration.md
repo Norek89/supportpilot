@@ -22,3 +22,13 @@ sperren können. Er gehört zu keinem Unternehmen.
 
 - Ein Mandanten-Token kann niemals Plattformfunktionen aufrufen und umgekehrt (getestet).
 - Es gibt keine Selbstregistrierung für Superadmins.
+
+## Umsetzung der Funktionen (Phase 6)
+
+- **Datensparsamkeit:** Der Superadmin sieht je Unternehmen nur Aggregate (Nutzer, Gespräche,
+  KI-Antworten, Tokens, Dokumente, Speicher, letzte Aktivität) und die Kontaktdaten der
+  Administratoren – keine Gesprächsinhalte, Dokumente oder Endkundendaten.
+- **Sperren** setzt `companies.status = deactivated`. Wirkung: Zugriffstokens werden bei jeder
+  Anfrage geprüft (sofortige Abmeldung), alle Refresh-Tokens des Unternehmens werden widerrufen,
+  Anmeldung und Widget sind blockiert. Es werden keine Daten gelöscht; Entsperren ist jederzeit
+  möglich. Beide Aktionen sind idempotent und werden protokolliert.

@@ -1,4 +1,6 @@
-from fastapi import APIRouter, Depends, Request, Response, status
+import uuid
+
+from fastapi import APIRouter, Depends, Query, Request, Response, status
 from fastapi.responses import JSONResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -10,7 +12,15 @@ from app.db import get_platform_session
 from app.modules.auth.deps import get_current_platform_admin
 from app.modules.auth.models import PlatformAdmin
 from app.modules.auth.schemas import LoginRequest, PlatformAdminOut
+from app.modules.platform_admin.companies import CompanyAdminService
+from app.modules.platform_admin.schemas import (
+    CompanyDetail,
+    CompanyList,
+    CompanyUsage,
+    PlatformOverview,
+)
 from app.modules.platform_admin.service import PlatformAuthService
+from app.modules.tenancy.models import CompanyStatus
 
 router = APIRouter(prefix="/platform", tags=["platform"])
 
@@ -86,3 +96,59 @@ async def logout(
 @router.get("/auth/me", response_model=PlatformAdminOut)
 async def me(admin: PlatformAdmin = Depends(get_current_platform_admin)) -> PlatformAdminOut:
     return PlatformAdminOut.model_validate(admin)
+
+
+# --- companies -----------------------------------------------------------------------------
+
+
+def get_company_admin_service(
+    session: AsyncSession = Depends(get_platform_session),
+) -> CompanyAdminService:
+    return CompanyAdminService(session)
+
+
+@router.get("/overview", response_model=PlatformOverview)
+async def overview(
+    _: PlatformAdmin = Depends(get_current_platform_admin),
+    service: CompanyAdminService = Depends(get_company_admin_service),
+) -> PlatformOverview:
+    return await service.overview()
+
+
+@router.get("/companies", response_model=CompanyList)
+async def list_companies(
+    q: str | None = Query(default=None, max_length=100),
+    status: CompanyStatus | None = None,
+    limit: int = Query(default=50, ge=1, le=200),
+    offset: int = Query(default=0, ge=0),
+    _: PlatformAdmin = Depends(get_current_platform_admin),
+    service: CompanyAdminService = Depends(get_company_admin_service),
+) -> CompanyList:
+    return await service.list(query=q, status=status, limit=limit, offset=offset)
+
+
+@router.get("/companies/{company_id}", response_model=CompanyDetail)
+async def company_detail(
+    company_id: uuid.UUID,
+    _: PlatformAdmin = Depends(get_current_platform_admin),
+    service: CompanyAdminService = Depends(get_company_admin_service),
+) -> CompanyDetail:
+    return await service.detail(company_id)
+
+
+@router.post("/companies/{company_id}/deactivate", response_model=CompanyUsage)
+async def deactivate_company(
+    company_id: uuid.UUID,
+    admin: PlatformAdmin = Depends(get_current_platform_admin),
+    service: CompanyAdminService = Depends(get_company_admin_service),
+) -> CompanyUsage:
+    return await service.set_active(admin, company_id, active=False)
+
+
+@router.post("/companies/{company_id}/activate", response_model=CompanyUsage)
+async def activate_company(
+    company_id: uuid.UUID,
+    admin: PlatformAdmin = Depends(get_current_platform_admin),
+    service: CompanyAdminService = Depends(get_company_admin_service),
+) -> CompanyUsage:
+    return await service.set_active(admin, company_id, active=True)
