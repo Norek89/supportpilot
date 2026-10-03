@@ -199,6 +199,7 @@ export interface CompanyUsage {
   status: CompanyStatus;
   created_at: string;
   deactivated_at: string | null;
+  deletion_scheduled_for: string | null;
   active_users: number;
   conversations_30d: number;
   bot_answers_30d: number;

@@ -17,6 +17,17 @@ import { cn } from "@/lib/cn";
 import { useErrorMessage } from "@/lib/use-error-message";
 
 type StatusFilter = "" | "active" | "deactivated";
+type Action = "activate" | "deactivate" | "schedule-deletion";
+
+const AUDIT_LABELS: Record<
+  string,
+  "auditDeactivated" | "auditActivated" | "auditDeletionScheduled" | "auditDeletionCancelled"
+> = {
+  "platform.company_deactivated": "auditDeactivated",
+  "platform.company_activated": "auditActivated",
+  "platform.company_deletion_scheduled": "auditDeletionScheduled",
+  "platform.company_deletion_cancelled": "auditDeletionCancelled",
+};
 
 function bytes(value: number, format: ReturnType<typeof useFormatter>): string {
   const units = ["B", "KB", "MB", "GB", "TB"];
@@ -248,7 +259,7 @@ function CompanyPanel({
   const format = useFormatter();
   const errorMessage = useErrorMessage();
   const [detail, setDetail] = useState<CompanyDetail | null>(null);
-  const [confirming, setConfirming] = useState(false);
+  const [confirming, setConfirming] = useState<Exclude<Action, "activate"> | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -264,16 +275,12 @@ function CompanyPanel({
     void load();
   }, [load]);
 
-  async function setActive(active: boolean) {
+  async function run(action: Action) {
     setBusy(true);
     setError(null);
     try {
-      await api.post(
-        `/api/v1/platform/companies/${companyId}/${active ? "activate" : "deactivate"}`,
-        undefined,
-        "platform",
-      );
-      setConfirming(false);
+      await api.post(`/api/v1/platform/companies/${companyId}/${action}`, undefined, "platform");
+      setConfirming(null);
       await Promise.all([load(), onChanged()]);
     } catch (err) {
       setError(errorMessage(err));
@@ -338,11 +345,7 @@ function CompanyPanel({
               {detail.audit.map((e) => (
                 <li key={`${e.action}-${e.created_at}`}>
                   {date(e.created_at)} ·{" "}
-                  {e.action === "platform.company_deactivated"
-                    ? t("auditDeactivated")
-                    : e.action === "platform.company_activated"
-                      ? t("auditActivated")
-                      : e.action}
+                  {AUDIT_LABELS[e.action] ? t(AUDIT_LABELS[e.action]) : e.action}
                 </li>
               ))}
             </ul>
@@ -351,28 +354,44 @@ function CompanyPanel({
       </div>
 
       <div className="mt-6 border-t border-slate-100 pt-4">
-        {active ? (
-          confirming ? (
-            <div className="space-y-3">
-              <Alert tone="error">{t("deactivateWarning", { name: company.name })}</Alert>
-              <div className="flex gap-2">
-                <Button variant="danger" loading={busy} onClick={() => void setActive(false)}>
-                  {t("deactivateConfirm")}
-                </Button>
-                <Button variant="ghost" onClick={() => setConfirming(false)}>
-                  {t("cancel")}
-                </Button>
-              </div>
+        {company.deletion_scheduled_for && (
+          <Alert tone="error" className="mb-4">
+            {t("deletionScheduled", { date: date(company.deletion_scheduled_for) })}
+          </Alert>
+        )}
+        {confirming ? (
+          <div className="space-y-3">
+            <Alert tone="error">
+              {confirming === "deactivate"
+                ? t("deactivateWarning", { name: company.name })
+                : t("deleteWarning", { name: company.name })}
+            </Alert>
+            <div className="flex gap-2">
+              <Button variant="danger" loading={busy} onClick={() => void run(confirming)}>
+                {confirming === "deactivate" ? t("deactivateConfirm") : t("deleteConfirm")}
+              </Button>
+              <Button variant="ghost" onClick={() => setConfirming(null)}>
+                {t("cancel")}
+              </Button>
             </div>
-          ) : (
-            <Button variant="danger" onClick={() => setConfirming(true)}>
-              {t("deactivate")}
-            </Button>
-          )
+          </div>
         ) : (
-          <Button loading={busy} onClick={() => void setActive(true)}>
-            {t("activate")}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            {active ? (
+              <Button variant="danger" onClick={() => setConfirming("deactivate")}>
+                {t("deactivate")}
+              </Button>
+            ) : (
+              <Button loading={busy} onClick={() => void run("activate")}>
+                {company.deletion_scheduled_for ? t("cancelDeletion") : t("activate")}
+              </Button>
+            )}
+            {!company.deletion_scheduled_for && (
+              <Button variant="danger" onClick={() => setConfirming("schedule-deletion")}>
+                {t("delete")}
+              </Button>
+            )}
+          </div>
         )}
       </div>
     </Card>

@@ -42,7 +42,8 @@
     "document_duplicate": "This file has already been uploaded.",
     "widget_unavailable": "The chat widget is not available.",
     "conversation_closed": "This conversation has ended.",
-    "invalid_assignee": "This person cannot be assigned."
+    "invalid_assignee": "This person cannot be assigned.",
+    "confirmation_mismatch": "The name does not match the name of your company."
   },
   "validation": {
     "required": "This field is required.",
@@ -119,7 +120,8 @@
       "closeMenu": "Close menu",
       "mainNavigation": "Main navigation",
       "widget": "Website chat",
-      "tickets": "Tickets"
+      "tickets": "Tickets",
+      "company": "Company"
     },
     "roles": {
       "company_admin": "Administrator",
@@ -434,6 +436,41 @@
       "notePlaceholder": "Note …",
       "noNotes": "No notes yet.",
       "saved": "Saved."
+    },
+    "company": {
+      "title": "Company",
+      "subtitle": "Privacy settings and data of {company}",
+      "adminsOnly": "Only administrators can change these settings.",
+      "retention": {
+        "title": "Conversation retention",
+        "text": "Conversations without activity are deleted automatically and permanently after this period – including messages, tickets and notes. Shorter periods follow the principle of data minimisation.",
+        "label": "Delete after",
+        "days": "{count, plural, one {# day} other {# days}}",
+        "save": "Save",
+        "saved": "The retention period was saved."
+      },
+      "export": {
+        "title": "Data export",
+        "text": "Download all data of your company as a ZIP archive: team, knowledge base with original files, FAQ, conversations, tickets, knowledge gaps and log (Art. 20 GDPR).",
+        "button": "Download export",
+        "done": "The export was downloaded."
+      },
+      "deletion": {
+        "title": "Delete company",
+        "text": "This requests the complete deletion of your company at SupportPilot.",
+        "effectImmediate": "Immediately: all team members are signed out, sign-in is blocked and the chat on your website stops working.",
+        "effectGrace": "For 30 days the deletion can be cancelled via the platform operator.",
+        "effectFinal": "After that, all data is deleted permanently – including uploaded files.",
+        "start": "Request deletion …",
+        "exportFirst": "Download the data export first if you want to keep your data.",
+        "nameLabel": "Type the name to confirm: {company}",
+        "passwordLabel": "Your password",
+        "confirm": "Delete company permanently",
+        "cancel": "Cancel",
+        "doneTitle": "Deletion requested",
+        "doneText": "Your access was blocked and you were signed out. All data will be deleted permanently on {date}. The administrators received a confirmation by e-mail.",
+        "toLogin": "Go to sign-in"
+      }
     }
   },
   "platform": {
@@ -482,7 +519,14 @@
       "deactivateWarning": "Really block {name}? All users are signed out immediately, sign-in is no longer possible and the website chat stops working. No data is deleted; the block can be lifted at any time.",
       "deactivateConfirm": "Yes, block",
       "activate": "Lift block",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "deletionScheduled": "Deletion scheduled: all data will be deleted permanently on {date}.",
+      "delete": "Schedule deletion",
+      "deleteWarning": "Schedule {name} for deletion? The company is blocked immediately and the administrators are informed by e-mail. After 30 days all data is deleted permanently. Until then you can cancel the deletion.",
+      "deleteConfirm": "Yes, schedule deletion",
+      "cancelDeletion": "Cancel deletion and unblock",
+      "auditDeletionScheduled": "Deletion scheduled",
+      "auditDeletionCancelled": "Deletion cancelled"
     }
   },
   "notFound": {
