@@ -7,6 +7,32 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unveröffentlicht]
 
+## [0.5.0] – 2026-10-03
+
+Phase 5: Übergabe an Menschen, Posteingang und Tickets.
+
+### Hinzugefügt
+
+- **Posteingang** für Administratoren und Operatoren: Ansichten Wartet / In Bearbeitung /
+  Mit Assistent / Beendet, „Nur meine“, Live-Aktualisierung per Server-Sent Events, Zahl der
+  wartenden Gespräche im Browser-Tab, optionaler Hinweiston.
+- **Übernehmen, antworten, zurückgeben, beenden:** Antworten des Teams erscheinen beim Kunden in
+  Echtzeit; Antworten übernehmen das Gespräch automatisch; der Assistent schweigt, solange ein
+  Mensch zuständig ist.
+- **Tickets** mit fortlaufender Nummer je Unternehmen, Status (offen, in Bearbeitung, gelöst),
+  Zuständigkeit und internen Notizen; erneute Übergabe öffnet das Ticket wieder.
+- **Wissenslücken:** Fragen ohne passende Antwort werden für das Dashboard (Phase 6) gespeichert.
+- Widget: Nach dem Beenden eines Gesprächs startet die nächste Nachricht automatisch ein neues.
+- Seiten „Posteingang“ und „Tickets“ (Deutsch/Englisch); Benutzerhandbuch für Operatoren.
+- Testbericht `docs/Testberichte/v0.5.0.md` (aus dem CI-Lauf).
+
+### Sicherheit
+
+- Row-Level Security für `tickets`, `ticket_notes` und `knowledge_gaps`; Isolationstests für
+  Posteingang, Tickets, Zuweisungen und Live-Ereignisse zwischen Unternehmen.
+- Live-Ereignisse je Unternehmen getrennt; Kunden sehen keine Namen von Mitarbeitenden und keine
+  internen Notizen.
+
 ## [0.4.0] – 2026-10-01
 
 Phase 4: Chat-Widget für die Websites der Kunden.
@@ -137,7 +163,8 @@ Phase 1: Grundgerüst und Authentifizierung.
 - 49 automatisierte Backend-Tests und 3 End-to-End-Tests, u. a. zu Token-Diebstahl, CSRF, Rate-Limits,
   Rollenrechten, Datenbankrechten und Zugriff auf fremde Unternehmen.
 
-[Unveröffentlicht]: https://github.com/Norek89/supportpilot/compare/v0.4.0...HEAD
+[Unveröffentlicht]: https://github.com/Norek89/supportpilot/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/Norek89/supportpilot/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Norek89/supportpilot/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Norek89/supportpilot/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Norek89/supportpilot/compare/v0.1.0...v0.2.0
