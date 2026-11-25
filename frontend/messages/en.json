@@ -355,7 +355,7 @@
       "save": "Save",
       "saved": "Settings saved.",
       "embed": "Embedding",
-      "embedHint": "Insert this code before the closing </body> tag of your website.",
+      "embedHint": "Insert this code before the closing '</body>' tag of your website.",
       "copy": "Copy code",
       "copied": "Copied!",
       "preview": "Preview on this page",

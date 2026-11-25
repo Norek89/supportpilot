@@ -127,6 +127,8 @@ jobs:
         run: npm run lint
       - name: Prettier
         run: npm run format:check
+      - name: Übersetzungen (ICU-Syntax, gleiche Schlüssel in de/en)
+        run: npm run check:messages
       - name: TypeScript
         run: npm run typecheck
       - name: Build
