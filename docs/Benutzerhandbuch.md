@@ -18,8 +18,18 @@ Ihre Administratorin bzw. Ihr Administrator lädt Sie per E-Mail ein.
 - Anmelden: `/login` mit E-Mail-Adresse und Passwort.
 - Aus Sicherheitsgründen werden nach mehreren Fehlversuchen weitere Versuche für einige Minuten
   gesperrt.
-- Abmelden: unten im Menü auf **Abmelden** klicken. Bitte melden Sie sich an gemeinsam
-  genutzten Rechnern immer ab.
+- Abmelden: unten in der Seitenleiste neben Ihrem Namen auf das Abmelde-Symbol (Pfeil aus der Tür)
+  klicken. Bitte melden Sie sich an gemeinsam genutzten Rechnern immer ab.
+
+### Darstellung
+
+- Das **Menü** ist in drei Bereiche gegliedert: *Arbeit* (Übersicht, Posteingang, Tickets),
+  *Wissen* (Wissensdatenbank, Website-Chat) und *Verwaltung*. Die Zahl neben **Posteingang**
+  zeigt, wie viele Gespräche auf Ihr Team warten.
+- **Farbschema:** Unten in der Seitenleiste wählen Sie *Hell*, *Dunkel* oder *Wie System* (Sonne,
+  Mond, Bildschirm). Die Auswahl gilt für diesen Browser.
+- **Sprache:** Deutsch oder Englisch, ebenfalls unten in der Seitenleiste.
+- Auf dem Smartphone öffnen Sie das Menü über das Symbol oben rechts.
 
 ## 3. Passwort
 

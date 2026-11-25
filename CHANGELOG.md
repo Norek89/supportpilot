@@ -7,6 +7,30 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unveröffentlicht]
 
+## [1.2.0] – 2026-11-25
+
+Phase 9: Neues Design.
+
+### Hinzugefügt
+
+- **Neues Designsystem** (ADR 0016): überarbeitete Farben, Schrift, Abstände, Schatten und Rundungen.
+- **Dunkelmodus** mit Auswahl Hell / Dunkel / System; die Wahl wird ohne Flackern übernommen.
+- **Navigation** in Gruppen (Arbeit, Wissen, Verwaltung) mit Icons und einem Zähler für wartende
+  Gespräche; Profil, Farbschema und Sprache in der Seitenleiste.
+- **Posteingang im Chat-Stil:** Nachrichten als Sprechblasen, der Assistent mit Symbol und
+  Quellen-Chips, Systemhinweise als dezente Markierung.
+- **Anmeldung und Registrierung** zweispaltig mit Produktvorstellung (auf großen Bildschirmen).
+- **Übersicht:** Kennzahlen-Kacheln mit Icons; Ladeplatzhalter (Skeletons) statt Ladekreisel.
+- **Eigene Bestätigungsdialoge** statt der Browser-Standarddialoge (zugänglich, mit Kennzeichnung
+  gefährlicher Aktionen).
+- Eigene Dateiauswahl in der Wissensdatenbank (in der Sprache der Oberfläche).
+- **Chat-Widget:** rundere Formen, Sprechblasen, animierte Tipp-Anzeige.
+
+### Behoben
+
+- Relative Zeitangaben („vor 2 Min.“) aktualisieren sich und lösen keine Konsolenwarnung mehr aus.
+- Im Superadmin-Bereich: Kopfzeile mit Farbschema-Auswahl.
+
 ## [1.1.2] – 2026-11-25
 
 Sicherheitsupdate.

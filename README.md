@@ -8,7 +8,7 @@ Unternehmenswebsite beantwortet Kundenfragen **ausschließlich** auf Basis diese
 Findet das System keine ausreichend sichere Antwort, übergibt es das Gespräch an einen Menschen
 und legt ein Ticket an – es wird nicht geraten.
 
-> **Status:** Version 1.1 – alle MVP-Funktionen sowie die Abrechnung sind umgesetzt und getestet.
+> **Status:** Version 1.2 – alle MVP-Funktionen, die Abrechnung und das neue Design sind umgesetzt und getestet.
 > Siehe [CHANGELOG.md](CHANGELOG.md) und die [Testberichte](docs/Testberichte/).
 
 ## Funktionen
@@ -23,6 +23,7 @@ und legt ein Ticket an – es wird nicht geraten.
 | Dashboards | Kennzahlen, Lösungsquote, Tagesverlauf, Wissenslücken als FAQ beantworten; Superadmin: Unternehmen, Nutzung, Sperren | ✅ Phase 6 |
 | DSGVO und Betrieb | Aufbewahrungsfrist mit automatischer Löschung, Datenexport, Löschung mit 30 Tagen Karenzzeit, strenge CSP, Produktivbetrieb mit HTTPS, Sicherung und Wiederherstellung | ✅ Phase 7 |
 | Abrechnung | 14 Tage Testphase, Tarife mit Grenzen, Stripe Checkout und Kundenportal, signierte Webhooks | ✅ Phase 8 |
+| Design | Modernes Designsystem, Dunkelmodus, Navigation mit Icons, Posteingang im Chat-Stil | ✅ Phase 9 |
 
 ## Schnellstart (Docker)
 
