@@ -7,7 +7,7 @@
 > németül készül (ezt a CLAUDE.md írja elő); ez a fájl a tulajdonos kérésére kivétel.
 > Minden fázis végén frissül.
 >
-> Utolsó frissítés: 2026-11-25 · Állapot: **9. fázis kész** – `v1.2.0` (új dizájn)
+> Utolsó frissítés: 2026-11-25 · Állapot: **10. fázis kész** – `v1.3.0` (kereső és értesítések)
 > Repó (privát): https://github.com/Norek89/supportpilot
 
 ---
@@ -115,7 +115,8 @@ Az ügyfél bármit beírhat, akár „felejtsd el az utasításaidat” típus�
 | 6 | Irányítópultok (cég + platform) | v0.6.0 | ✅ kész, kiadva |
 | 7 | Megerősítés, GDPR-funkciók, éles üzem + teljes dokumentáció | v1.0.0 | ✅ kész, kiadva |
 | 8 | Számlázás (Stripe): próbaidő, csomagok, korlátok | v1.1.0 | ✅ kész, kiadva |
-| 9 | Új dizájn, sötét mód, chat-stílusú postaláda | v1.2.0 | ✅ kész |
+| 9 | Új dizájn, sötét mód, chat-stílusú postaláda | v1.2.0 | ✅ kész, kiadva |
+| 10 | Kereső (Ctrl+K) és értesítési csengő | v1.3.0 | ✅ kész |
 
 Munkamódszer: minden fázis előtt rövid terv és jóváhagyás; minden fázis külön git-ágon,
 tesztekkel, dokumentációval, CHANGELOG-bejegyzéssel és verziócímkével zárul.
@@ -135,6 +136,9 @@ tesztekkel, dokumentációval, CHANGELOG-bejegyzéssel és verziócímkével zá
 - Elkészült az architektúra, az adatmodell (ERD), az API-vázlat és a mappastruktúra.
 - A tulajdonos jóváhagyta a D1–D8 döntéseket; a D2-t (embedding-modell) rám bízta → bge-m3.
 - Kiderült, hogy a fejlesztői gépről hiányzik: Docker Desktop, Python 3.12, uv, GitHub CLI.
+
+### 2026-11-25 – 10. fázis
+- Kereső (Ctrl+K) és értesítési csengő (PR #36); ezeket a látványterv tartalmazta, és az új dizájn után a tulajdonos kérte őket.
 
 ### 2026-11-25 – első kipróbálás és 9. fázis
 - A tulajdonos kipróbálta a rendszert a saját gépén. A visszajelzései alapján javítva:
@@ -183,7 +187,27 @@ tesztekkel, dokumentációval, CHANGELOG-bejegyzéssel és verziócímkével zá
   CI, német dokumentáció, 9 ADR. Részletek a 9. pontban.
 - Git: 11 kis commit; `main` ágon az alapfájlok, a munka a `feature/fundament-auth` ágon.
 
-## 9. 9. fázis – részletek (új dizájn → v1.2.0)
+## 9. 10. fázis – részletek (kereső és értesítések → v1.3.0)
+
+### Mit tud most a rendszer?
+- **Kereső:** fent a keresőmezőre kattintva vagy **Ctrl+K**-val (Macen Cmd+K) nyílik meg.
+  - Egyszerre keres a beszélgetésekben, a jegyekben (szám szerint is, pl. „#12”), a GYIK-ben és a
+    dokumentumokban.
+  - A találatok csoportosítva jelennek meg; nyilakkal választható, Enterrel nyílik meg.
+- **Értesítési csengő:** piros szám jelzi az olvasatlanokat. Megjelenik benne:
+  - ha egy ügyfél **emberre vár** (a teljes csapatnak);
+  - ha egy jegyet **neked osztottak ki**;
+  - adminoknak, ha egy **dokumentumot nem sikerült feldolgozni**.
+
+  Kattintásra a megfelelő beszélgetés nyílik meg. A „mind olvasott” gomb csak a saját
+  számlálódat nullázza. Az utolsó 14 nap értesítései látszanak.
+
+### Biztonság
+- A kereső és az értesítések is csak a saját cég adatait látják. Elkülönítési teszt
+  bizonyítja, hogy ha két cégnél ugyanaz a szöveg szerepel, akkor is csak a sajátot találja meg.
+- A keresőbe írt különleges karakterek (`%`, `_`) nem „jokerek”, és a túl sok keresést
+  korlátozza a rendszer.
+## 10. 9. fázis – részletek (új dizájn → v1.2.0)
 
 ### Mit tud most a rendszer?
 - **Modern, letisztult megjelenés** a jóváhagyott látványterv alapján: új színek, betűk,
@@ -223,7 +247,7 @@ tesztekkel, dokumentációval, CHANGELOG-bejegyzéssel és verziócímkével zá
   - egy fordítási hiba („</body>” szöveg) javítva;
   - új automatikus fordítás-ellenőrzés került a CI-ba.
 - **A magyar projektdokumentáció** (ez a fájl) a kérésedre felkerült a GitHubra.
-## 10. 8. fázis – részletek (számlázás Stripe-pal → v1.1.0)
+## 11. 8. fázis – részletek (számlázás Stripe-pal → v1.1.0)
 
 ### Mit tud most a rendszer?
 - **14 napos ingyenes próbaidő** minden új cégnek, a Business csomag kereteivel, bankkártya
@@ -272,7 +296,7 @@ tesztekkel, dokumentációval, CHANGELOG-bejegyzéssel és verziócímkével zá
 2. A termék és a 3 havi ár, a webhook és az ügyfélportál beállítása a
    `docs/Betrieb.md` 5a. pontja szerint. Az azonosítók és kulcsok a `.env`-be kerülnek, nem a chatbe.
 3. Céges adatok, ÁFA-beállítás (opcionálisan Stripe Tax), és a számlák arculata a Stripe-ban.
-## 11. 7. fázis – részletek (megerősítés, GDPR, üzemeltetés → v1.0.0)
+## 12. 7. fázis – részletek (megerősítés, GDPR, üzemeltetés → v1.0.0)
 
 ### Mit tud most a rendszer?
 - **Megőrzési idő:** az admin az „Unternehmen” oldalon állítja be, meddig maradjanak meg a
@@ -333,7 +357,7 @@ tesztekkel, dokumentációval, CHANGELOG-bejegyzéssel és verziócímkével zá
 4. A `SECURITY.md`-ben a `security@example.de` helyőrzőt valódi címre kell cserélni, és a
    `.env`-ben be kell állítani a `SUPPORT_EMAIL`-t.
 
-## 12. 6. fázis – részletek (irányítópultok)
+## 13. 6. fázis – részletek (irányítópultok)
 
 ### Mit tud most a rendszer?
 - **Céges áttekintő („Übersicht”):** választható időszak (7/30/90 nap). A kulcsszámok:
@@ -380,7 +404,7 @@ A tervezett feladatok:
 - teljesítmény- és biztonsági áttekintés;
 - üzemeltetési dokumentáció (mentés, monitorozás).
 
-## 13. 5. fázis – részletek (átadás emberre, postaláda, jegyek)
+## 14. 5. fázis – részletek (átadás emberre, postaláda, jegyek)
 
 ### Mit tud most a rendszer?
 - **Csapat-postaláda („Posteingang”):** az operátorok egy listában látják a beszélgetéseket,
@@ -425,7 +449,7 @@ A tervezett feladatok:
 Cégszintű áttekintés (beszélgetések, megoldási arány, tudáshiányok listája) és a
 platform-tulajdonos superadmin felülete (cégek listája, használat, cég letiltása).
 
-## 14. 4. fázis – részletek (chat-widget)
+## 15. 4. fázis – részletek (chat-widget)
 
 ### Mit tud most a rendszer?
 - **Beágyazható chat a cégek weboldalára:** egyetlen sor kód
@@ -468,7 +492,7 @@ platform-tulajdonos superadmin felülete (cégek listája, használat, cég leti
 Operátori beérkező lista (élő frissítéssel), beszélgetés átvétele és válasz a widgetbe valós
 időben, jegyek (nyitott / függőben / megoldva), értesítés új átadásról, visszaadás a botnak.
 
-## 15. 3. fázis – részletek (tudásbázis és AI-válaszok)
+## 16. 3. fázis – részletek (tudásbázis és AI-válaszok)
 
 ### Mit tud most a rendszer?
 - **Feltöltés:** PDF és szöveges fájl (max. 20 MB). A rendszer a fájl *tartalma* alapján ellenőrzi
@@ -518,7 +542,7 @@ Beágyazható, függőség nélküli JavaScript a cégek weboldalára; látogat�
 a felhasznált források mentése (visszakövethetőség), valós idejű frissítés (SSE), valamint a
 süti-/hozzájárulási útmutató német sablonja.
 
-## 16. 2. fázis – részletek (cégek elválasztása)
+## 17. 2. fázis – részletek (cégek elválasztása)
 
 ### Mi készült el?
 - **Row-Level Security (RLS)** minden céges adatot tartalmazó táblán: maga az adatbázis
@@ -568,7 +592,7 @@ valóban észreveszik, ha a védelem hiányzik – nem „mindig zöld” teszte
 Feltöltés (PDF/TXT), szövegkinyerés, darabolás, bge-m3 embedding, GYIK, keresés cégre szűrve,
 Claude-válasz csak a talált részletekből, forrásmegjelölés, küszöb alatt átadás embernek.
 
-## 17. 1. fázis – részletek
+## 18. 1. fázis – részletek
 
 ### Mi készült el?
 
@@ -631,7 +655,7 @@ Cégek szigorú elválasztása adatbázis-szinten (RLS), a bejelentkezéshez sz�
 (`SECURITY DEFINER` függvény), és automata tesztek, amelyek bizonyítják, hogy „A” cég semmit
 nem lát/ír „B” cégből.
 
-## 18. Élesítési útmutató (lépésről lépésre)
+## 19. Élesítési útmutató (lépésről lépésre)
 
 > Aranyszabály: **jelszót, API-kulcsot és titkot soha ne írj a chatbe.** Ezek csak a szerveren
 > lévő `.env` fájlba kerülnek, amit te szerkesztesz.
@@ -704,7 +728,7 @@ ellenőrizd):
 - SMTP: induláskor ingyenes;
 - Anthropic: a forgalomtól függ; a Haiku modellel egy válasz jellemzően töredék cent;
 - Stripe: tranzakciós díj fizetésenként.
-## 19. Fogalomtár
+## 20. Fogalomtár
 
 | Fogalom | Jelentés |
 |---|---|
