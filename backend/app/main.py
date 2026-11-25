@@ -35,6 +35,7 @@ from app.modules.knowledge.jobs import init_jobs
 from app.modules.knowledge.router import router as knowledge_router
 from app.modules.platform_admin.router import router as platform_router
 from app.modules.privacy.router import router as privacy_router
+from app.modules.search.router import router as search_router
 from app.modules.users.router import router as users_router
 from app.providers.registry import close_providers, init_providers
 from app.realtime.bus import MemoryEventBus, RedisEventBus, init_event_bus
@@ -106,5 +107,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(analytics_router, prefix=API_PREFIX)
     app.include_router(privacy_router, prefix=API_PREFIX)
     app.include_router(billing_router, prefix=API_PREFIX)
+    app.include_router(search_router, prefix=API_PREFIX)
     app.include_router(platform_router, prefix=API_PREFIX)
     return app

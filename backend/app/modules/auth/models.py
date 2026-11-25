@@ -34,6 +34,8 @@ class User(UUIDPrimaryKeyMixin, TenantMixin, TimestampMixin, Base):
     is_active: Mapped[bool] = mapped_column(default=True)
     email_verified_at: Mapped[datetime | None]
     last_login_at: Mapped[datetime | None]
+    # Notifications up to this time count as read (bell in the app).
+    notifications_seen_at: Mapped[datetime | None]
 
     @property
     def is_email_verified(self) -> bool:
