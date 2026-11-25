@@ -14,7 +14,14 @@
     },
     "backToLogin": "Back to sign in",
     "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "hidePassword": "Hide password",
+    "confirm": "Confirm",
+    "theme": {
+      "label": "Colour scheme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "Match system"
+    }
   },
   "errors": {
     "invalid_credentials": "E-mail address or password is incorrect.",
@@ -129,7 +136,11 @@
       "widget": "Website chat",
       "tickets": "Tickets",
       "company": "Company",
-      "billing": "Billing"
+      "billing": "Billing",
+      "groupWork": "Work",
+      "groupKnowledge": "Knowledge",
+      "groupAdmin": "Administration",
+      "waiting": "waiting"
     },
     "roles": {
       "company_admin": "Administrator",

@@ -6,6 +6,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { useConfirm } from "@/components/ui/confirm-dialog";
 import { Spinner } from "@/components/ui/spinner";
 import { useSession } from "@/features/session/session-provider";
 import { TicketPanel } from "@/features/tickets/ticket-panel";
@@ -15,7 +16,7 @@ import { cn } from "@/lib/cn";
 import { useErrorMessage } from "@/lib/use-error-message";
 
 const BUBBLE: Record<InboxMessage["sender"], string> = {
-  visitor: "self-start bg-white ring-1 ring-slate-200",
+  visitor: "self-start bg-surface ring-1 ring-slate-200",
   bot: "self-end bg-brand-50 text-slate-900",
   operator: "self-end bg-brand-600 text-white",
   system: "self-center bg-amber-50 text-amber-900 text-xs",
@@ -31,6 +32,7 @@ export function ConversationView({
   onBack: () => void;
 }) {
   const t = useTranslations("app.inbox");
+  const confirm = useConfirm();
   const format = useFormatter();
   const errorMessage = useErrorMessage();
   const { me } = useSession();
@@ -126,7 +128,9 @@ export function ConversationView({
                 variant="danger"
                 disabled={busy}
                 onClick={() => {
-                  if (window.confirm(t("confirmClose"))) void act("/close");
+                  void confirm({ title: t("confirmClose"), danger: true }).then(
+                    (ok) => ok && act("/close"),
+                  );
                 }}
               >
                 {t("close")}

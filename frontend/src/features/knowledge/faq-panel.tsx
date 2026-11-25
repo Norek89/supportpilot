@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { useConfirm } from "@/components/ui/confirm-dialog";
 import { TextAreaField, TextField } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
 import { useSession } from "@/features/session/session-provider";
@@ -19,6 +20,7 @@ type Notice = { tone: "success" | "error"; text: string } | null;
 
 export function FaqPanel() {
   const t = useTranslations("app.knowledge.faq");
+  const confirm = useConfirm();
   const errorMessage = useErrorMessage();
   const { me } = useSession();
   const isAdmin = me.role === "company_admin";
@@ -139,9 +141,10 @@ export function FaqPanel() {
                           size="sm"
                           variant="danger"
                           onClick={() => {
-                            if (window.confirm(t("confirmDelete"))) {
+                            void confirm({ title: t("confirmDelete"), danger: true }).then((ok) => {
+                              if (!ok) return;
                               void run(() => api.delete(`/api/v1/knowledge/faq/${item.id}`));
-                            }
+                            });
                           }}
                         >
                           {t("delete")}

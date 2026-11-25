@@ -12,7 +12,7 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/lib/cn";
 
 const CONTROL =
-  "block w-full rounded-lg border-0 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-brand-600 aria-[invalid=true]:ring-red-400";
+  "block w-full rounded-lg border-0 bg-surface px-3 py-2.5 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-brand-600 aria-[invalid=true]:ring-red-400";
 
 interface FieldShellProps {
   id: string;

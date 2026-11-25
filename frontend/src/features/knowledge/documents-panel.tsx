@@ -6,6 +6,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { useConfirm } from "@/components/ui/confirm-dialog";
 import { TextField } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
 import { useSession } from "@/features/session/session-provider";
@@ -38,6 +39,7 @@ function formatSize(bytes: number, format: ReturnType<typeof useFormatter>): str
 
 export function DocumentsPanel() {
   const t = useTranslations("app.knowledge.documents");
+  const confirm = useConfirm();
   const format = useFormatter();
   const errorMessage = useErrorMessage();
   const { me } = useSession();
@@ -78,7 +80,7 @@ export function DocumentsPanel() {
   }
 
   async function remove(doc: KnowledgeDocument) {
-    if (!window.confirm(t("confirmDelete", { title: doc.title }))) return;
+    if (!(await confirm({ title: t("confirmDelete", { title: doc.title }), danger: true }))) return;
     setBusyId(doc.id);
     try {
       await api.delete(`/api/v1/knowledge/documents/${doc.id}`);

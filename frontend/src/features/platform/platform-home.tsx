@@ -105,7 +105,7 @@ export function PlatformHome() {
 
   return (
     <div className="min-h-screen">
-      <header className="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4">
+      <header className="flex items-center justify-between border-b border-slate-200 bg-surface px-6 py-4">
         <Logo />
         <Button variant="ghost" onClick={() => void logout()}>
           {t("logout")}

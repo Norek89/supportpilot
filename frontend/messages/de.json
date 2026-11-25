@@ -14,7 +14,14 @@
     },
     "backToLogin": "Zurück zur Anmeldung",
     "showPassword": "Passwort anzeigen",
-    "hidePassword": "Passwort verbergen"
+    "hidePassword": "Passwort verbergen",
+    "confirm": "Bestätigen",
+    "theme": {
+      "label": "Farbschema",
+      "light": "Hell",
+      "dark": "Dunkel",
+      "system": "Wie System"
+    }
   },
   "errors": {
     "invalid_credentials": "E-Mail-Adresse oder Passwort ist falsch.",
@@ -129,7 +136,11 @@
       "widget": "Website-Chat",
       "tickets": "Tickets",
       "company": "Unternehmen",
-      "billing": "Abrechnung"
+      "billing": "Abrechnung",
+      "groupWork": "Arbeit",
+      "groupKnowledge": "Wissen",
+      "groupAdmin": "Verwaltung",
+      "waiting": "wartend"
     },
     "roles": {
       "company_admin": "Administrator",

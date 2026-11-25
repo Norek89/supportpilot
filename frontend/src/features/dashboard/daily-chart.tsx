@@ -60,7 +60,7 @@ export function DailyChart({ points }: { points: DailyPoint[] }) {
       {asTable ? (
         <div className="max-h-72 overflow-y-auto">
           <table className="w-full text-left text-sm">
-            <thead className="sticky top-0 bg-white text-xs text-slate-500">
+            <thead className="sticky top-0 bg-surface text-xs text-slate-500">
               <tr>
                 <th className="py-2 font-medium">{t("day")}</th>
                 <th className="py-2 text-right font-medium">{t("conversations")}</th>
@@ -130,7 +130,7 @@ export function DailyChart({ points }: { points: DailyPoint[] }) {
                   {active === i && (
                     <div
                       className={cn(
-                        "pointer-events-none absolute bottom-full z-10 mb-2 w-max rounded-lg bg-slate-900 px-3 py-2 text-xs text-white shadow-lg",
+                        "pointer-events-none absolute bottom-full z-10 mb-2 w-max rounded-lg bg-slate-900 px-3 py-2 text-xs text-slate-50 shadow-lg",
                         i > points.length / 2 ? "right-0" : "left-0",
                       )}
                     >
