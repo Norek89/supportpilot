@@ -5,9 +5,6 @@
 *.pem
 *.key
 
-# --- Local-only owner documentation (Hungarian, not published) ---
-PROJEKT-DOKUMENTACIO.md
-
 # --- Uploads, data, dumps (never commit) ---
 /data/
 uploads/
