@@ -10,6 +10,7 @@ import {
   LogOut,
   Menu,
   MessageSquare,
+  Search,
   Ticket,
   UserCircle,
   Users,
@@ -22,6 +23,8 @@ import { LocaleSwitcher } from "@/components/locale-switcher";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { BillingBanner } from "@/features/billing/billing-banner";
+import { NotificationBell } from "@/features/notifications/notification-bell";
+import { CommandPalette } from "@/features/search/command-palette";
 import { Link, usePathname } from "@/i18n/navigation";
 import { api } from "@/lib/api/client";
 import { cn } from "@/lib/cn";
@@ -85,6 +88,19 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const waiting = useWaitingCount(pathname);
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  // Ctrl+K / Cmd+K opens the search from anywhere.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
   const isAdmin = me.role === "company_admin";
   const displayName = me.full_name ?? me.email;
 
@@ -209,21 +225,32 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Mobile top bar + drawer */}
       <div className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-surface/90 px-4 py-3 backdrop-blur lg:hidden">
         <Logo />
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="relative rounded-lg p-2 text-slate-700 hover:bg-slate-100"
-          aria-label={t("nav.openMenu")}
-          aria-expanded={open}
-        >
-          <Menu aria-hidden="true" className="size-6" />
-          {waiting > 0 && (
-            <span
-              aria-hidden="true"
-              className="absolute top-1.5 right-1.5 size-2 rounded-full bg-brand-600"
-            />
-          )}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            aria-label={t("search.title")}
+            className="rounded-lg p-2 text-slate-700 hover:bg-slate-100"
+          >
+            <Search aria-hidden="true" className="size-5" />
+          </button>
+          <NotificationBell />
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="relative rounded-lg p-2 text-slate-700 hover:bg-slate-100"
+            aria-label={t("nav.openMenu")}
+            aria-expanded={open}
+          >
+            <Menu aria-hidden="true" className="size-6" />
+            {waiting > 0 && (
+              <span
+                aria-hidden="true"
+                className="absolute top-1.5 right-1.5 size-2 rounded-full bg-brand-600"
+              />
+            )}
+          </button>
+        </div>
       </div>
       {open && (
         <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true">
@@ -253,6 +280,22 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8">
         <div className="mx-auto max-w-6xl">
+          {/* Desktop top bar: search and notifications */}
+          <div className="mb-6 hidden items-center justify-between gap-4 lg:flex">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="flex w-full max-w-sm items-center gap-2 rounded-lg bg-surface px-3 py-2 text-sm text-slate-500 ring-1 ring-slate-200 hover:ring-slate-300"
+            >
+              <Search aria-hidden="true" className="size-4" />
+              <span className="flex-1 text-left">{t("search.placeholder")}</span>
+              <kbd className="rounded border border-slate-200 px-1.5 text-[11px] text-slate-500">
+                {t("search.shortcut")}
+              </kbd>
+            </button>
+            <NotificationBell />
+          </div>
+          <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
           <BillingBanner />
           {children}
         </div>
