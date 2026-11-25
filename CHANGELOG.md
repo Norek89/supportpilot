@@ -7,6 +7,20 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unveröffentlicht]
 
+## [1.1.1] – 2026-11-25
+
+Sicherheitsupdate.
+
+### Sicherheit
+
+- Abhängigkeiten mit inzwischen veröffentlichten Schwachstellen aktualisiert. Gefunden hat sie
+  die automatische Abhängigkeitsprüfung der CI (`pip-audit`, 24 Meldungen in 4 Paketen):
+  - **pypdf** 6.19.0 → 7.1.1 (verarbeitet hochgeladene PDFs, daher besonders relevant);
+  - certifi 2026.7.22 → 2026.11.20;
+  - dnspython 2.8.0 → 2.9.2;
+  - opentelemetry-api 1.45.0 → 1.45.2.
+- Alle 261 Backend-Tests (inkl. PDF-Verarbeitung) bestehen mit den neuen Versionen.
+
 ## [1.1.0] – 2026-10-03
 
 Phase 8: Abrechnung mit Stripe.
