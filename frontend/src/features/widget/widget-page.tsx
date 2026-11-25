@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/page-header";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { useConfirm } from "@/components/ui/confirm-dialog";
 import { Checkbox, SelectField, TextAreaField, TextField } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
 import { useSession } from "@/features/session/session-provider";
@@ -25,6 +26,7 @@ function embedCode(origin: string, key: string): string {
 
 export function WidgetPage() {
   const t = useTranslations("app.widget");
+  const confirm = useConfirm();
   const errorMessage = useErrorMessage();
   const { me } = useSession();
   const router = useRouter();
@@ -94,7 +96,7 @@ export function WidgetPage() {
   }
 
   async function rotate() {
-    if (!window.confirm(t("rotateConfirm"))) return;
+    if (!(await confirm({ title: t("rotateConfirm"), danger: true }))) return;
     try {
       apply(await api.post<WidgetChannel>("/api/v1/channels/widget/rotate-key"));
       setNotice({ tone: "info", text: t("rotated") });
@@ -178,7 +180,7 @@ export function WidgetPage() {
                 required
                 onChange={(e) => setLook({ ...look, greeting: e.target.value })}
               />
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-[auto_1fr]">
                 <div className="space-y-1.5">
                   <label
                     htmlFor="widget-color"
@@ -191,7 +193,7 @@ export function WidgetPage() {
                     type="color"
                     value={look.color}
                     onChange={(e) => setLook({ ...look, color: e.target.value })}
-                    className="h-10 w-full cursor-pointer rounded-lg border border-slate-300 bg-white p-1"
+                    className="h-10 w-full cursor-pointer rounded-lg border border-slate-300 bg-surface p-1"
                   />
                 </div>
                 <SelectField

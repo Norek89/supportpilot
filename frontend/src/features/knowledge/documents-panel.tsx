@@ -1,16 +1,19 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { Upload } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { useConfirm } from "@/components/ui/confirm-dialog";
 import { TextField } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
 import { useSession } from "@/features/session/session-provider";
 import { api, ApiError } from "@/lib/api/client";
 import type { KnowledgeDocument } from "@/lib/api/types";
+import { cn } from "@/lib/cn";
 import { useErrorMessage } from "@/lib/use-error-message";
 
 import { StatusBadge } from "./status-badge";
@@ -38,6 +41,7 @@ function formatSize(bytes: number, format: ReturnType<typeof useFormatter>): str
 
 export function DocumentsPanel() {
   const t = useTranslations("app.knowledge.documents");
+  const confirm = useConfirm();
   const format = useFormatter();
   const errorMessage = useErrorMessage();
   const { me } = useSession();
@@ -78,7 +82,7 @@ export function DocumentsPanel() {
   }
 
   async function remove(doc: KnowledgeDocument) {
-    if (!window.confirm(t("confirmDelete", { title: doc.title }))) return;
+    if (!(await confirm({ title: t("confirmDelete", { title: doc.title }), danger: true }))) return;
     setBusyId(doc.id);
     try {
       await api.delete(`/api/v1/knowledge/documents/${doc.id}`);
@@ -204,6 +208,7 @@ function UploadForm({
   const errorMessage = useErrorMessage();
   const fileInput = useRef<HTMLInputElement>(null);
   const [title, setTitle] = useState("");
+  const [fileName, setFileName] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -222,6 +227,7 @@ function UploadForm({
       const doc = await api.upload<KnowledgeDocument>("/api/v1/knowledge/documents", form);
       setTitle("");
       if (fileInput.current) fileInput.current.value = "";
+      setFileName(null);
       await onUploaded(doc);
     } catch (err) {
       onError(errorMessage(err));
@@ -239,17 +245,32 @@ function UploadForm({
         className="mt-4 grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end"
       >
         <div className="space-y-1.5">
-          <label htmlFor="knowledge-file" className="block text-sm font-medium text-slate-800">
+          <span id="knowledge-file-label" className="block text-sm font-medium text-slate-800">
             {t("chooseFile")}
+          </span>
+          {/* Styled picker: the native control is visually hidden but stays focusable. */}
+          <label
+            htmlFor="knowledge-file"
+            className="flex cursor-pointer items-center gap-3 rounded-lg bg-surface px-3 py-2.5 text-sm shadow-sm ring-1 ring-slate-200 ring-inset focus-within:ring-2 focus-within:ring-brand-600 hover:bg-slate-50"
+          >
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-brand-50 px-2 py-1 text-xs font-medium text-brand-700">
+              <Upload aria-hidden="true" className="size-3.5" />
+              {t("browse")}
+            </span>
+            <span className={cn("truncate", fileName ? "text-slate-900" : "text-slate-500")}>
+              {fileName ?? t("noFile")}
+            </span>
+            <input
+              id="knowledge-file"
+              ref={fileInput}
+              type="file"
+              required
+              aria-labelledby="knowledge-file-label"
+              accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown"
+              onChange={(e) => setFileName(e.target.files?.[0]?.name ?? null)}
+              className="sr-only"
+            />
           </label>
-          <input
-            id="knowledge-file"
-            ref={fileInput}
-            type="file"
-            required
-            accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown"
-            className="block w-full text-sm text-slate-700 file:mr-3 file:rounded-md file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-sm file:font-medium file:text-brand-700 hover:file:bg-brand-100"
-          />
         </div>
         <TextField
           label={t("titleLabel")}

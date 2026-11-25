@@ -51,7 +51,11 @@ class ChatWidget {
     private readonly t: Texts,
     private readonly storageKey: string,
   ) {
-    this.typing = el("div", "typing", t.typing);
+    // Animated dots; the text is announced to screen readers only.
+    this.typing = el("div", "typing");
+    this.typing.setAttribute("role", "status");
+    this.typing.append(el("span", "dot"), el("span", "dot"), el("span", "dot"));
+    this.typing.append(el("span", "sr-only", t.typing));
   }
 
   mount(): void {

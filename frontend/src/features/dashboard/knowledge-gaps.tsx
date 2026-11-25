@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useNow, useTranslations } from "next-intl";
 
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -33,6 +33,8 @@ export function KnowledgeGaps({
   const reasonLabel = (reason: string) =>
     tInbox.has(`reasons.${reason}` as never) ? tInbox(`reasons.${reason}` as never) : reason;
   const format = useFormatter();
+  // Re-renders every minute so relative times ("vor 2 Min.") stay current.
+  const now = useNow({ updateInterval: 60_000 });
   const errorMessage = useErrorMessage();
   const [answering, setAnswering] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
@@ -68,8 +70,10 @@ export function KnowledgeGaps({
                   <p className="text-sm font-medium break-words text-slate-900">{gap.question}</p>
                   <p className="mt-1 text-xs text-slate-500">
                     {t("asked", { count: gap.occurrences })} ·{" "}
-                    {t("lastAsked", { when: format.relativeTime(new Date(gap.last_asked_at)) })} ·{" "}
-                    {reasonLabel(gap.reason)}
+                    {t("lastAsked", {
+                      when: format.relativeTime(new Date(gap.last_asked_at), now),
+                    })}{" "}
+                    · {reasonLabel(gap.reason)}
                   </p>
                 </div>
                 {isAdmin && answering !== gap.id && (

@@ -1,14 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useNow, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 
 import { PageHeader } from "@/components/page-header";
 import { Alert } from "@/components/ui/alert";
 import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/field";
-import { Spinner } from "@/components/ui/spinner";
+import { SkeletonList } from "@/components/ui/skeleton";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { api } from "@/lib/api/client";
 import type { ConversationDetail, InboxConversation, InboxMessage } from "@/lib/api/types";
@@ -48,6 +48,8 @@ function beep() {
 export function InboxPage() {
   const t = useTranslations("app.inbox");
   const format = useFormatter();
+  // Re-renders every minute so relative times ("vor 2 Min.") stay current.
+  const now = useNow({ updateInterval: 60_000 });
   const errorMessage = useErrorMessage();
   const router = useRouter();
   const pathname = usePathname();
@@ -212,9 +214,7 @@ export function InboxPage() {
             />
           </div>
           {items === null ? (
-            <div className="flex justify-center p-8">
-              <Spinner className="size-5 text-brand-600" />
-            </div>
+            <SkeletonList rows={4} label={t("loading")} />
           ) : items.length === 0 ? (
             <p className="p-4 text-sm text-slate-500">{t("empty")}</p>
           ) : (
@@ -243,7 +243,7 @@ export function InboxPage() {
                         </span>
                       </span>
                       <span className="shrink-0 text-xs text-slate-500">
-                        {format.relativeTime(new Date(c.last_message_at))}
+                        {format.relativeTime(new Date(c.last_message_at), now)}
                       </span>
                     </div>
                     {c.preview && (
@@ -271,9 +271,9 @@ export function InboxPage() {
               onBack={() => select(null)}
             />
           ) : selectedId ? (
-            <div className="flex justify-center p-10">
-              <Spinner className="size-6 text-brand-600" />
-            </div>
+            <Card className="p-6">
+              <SkeletonList rows={3} label={t("loading")} />
+            </Card>
           ) : (
             <Card className="p-10 text-center text-sm text-slate-500">{t("select")}</Card>
           )}

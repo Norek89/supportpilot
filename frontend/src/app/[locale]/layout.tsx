@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { ConfirmProvider } from "@/components/ui/confirm-dialog";
+import { ToastProvider } from "@/components/ui/toast";
 import { routing } from "@/i18n/routing";
+import { parseTheme, THEME_COOKIE } from "@/lib/theme";
 
 import "../globals.css";
 
@@ -35,11 +39,21 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  // Chosen theme (light/dark); without a choice the system preference applies (CSS).
+  const theme = parseTheme((await cookies()).get(THEME_COOKIE)?.value);
 
   return (
-    <html lang={locale} className={`${inter.variable} h-full`}>
+    <html
+      lang={locale}
+      className={`${inter.variable} h-full`}
+      data-theme={theme === "system" ? undefined : theme}
+    >
       <body className="min-h-full font-sans">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <ToastProvider>
+            <ConfirmProvider>{children}</ConfirmProvider>
+          </ToastProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

@@ -14,7 +14,14 @@
     },
     "backToLogin": "Zurück zur Anmeldung",
     "showPassword": "Passwort anzeigen",
-    "hidePassword": "Passwort verbergen"
+    "hidePassword": "Passwort verbergen",
+    "confirm": "Bestätigen",
+    "theme": {
+      "label": "Farbschema",
+      "light": "Hell",
+      "dark": "Dunkel",
+      "system": "Wie System"
+    }
   },
   "errors": {
     "invalid_credentials": "E-Mail-Adresse oder Passwort ist falsch.",
@@ -112,6 +119,16 @@
       "fullName": "Ihr Name",
       "submit": "Konto aktivieren",
       "success": "Ihr Konto ist aktiviert. Sie können sich jetzt anmelden."
+    },
+    "hero": {
+      "title": "Ihr Kundenservice antwortet sofort – rund um die Uhr.",
+      "text": "Der KI-Assistent beantwortet Fragen ausschließlich aus Ihrem Wissen und übergibt an Ihr Team, wenn er unsicher ist.",
+      "question": "Wie lange dauert der Versand?",
+      "answer": "Der Versand innerhalb Deutschlands dauert 2–3 Werktage mit DHL.",
+      "source": "Quelle: Versandbedingungen.pdf",
+      "point1": "Antworten nur aus Ihrem eigenen Wissen – mit Quellenangabe",
+      "point2": "Übergabe an Ihr Team, wenn der Assistent unsicher ist",
+      "point3": "Gehostet in Deutschland · DSGVO-konform · keine Cookies im Chat"
     }
   },
   "app": {
@@ -129,7 +146,11 @@
       "widget": "Website-Chat",
       "tickets": "Tickets",
       "company": "Unternehmen",
-      "billing": "Abrechnung"
+      "billing": "Abrechnung",
+      "groupWork": "Arbeit",
+      "groupKnowledge": "Wissen",
+      "groupAdmin": "Verwaltung",
+      "waiting": "wartend"
     },
     "roles": {
       "company_admin": "Administrator",
@@ -192,7 +213,8 @@
         "resolved": "Die Wissenslücke wurde als erledigt markiert.",
         "more": "{count, plural, one {# weitere offene Frage} other {# weitere offene Fragen}}",
         "hint": "Für ausführliche Inhalte laden Sie Dokumente in der <link>Wissensdatenbank</link> hoch und markieren die Frage danach als erledigt."
-      }
+      },
+      "loading": "Wird geladen …"
     },
     "team": {
       "title": "Team",
@@ -281,7 +303,9 @@
         "delete": "Löschen",
         "confirmDelete": "„{title}“ wirklich löschen? Der Assistent kann die Inhalte danach nicht mehr verwenden.",
         "deleted": "Das Dokument wurde gelöscht.",
-        "pages": "{count, plural, one {# Seite} other {# Seiten}}"
+        "pages": "{count, plural, one {# Seite} other {# Seiten}}",
+        "browse": "Durchsuchen",
+        "noFile": "Keine Datei ausgewählt"
       },
       "faq": {
         "add": "Frage hinzufügen",
@@ -418,7 +442,8 @@
       "live": "Live",
       "reconnecting": "Verbindung wird wiederhergestellt …",
       "sound": "Ton bei neuer Anfrage",
-      "newRequest": "Neue Anfrage im Posteingang"
+      "newRequest": "Neue Anfrage im Posteingang",
+      "loading": "Wird geladen …"
     },
     "tickets": {
       "title": "Tickets",
@@ -606,7 +631,8 @@
         "active": "Aktiv",
         "past_due": "Zahlung offen",
         "canceled": "Beendet"
-      }
+      },
+      "badge": "Plattform"
     }
   },
   "notFound": {

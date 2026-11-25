@@ -62,8 +62,8 @@ test("Übergabe: Kunde fragt, Team übernimmt live, antwortet, beendet – Ticke
   await expect(chat.getByText("FAQ zu Kryptowährungen")).toHaveCount(0);
 
   // Close the conversation.
-  page.once("dialog", (dialog) => void dialog.accept());
   await page.getByRole("button", { name: "Gespräch beenden" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Bestätigen" }).click();
   await expect(chat.getByText(/Das Gespräch wurde beendet/)).toBeVisible();
 
   // The visitor can simply keep writing: a new conversation starts, the assistant answers.
