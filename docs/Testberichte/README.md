@@ -15,6 +15,7 @@ bestandene wie fehlgeschlagene. Die Berichte werden aus den JUnit-Ausgaben mit
 | v1.0.0 | 7 – Härtung, DSGVO, Betrieb | 242/242 ✅ (davon 66 Isolation) | 11/11 ✅ | [v1.0.0.md](v1.0.0.md) |
 | v1.1.0 | 8 – Abrechnung mit Stripe | 261/261 ✅ (davon 72 Isolation) | 12/12 ✅ | [v1.1.0.md](v1.1.0.md) |
 | v1.2.0 | 9 – Neues Design mit Dunkelmodus | 264/264 ✅ (davon 72 Isolation) | 12/12 ✅ | [v1.2.0.md](v1.2.0.md) |
+| v1.3.0 | 10 – Suche und Benachrichtigungen | 273/273 ✅ (davon 74 Isolation) | 13/13 ✅ | [v1.3.0.md](v1.3.0.md) |
 
 ## Ergebnisse jedes CI-Laufs
 

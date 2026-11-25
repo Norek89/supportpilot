@@ -30,8 +30,8 @@ Meldungen und Dialoge. Die bestehenden Seiten nutzen die Tailwind-Farbpalette di
   `<dialog>` mit Fokusfalle, Escape-Taste und deutlicher Kennzeichnung gefährlicher Aktionen.
 - **Navigation** in Gruppen (Arbeit / Wissen / Verwaltung) mit Icons und einem Zähler für
   wartende Gespräche. Profil, Farbschema und Sprache stehen unten in der Seitenleiste.
-- **Keine Attrappen:** Suche und Benachrichtigungsglocke aus dem Entwurf wurden bewusst nicht
-  eingebaut, solange es keine Funktion dahinter gibt. Auf der Anmeldeseite stehen Produktvorteile
+- **Keine Attrappen:** Suche und Benachrichtigungsglocke aus dem Entwurf wurden erst eingebaut, als
+  es eine Funktion dahinter gab (v1.3.0). Auf der Anmeldeseite stehen Produktvorteile
   statt erfundener Kennzahlen.
 
 ## Konsequenzen

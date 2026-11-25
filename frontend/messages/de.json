@@ -561,6 +561,33 @@
         "trialEnding": "Ihre Testphase endet am {date}. Wählen Sie rechtzeitig einen Tarif.",
         "action": "Zur Abrechnung"
       }
+    },
+    "search": {
+      "title": "Suche",
+      "placeholder": "Gespräche, Tickets, Wissen suchen …",
+      "shortcut": "Strg K",
+      "hint": "Mindestens 2 Zeichen eingeben – z. B. eine Kundenfrage, eine Ticketnummer (#12) oder ein Dokument.",
+      "searching": "Suche läuft …",
+      "empty": "Keine Treffer.",
+      "groups": {
+        "conversations": "Gespräche",
+        "tickets": "Tickets",
+        "faq": "FAQ",
+        "documents": "Dokumente"
+      }
+    },
+    "notifications": {
+      "label": "Benachrichtigungen",
+      "labelUnread": "Benachrichtigungen ({count} ungelesen)",
+      "title": "Benachrichtigungen",
+      "empty": "Keine neuen Benachrichtigungen.",
+      "markAll": "Alle als gelesen markieren",
+      "unread": "ungelesen",
+      "kinds": {
+        "handover": "Neue Anfrage wartet: #{number} {title}",
+        "assigned": "Ihnen zugewiesen: #{number} {title}",
+        "document_failed": "Dokument konnte nicht verarbeitet werden: {title}"
+      }
     }
   },
   "platform": {

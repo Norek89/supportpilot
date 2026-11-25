@@ -561,6 +561,33 @@
         "trialEnding": "Your trial ends on {date}. Choose a plan in time.",
         "action": "Go to billing"
       }
+    },
+    "search": {
+      "title": "Search",
+      "placeholder": "Search conversations, tickets, knowledge …",
+      "shortcut": "Ctrl K",
+      "hint": "Type at least 2 characters – e.g. a customer question, a ticket number (#12) or a document.",
+      "searching": "Searching …",
+      "empty": "No results.",
+      "groups": {
+        "conversations": "Conversations",
+        "tickets": "Tickets",
+        "faq": "FAQ",
+        "documents": "Documents"
+      }
+    },
+    "notifications": {
+      "label": "Notifications",
+      "labelUnread": "Notifications ({count} unread)",
+      "title": "Notifications",
+      "empty": "No new notifications.",
+      "markAll": "Mark all as read",
+      "unread": "unread",
+      "kinds": {
+        "handover": "New request waiting: #{number} {title}",
+        "assigned": "Assigned to you: #{number} {title}",
+        "document_failed": "Document could not be processed: {title}"
+      }
     }
   },
   "platform": {
