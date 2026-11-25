@@ -7,6 +7,19 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unveröffentlicht]
 
+## [1.1.2] – 2026-11-25
+
+Sicherheitsupdate.
+
+### Sicherheit
+
+- **Next.js 16.3.7 → 16.4.6** (inkl. `eslint-config-next`):
+  - Die automatische Abhängigkeitsprüfung der CI (`npm audit`) meldete inzwischen
+    veröffentlichte Schwachstellen, darunter eine als kritisch eingestufte.
+  - Betroffen sind unter anderem die Bildoptimierung (SSRF, SVG), `use cache`, Server Actions und
+    Antwort-Weiterleitung im Self-Hosting.
+  - Danach meldet `npm audit` für die Produktionsabhängigkeiten keine Schwachstellen mehr.
+
 ## [1.1.1] – 2026-11-25
 
 Sicherheitsupdate.
