@@ -1,9 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { LogOut } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 
 import { Logo } from "@/components/logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { PageHeader } from "@/components/page-header";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -105,11 +107,20 @@ export function PlatformHome() {
 
   return (
     <div className="min-h-screen">
-      <header className="flex items-center justify-between border-b border-slate-200 bg-surface px-6 py-4">
-        <Logo />
-        <Button variant="ghost" onClick={() => void logout()}>
-          {t("logout")}
-        </Button>
+      <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-slate-200 bg-surface/90 px-4 py-3 backdrop-blur sm:px-6">
+        <div className="flex items-center gap-3">
+          <Logo />
+          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+            {t("badge")}
+          </span>
+        </div>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <Button variant="ghost" onClick={() => void logout()}>
+            <LogOut aria-hidden="true" />
+            {t("logout")}
+          </Button>
+        </div>
       </header>
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-10 sm:px-6">
         <PageHeader title={t("title")} subtitle={t("signedInAs", { email: admin.email })} />

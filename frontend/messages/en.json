@@ -629,7 +629,8 @@
         "active": "Active",
         "past_due": "Payment due",
         "canceled": "Ended"
-      }
+      },
+      "badge": "Platform"
     }
   },
   "notFound": {
