@@ -48,8 +48,15 @@ test("Benachrichtigung bei neuer Anfrage und Suche mit Strg+K", async ({
 
   // Ctrl+K search: FAQ and ticket are found; Enter opens the first hit.
   await page.goto("/dashboard");
-  await page.keyboard.press("Control+k");
+  // The shortcut works once the app has loaded (the search field in the top bar is visible).
+  await expect(
+    page.getByRole("button", { name: /Gespräche, Tickets, Wissen suchen/ }),
+  ).toBeVisible();
   const search = page.getByRole("combobox", { name: "Suche" });
+  await expect(async () => {
+    await page.keyboard.press("Control+k");
+    await expect(search).toBeVisible({ timeout: 1_000 });
+  }).toPass();
   await search.fill("Versand");
   await expect(page.getByRole("option", { name: /Wie lange dauert der Versand\?/ })).toBeVisible();
   await search.fill("Bitcoin");
