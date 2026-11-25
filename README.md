@@ -8,7 +8,7 @@ Unternehmenswebsite beantwortet Kundenfragen **ausschließlich** auf Basis diese
 Findet das System keine ausreichend sichere Antwort, übergibt es das Gespräch an einen Menschen
 und legt ein Ticket an – es wird nicht geraten.
 
-> **Status:** Version 1.2 – alle MVP-Funktionen, die Abrechnung und das neue Design sind umgesetzt und getestet.
+> **Status:** Version 1.3 – alle MVP-Funktionen, Abrechnung, neues Design sowie Suche und Benachrichtigungen sind umgesetzt und getestet.
 > Siehe [CHANGELOG.md](CHANGELOG.md) und die [Testberichte](docs/Testberichte/).
 
 ## Funktionen
@@ -24,6 +24,7 @@ und legt ein Ticket an – es wird nicht geraten.
 | DSGVO und Betrieb | Aufbewahrungsfrist mit automatischer Löschung, Datenexport, Löschung mit 30 Tagen Karenzzeit, strenge CSP, Produktivbetrieb mit HTTPS, Sicherung und Wiederherstellung | ✅ Phase 7 |
 | Abrechnung | 14 Tage Testphase, Tarife mit Grenzen, Stripe Checkout und Kundenportal, signierte Webhooks | ✅ Phase 8 |
 | Design | Modernes Designsystem, Dunkelmodus, Navigation mit Icons, Posteingang im Chat-Stil | ✅ Phase 9 |
+| Suche und Benachrichtigungen | Suche über Gespräche, Tickets und Wissen (Strg+K), Benachrichtigungsglocke | ✅ Phase 10 |
 
 ## Schnellstart (Docker)
 

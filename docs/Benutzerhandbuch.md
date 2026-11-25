@@ -31,6 +31,19 @@ Ihre Administratorin bzw. Ihr Administrator lädt Sie per E-Mail ein.
 - **Sprache:** Deutsch oder Englisch, ebenfalls unten in der Seitenleiste.
 - Auf dem Smartphone öffnen Sie das Menü über das Symbol oben rechts.
 
+### Suche und Benachrichtigungen
+
+- **Suche:** Klicken Sie oben auf das Suchfeld oder drücken Sie **Strg+K** (Mac: Cmd+K).
+  - Durchsucht werden Gespräche, Tickets (auch nach Nummer, z. B. `#12`), FAQ und Dokumente.
+  - Mit den Pfeiltasten wählen Sie einen Treffer, mit **Enter** öffnen Sie ihn.
+- **Glocke:** Die Zahl zeigt ungelesene Meldungen:
+  - neue Anfragen, die auf Ihr Team warten;
+  - Ihnen zugewiesene Tickets;
+  - für Administratoren: Dokumente, die nicht verarbeitet werden konnten.
+
+  Ein Klick auf eine Meldung öffnet das Gespräch. „Alle als gelesen markieren“ setzt den Zähler
+  zurück; das gilt nur für Sie.
+
 ## 3. Passwort
 
 - **Ändern:** Menü **Mein Konto** → **Passwort ändern**. Andere Geräte werden dabei abgemeldet.

@@ -7,6 +7,32 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unveröffentlicht]
 
+## [1.3.0] – 2026-11-25
+
+Phase 10: Suche und Benachrichtigungen.
+
+### Hinzugefügt
+
+- **Suche** (Strg+K / Cmd+K oder Suchfeld oben):
+  - durchsucht Gespräche (Nachrichtentext), Tickets (Betreff, Nummer wie „#12“), FAQ und
+    Dokumente des eigenen Unternehmens;
+  - Treffer gruppiert und per Tastatur auswählbar; Enter öffnet das Gespräch bzw. die
+    Wissensdatenbank.
+- **Benachrichtigungsglocke** mit Zahl der ungelesenen Meldungen:
+  - neue Anfragen, die auf das Team warten;
+  - Ihnen zugewiesene Tickets;
+  - für Administratoren: Dokumente, die nicht verarbeitet werden konnten.
+
+  „Alle als gelesen markieren“ gilt je Person. Berücksichtigt werden die letzten 14 Tage.
+- API: `GET /search?q=`, `GET /notifications`, `POST /notifications/seen`; Migration 0008
+  (`users.notifications_seen_at`).
+
+### Sicherheit
+
+- Suche und Benachrichtigungen laufen in der Mandantensitzung (RLS) und filtern zusätzlich nach
+  Unternehmen; Isolationstests belegen, dass auch bei identischem Text nie Treffer anderer
+  Unternehmen erscheinen. Platzhalter (`%`, `_`) werden wörtlich gesucht; Rate-Limit je Person.
+
 ## [1.2.0] – 2026-11-25
 
 Phase 9: Neues Design.
