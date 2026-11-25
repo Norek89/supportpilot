@@ -303,7 +303,9 @@
         "delete": "Löschen",
         "confirmDelete": "„{title}“ wirklich löschen? Der Assistent kann die Inhalte danach nicht mehr verwenden.",
         "deleted": "Das Dokument wurde gelöscht.",
-        "pages": "{count, plural, one {# Seite} other {# Seiten}}"
+        "pages": "{count, plural, one {# Seite} other {# Seiten}}",
+        "browse": "Durchsuchen",
+        "noFile": "Keine Datei ausgewählt"
       },
       "faq": {
         "add": "Frage hinzufügen",

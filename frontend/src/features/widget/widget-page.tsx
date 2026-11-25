@@ -180,7 +180,7 @@ export function WidgetPage() {
                 required
                 onChange={(e) => setLook({ ...look, greeting: e.target.value })}
               />
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-[auto_1fr]">
                 <div className="space-y-1.5">
                   <label
                     htmlFor="widget-color"

@@ -303,7 +303,9 @@
         "delete": "Delete",
         "confirmDelete": "Really delete “{title}”? The assistant will no longer use its content.",
         "deleted": "The document was deleted.",
-        "pages": "{count, plural, one {# page} other {# pages}}"
+        "pages": "{count, plural, one {# page} other {# pages}}",
+        "browse": "Browse",
+        "noFile": "No file selected"
       },
       "faq": {
         "add": "Add question",

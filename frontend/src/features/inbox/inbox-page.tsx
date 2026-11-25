@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useNow, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 
 import { PageHeader } from "@/components/page-header";
@@ -48,6 +48,8 @@ function beep() {
 export function InboxPage() {
   const t = useTranslations("app.inbox");
   const format = useFormatter();
+  // Re-renders every minute so relative times ("vor 2 Min.") stay current.
+  const now = useNow({ updateInterval: 60_000 });
   const errorMessage = useErrorMessage();
   const router = useRouter();
   const pathname = usePathname();
@@ -241,7 +243,7 @@ export function InboxPage() {
                         </span>
                       </span>
                       <span className="shrink-0 text-xs text-slate-500">
-                        {format.relativeTime(new Date(c.last_message_at))}
+                        {format.relativeTime(new Date(c.last_message_at), now)}
                       </span>
                     </div>
                     {c.preview && (

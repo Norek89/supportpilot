@@ -40,7 +40,7 @@ function Tile({
       >
         <Icon className="size-4" />
       </span>
-      <p className="pr-10 text-sm font-medium text-slate-600">{label}</p>
+      <p className="min-h-10 pr-10 text-sm font-medium text-slate-600">{label}</p>
       <p className="mt-2 text-3xl font-semibold tracking-tight text-slate-900 tabular-nums">
         {value}
       </p>
