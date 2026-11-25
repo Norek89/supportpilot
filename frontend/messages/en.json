@@ -119,6 +119,16 @@
       "fullName": "Your name",
       "submit": "Activate account",
       "success": "Your account is active. You can sign in now."
+    },
+    "hero": {
+      "title": "Your customer service answers instantly – around the clock.",
+      "text": "The AI assistant answers questions only from your own knowledge and hands over to your team when it is unsure.",
+      "question": "How long does shipping take?",
+      "answer": "Shipping within Germany takes 2–3 working days with DHL.",
+      "source": "Source: shipping-terms.pdf",
+      "point1": "Answers only from your own knowledge – with sources",
+      "point2": "Handover to your team when the assistant is unsure",
+      "point3": "Hosted in Germany · GDPR-compliant · no cookies in the chat"
     }
   },
   "app": {
@@ -203,7 +213,8 @@
         "resolved": "The knowledge gap was marked as done.",
         "more": "{count, plural, one {# more open question} other {# more open questions}}",
         "hint": "For detailed content, upload documents in the <link>knowledge base</link> and then mark the question as done."
-      }
+      },
+      "loading": "Loading …"
     },
     "team": {
       "title": "Team",
@@ -429,7 +440,8 @@
       "live": "Live",
       "reconnecting": "Reconnecting …",
       "sound": "Sound on new request",
-      "newRequest": "New request in the inbox"
+      "newRequest": "New request in the inbox",
+      "loading": "Loading …"
     },
     "tickets": {
       "title": "Tickets",

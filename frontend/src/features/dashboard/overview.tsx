@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { Bot, Clock, Hand, MessageSquare, Ticket, type LucideIcon } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 
 import { PageHeader } from "@/components/page-header";
 import { Alert } from "@/components/ui/alert";
 import { Card } from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useSession } from "@/features/session/session-provider";
 import { Link } from "@/i18n/navigation";
 import { api } from "@/lib/api/client";
@@ -20,11 +21,29 @@ import { KnowledgeGaps } from "./knowledge-gaps";
 const PERIODS = [7, 30, 90] as const;
 type Period = (typeof PERIODS)[number];
 
-function Tile({ label, value, hint }: { label: string; value: string; hint?: string }) {
+function Tile({
+  label,
+  value,
+  hint,
+  Icon,
+}: {
+  label: string;
+  value: string;
+  hint?: string;
+  Icon: LucideIcon;
+}) {
   return (
-    <Card className="p-4">
-      <p className="text-xs font-medium text-slate-500">{label}</p>
-      <p className="mt-1 text-2xl font-semibold text-slate-900 tabular-nums">{value}</p>
+    <Card className="relative p-4">
+      <span
+        aria-hidden="true"
+        className="absolute top-4 right-4 flex size-8 items-center justify-center rounded-lg bg-brand-50 text-brand-700"
+      >
+        <Icon className="size-4" />
+      </span>
+      <p className="pr-10 text-sm font-medium text-slate-600">{label}</p>
+      <p className="mt-2 text-3xl font-semibold tracking-tight text-slate-900 tabular-nums">
+        {value}
+      </p>
       {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
     </Card>
   );
@@ -118,29 +137,45 @@ export function Overview() {
 
       {stats === null || gaps === null ? (
         !error && (
-          <div className="flex justify-center p-10" role="status">
-            <Spinner className="size-6 text-brand-600" />
+          <div role="status" aria-label={t("loading")} className="space-y-6">
+            <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
+              {Array.from({ length: 5 }, (_, i) => (
+                <Skeleton key={i} className="h-28 rounded-2xl" />
+              ))}
+            </div>
+            <Skeleton className="h-72 rounded-2xl" />
           </div>
         )
       ) : (
         <div className="space-y-6">
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
-            <Tile label={t("tiles.conversations")} value={format.number(stats.conversations)} />
+            <Tile
+              label={t("tiles.conversations")}
+              value={format.number(stats.conversations)}
+              Icon={MessageSquare}
+            />
             <Tile
               label={t("tiles.resolutionRate")}
               value={percent(stats.resolution_rate)}
               hint={t("tiles.resolutionRateHint")}
+              Icon={Bot}
             />
-            <Tile label={t("tiles.handedOver")} value={format.number(stats.handed_over)} />
+            <Tile
+              label={t("tiles.handedOver")}
+              value={format.number(stats.handed_over)}
+              Icon={Hand}
+            />
             <Tile
               label={t("tiles.openTickets")}
               value={format.number(stats.open_tickets)}
               hint={stats.waiting > 0 ? t("tiles.waiting", { count: stats.waiting }) : undefined}
+              Icon={Ticket}
             />
             <Tile
               label={t("tiles.firstResponse")}
               value={duration(stats.first_response_median_seconds)}
               hint={t("tiles.firstResponseHint")}
+              Icon={Clock}
             />
           </div>
 

@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/page-header";
 import { Alert } from "@/components/ui/alert";
 import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/field";
-import { Spinner } from "@/components/ui/spinner";
+import { SkeletonList } from "@/components/ui/skeleton";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { api } from "@/lib/api/client";
 import type { ConversationDetail, InboxConversation, InboxMessage } from "@/lib/api/types";
@@ -212,9 +212,7 @@ export function InboxPage() {
             />
           </div>
           {items === null ? (
-            <div className="flex justify-center p-8">
-              <Spinner className="size-5 text-brand-600" />
-            </div>
+            <SkeletonList rows={4} label={t("loading")} />
           ) : items.length === 0 ? (
             <p className="p-4 text-sm text-slate-500">{t("empty")}</p>
           ) : (
@@ -271,9 +269,9 @@ export function InboxPage() {
               onBack={() => select(null)}
             />
           ) : selectedId ? (
-            <div className="flex justify-center p-10">
-              <Spinner className="size-6 text-brand-600" />
-            </div>
+            <Card className="p-6">
+              <SkeletonList rows={3} label={t("loading")} />
+            </Card>
           ) : (
             <Card className="p-10 text-center text-sm text-slate-500">{t("select")}</Card>
           )}

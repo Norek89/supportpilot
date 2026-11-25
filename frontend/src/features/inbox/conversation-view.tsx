@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { ArrowLeft, Bot, FileText, Hand, Info, Send, Undo2, XCircle } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 
 import { Alert } from "@/components/ui/alert";
@@ -11,16 +12,9 @@ import { Spinner } from "@/components/ui/spinner";
 import { useSession } from "@/features/session/session-provider";
 import { TicketPanel } from "@/features/tickets/ticket-panel";
 import { api } from "@/lib/api/client";
-import type { ConversationDetail, InboxMessage } from "@/lib/api/types";
+import type { ConversationDetail } from "@/lib/api/types";
 import { cn } from "@/lib/cn";
 import { useErrorMessage } from "@/lib/use-error-message";
-
-const BUBBLE: Record<InboxMessage["sender"], string> = {
-  visitor: "self-start bg-surface ring-1 ring-slate-200",
-  bot: "self-end bg-brand-50 text-slate-900",
-  operator: "self-end bg-brand-600 text-white",
-  system: "self-center bg-amber-50 text-amber-900 text-xs",
-};
 
 export function ConversationView({
   detail,
@@ -89,7 +83,7 @@ export function ConversationView({
               onClick={onBack}
               className="mb-1 text-xs font-medium text-brand-700 hover:underline lg:hidden"
             >
-              ← {t("back")}
+              <ArrowLeft aria-hidden="true" className="inline size-3" /> {t("back")}
             </button>
             <h2 className="truncate text-base font-semibold text-slate-900">
               {ticket
@@ -110,6 +104,7 @@ export function ConversationView({
             <div className="flex flex-wrap gap-2">
               {!mine && (
                 <Button size="sm" onClick={() => void act("/takeover")} disabled={busy}>
+                  <Hand aria-hidden="true" />
                   {t("takeover")}
                 </Button>
               )}
@@ -120,6 +115,7 @@ export function ConversationView({
                   onClick={() => void act("/release")}
                   disabled={busy}
                 >
+                  <Undo2 aria-hidden="true" />
                   {t("release")}
                 </Button>
               )}
@@ -133,6 +129,7 @@ export function ConversationView({
                   );
                 }}
               >
+                <XCircle aria-hidden="true" />
                 {t("close")}
               </Button>
             </div>
@@ -142,34 +139,59 @@ export function ConversationView({
         <ol
           ref={log}
           aria-live="polite"
-          className="flex flex-1 flex-col gap-3 overflow-y-auto bg-slate-50 p-4"
+          className="flex flex-1 flex-col gap-3 overflow-y-auto bg-slate-50 p-4 sm:p-6"
         >
-          {messages.map((m) => (
-            <li
-              key={m.id}
-              className={cn("max-w-[80%] rounded-xl px-3 py-2 text-sm", BUBBLE[m.sender])}
-            >
-              {m.sender !== "system" && (
-                <p className="mb-0.5 text-[11px] font-semibold opacity-70">
+          {messages.map((m) =>
+            m.sender === "system" ? (
+              <li
+                key={m.id}
+                className="inline-flex max-w-[90%] items-center gap-1.5 self-center rounded-full bg-surface px-3 py-1 text-xs text-slate-600 ring-1 ring-slate-200"
+              >
+                <Info aria-hidden="true" className="size-3.5 shrink-0" />
+                <span className="whitespace-pre-line">{m.content}</span>
+              </li>
+            ) : (
+              <li
+                key={m.id}
+                className={cn(
+                  "max-w-[80%] rounded-2xl px-4 py-2.5 text-sm",
+                  m.sender === "operator"
+                    ? "self-end rounded-br-md bg-brand-600 text-white"
+                    : m.sender === "bot"
+                      ? "self-start rounded-bl-md bg-brand-50 text-slate-900"
+                      : "self-start rounded-bl-md bg-surface text-slate-900 ring-1 ring-slate-200",
+                )}
+              >
+                <p
+                  className={cn(
+                    "mb-0.5 flex items-center gap-1 text-[11px] font-medium",
+                    m.sender === "operator" ? "text-white/80" : "text-slate-500",
+                  )}
+                >
+                  {m.sender === "bot" && <Bot aria-hidden="true" className="size-3.5" />}
                   {m.author_name ?? t(`senders.${m.sender}`)}
                   {m.created_at &&
                     ` · ${format.dateTime(new Date(m.created_at), { timeStyle: "short" })}`}
                 </p>
-              )}
-              <p className="whitespace-pre-line">{m.content}</p>
-              {m.sources.length > 0 && (
-                <p className="mt-1 text-[11px] opacity-70">
-                  {t("sources")}:{" "}
-                  {m.sources
-                    .map(
-                      (s) =>
-                        `${s.title}${s.score !== undefined ? ` (${format.number(s.score, { style: "percent", maximumFractionDigits: 0 })})` : ""}`,
-                    )
-                    .join(", ")}
-                </p>
-              )}
-            </li>
-          ))}
+                <p className="whitespace-pre-line">{m.content}</p>
+                {m.sources.length > 0 && (
+                  <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={t("sources")}>
+                    {m.sources.map((s, i) => (
+                      <li
+                        key={`${s.title}-${i}`}
+                        className="inline-flex items-center gap-1 rounded-md bg-surface px-2 py-0.5 text-[11px] text-brand-700 ring-1 ring-slate-200"
+                      >
+                        <FileText aria-hidden="true" className="size-3" />
+                        {s.title}
+                        {s.score !== undefined &&
+                          ` · ${format.number(s.score, { style: "percent", maximumFractionDigits: 0 })}`}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ),
+          )}
         </ol>
 
         <footer className="border-t border-slate-200 p-3">
@@ -194,9 +216,10 @@ export function ConversationView({
                   placeholder={t("replyPlaceholder")}
                   maxLength={4000}
                   rows={2}
-                  className="block w-full resize-none rounded-lg border-0 px-3 py-2 text-sm shadow-sm ring-1 ring-slate-300 ring-inset focus:ring-2 focus:ring-brand-600"
+                  className="block w-full resize-none rounded-xl border-0 bg-surface px-3 py-2.5 text-sm text-slate-900 shadow-sm ring-1 ring-slate-200 ring-inset placeholder:text-slate-400 focus:ring-2 focus:ring-brand-600"
                 />
                 <Button type="submit" loading={busy} disabled={!reply.trim()}>
+                  <Send aria-hidden="true" />
                   {t("send")}
                 </Button>
               </div>
