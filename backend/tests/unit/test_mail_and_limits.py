@@ -36,6 +36,24 @@ def test_html_part_escapes_user_content() -> None:
     assert "Muster <GmbH>" not in email.html
 
 
+@pytest.mark.parametrize(("locale", "label"), [("de", "Link öffnen"), ("en", "Open link")])
+def test_links_are_clickable_buttons(locale: str, label: str) -> None:
+    email = render_email(EmailTemplate.VERIFY_EMAIL, locale, CONTEXT)
+    link = 'href="https://app.example.de/verify-email?token=abc"'
+    assert email.html.count(link) == 2  # button and fallback link
+    assert f">{label}</a>" in email.html
+    # The plain-text part keeps the bare link.
+    assert "https://app.example.de/verify-email?token=abc" in email.text
+    assert "<a " not in email.text
+
+
+def test_links_cannot_inject_markup() -> None:
+    context = {**CONTEXT, "link": 'https://evil.example/"onmouseover="alert(1)'}
+    email = render_email(EmailTemplate.VERIFY_EMAIL, "de", context)
+    assert 'onmouseover="alert' not in email.html
+    assert "javascript:" not in email.html
+
+
 async def test_rate_limiter_blocks_after_limit() -> None:
     limiter = RateLimiter(MemoryRateLimitStore())
     for _ in range(3):

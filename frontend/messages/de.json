@@ -355,7 +355,7 @@
       "save": "Speichern",
       "saved": "Einstellungen gespeichert.",
       "embed": "Einbindung",
-      "embedHint": "Fügen Sie diesen Code vor dem schließenden </body>-Tag Ihrer Website ein.",
+      "embedHint": "Fügen Sie diesen Code vor dem schließenden '</body>'-Tag Ihrer Website ein.",
       "copy": "Code kopieren",
       "copied": "Kopiert!",
       "preview": "Vorschau auf dieser Seite",
